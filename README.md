@@ -1,0 +1,26 @@
+# Agente das Copas
+
+Projeto de estudo de RAG: perguntas sobre as Copas do Mundo (1930 a 2026), tudo local.
+
+## Teste de compatibilidade (2026-12-03)
+
+Máquina: i5-3450 (AVX, sem AVX2), 8 GB de RAM, sem GPU dedicada, Python 3.12.
+
+| Peça | Resultado |
+|---|---|
+| PyTorch 2.15.0 CPU | funciona (modo `DEFAULT`) |
+| multilingual-e5-small + Chroma | funciona; 300 frases curtas em 7,6 s |
+| llama.cpp b12939 (Windows x64 CPU) | funciona |
+| Qwen3-1.7B Q8_0 | 22 tokens/s na leitura, 2,6 tokens/s na escrita; 52 s para 856 tokens de entrada e 34 de saída |
+
+## Baixados à parte (fora do Git)
+
+- `ferramentas/llama.cpp/`: `llama-b12939-bin-win-cpu-x64.zip`, da release b12939 de ggml-org/llama.cpp
+- `modelos/Qwen3-1.7B-Q8_0.gguf`: repositório `Qwen/Qwen3-1.7B-GGUF` no Hugging Face
+
+## Rodar os testes
+
+```powershell
+.\.venv\Scripts\python.exe testes\teste_embeddings.py
+.\.venv\Scripts\python.exe testes\teste_llm.py
+```
