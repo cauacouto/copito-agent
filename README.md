@@ -24,3 +24,9 @@ Máquina: i5-3450 (AVX, sem AVX2), 8 GB de RAM, sem GPU dedicada, Python 3.12.
 .\.venv\Scripts\python.exe testes\teste_embeddings.py
 .\.venv\Scripts\python.exe testes\teste_llm.py
 ```
+
+## Dados
+
+`src\baixar_artigos.py` salva em `dados/artigos/` o artigo geral e o de cada Copa. Texto da Wikipedia em portugues, licenca CC BY-SA 4.0; cada JSON guarda o endereco da revisao usada.
+
+Limite conhecido: o texto puro nao traz tabelas nem os quadros de resultado das partidas.
