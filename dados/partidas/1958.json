@@ -13,12 +13,12 @@
       "gols_time2": 1,
       "nota_placar": "",
       "estadio": "Malmö, Malmö Stadion",
-      "autores1": "Rahn 32', 79' Seeler 40'",
+      "autores1": "Rahn 32', 79'; Seeler 40'",
       "autores2": "Corbatta 10'",
       "publico_arbitro": "Público: 32 000. Árbitro: Leafe (Inglaterra)",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 1, 8 de junho: Alemanha Ocidental 3 x 1 Argentina. Estádio: Malmö, Malmö Stadion. Gols de Alemanha Ocidental: Rahn 32', 79' Seeler 40'. Gols de Argentina: Corbatta 10'. Público: 32 000. Árbitro: Leafe (Inglaterra)."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 1, 8 de junho: Alemanha Ocidental 3 x 1 Argentina. Estádio: Malmö, Malmö Stadion. Gols de Alemanha Ocidental: Rahn 32', 79'; Seeler 40'. Gols de Argentina: Corbatta 10'. Público: 32 000. Árbitro: Leafe (Inglaterra)."
     },
     {
       "fase": "Fase de grupos > Grupo 1",
@@ -45,12 +45,12 @@
       "gols_time2": 1,
       "nota_placar": "",
       "estadio": "Halmstad, Örjans Vall",
-      "autores1": "Corbatta 38' (pen) Menendez 55' Avio 59'",
+      "autores1": "Corbatta 38' (pen); Menendez 55'; Avio 59'",
       "autores2": "McParland 3'",
       "publico_arbitro": "Público: 14 000",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 1, 11 de junho 19:00: Argentina 3 x 1 Irlanda do Norte. Estádio: Halmstad, Örjans Vall. Gols de Argentina: Corbatta 38' (pen) Menendez 55' Avio 59'. Gols de Irlanda do Norte: McParland 3'. Público: 14 000."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 1, 11 de junho 19:00: Argentina 3 x 1 Irlanda do Norte. Estádio: Halmstad, Örjans Vall. Gols de Argentina: Corbatta 38' (pen); Menendez 55'; Avio 59'. Gols de Irlanda do Norte: McParland 3'. Público: 14 000."
     },
     {
       "fase": "Fase de grupos > Grupo 1",
@@ -61,12 +61,12 @@
       "gols_time2": 2,
       "nota_placar": "",
       "estadio": "Helsingborg, Olympiastadion Árbitro: Ellis (Inglaterra) Público: 25000",
-      "autores1": "Schafer 59' Rahn 70'",
-      "autores2": "Dvořák 24' (pen) Zikán 43'",
+      "autores1": "Schafer 59'; Rahn 70'",
+      "autores2": "Dvořák 24' (pen); Zikán 43'",
       "publico_arbitro": "",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 1, 11 de junho 19:00: Alemanha Ocidental 2 x 2 Tchecoslováquia. Estádio: Helsingborg, Olympiastadion Árbitro: Ellis (Inglaterra) Público: 25000. Gols de Alemanha Ocidental: Schafer 59' Rahn 70'. Gols de Tchecoslováquia: Dvořák 24' (pen) Zikán 43'."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 1, 11 de junho 19:00: Alemanha Ocidental 2 x 2 Tchecoslováquia. Estádio: Helsingborg, Olympiastadion Árbitro: Ellis (Inglaterra) Público: 25000. Gols de Alemanha Ocidental: Schafer 59'; Rahn 70'. Gols de Tchecoslováquia: Dvořák 24' (pen); Zikán 43'."
     },
     {
       "fase": "Fase de grupos > Grupo 1",
@@ -77,12 +77,12 @@
       "gols_time2": 2,
       "nota_placar": "",
       "estadio": "Malmö, Malmö Stadion Árbitro: Campos (Portugal) Público: 35000",
-      "autores1": "Rahn 20' Seeler 79'",
+      "autores1": "Rahn 20'; Seeler 79'",
       "autores2": "McParland 17', 58'",
       "publico_arbitro": "",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 1, 15 de junho 19:00: Alemanha Ocidental 2 x 2 Irlanda do Norte. Estádio: Malmö, Malmö Stadion Árbitro: Campos (Portugal) Público: 35000. Gols de Alemanha Ocidental: Rahn 20' Seeler 79'. Gols de Irlanda do Norte: McParland 17', 58'."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 1, 15 de junho 19:00: Alemanha Ocidental 2 x 2 Irlanda do Norte. Estádio: Malmö, Malmö Stadion Árbitro: Campos (Portugal) Público: 35000. Gols de Alemanha Ocidental: Rahn 20'; Seeler 79'. Gols de Irlanda do Norte: McParland 17', 58'."
     },
     {
       "fase": "Fase de grupos > Grupo 1",
@@ -93,12 +93,12 @@
       "gols_time2": 1,
       "nota_placar": "",
       "estadio": "Helsingborg, Olympiastadion Árbitro: Ellis (Inglaterra) Público: 20000",
-      "autores1": "Dvořák 8' Zikán 17', 40' Feureisl 69' Hovorka 82', 89'",
+      "autores1": "Dvořák 8'; Zikán 17', 40'; Feureisl 69'; Hovorka 82', 89'",
       "autores2": "Corbatta 65' (pen)",
       "publico_arbitro": "",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 1, 15 de junho 19:00: Tchecoslováquia 6 x 1 Argentina. Estádio: Helsingborg, Olympiastadion Árbitro: Ellis (Inglaterra) Público: 20000. Gols de Tchecoslováquia: Dvořák 8' Zikán 17', 40' Feureisl 69' Hovorka 82', 89'. Gols de Argentina: Corbatta 65' (pen)."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 1, 15 de junho 19:00: Tchecoslováquia 6 x 1 Argentina. Estádio: Helsingborg, Olympiastadion Árbitro: Ellis (Inglaterra) Público: 20000. Gols de Tchecoslováquia: Dvořák 8'; Zikán 17', 40'; Feureisl 69'; Hovorka 82', 89'. Gols de Argentina: Corbatta 65' (pen)."
     },
     {
       "fase": "Fase de grupos > Grupo 1",
@@ -125,12 +125,12 @@
       "gols_time2": 3,
       "nota_placar": "",
       "estadio": "Norrköping, Idrottsparken Árbitro: Gardeazabal (Espanha) Público: 16500",
-      "autores1": "Fontaine 25', 30', 67' Piantoni 52' Wisniewski 61' Kopa 70' Vincent 83'",
-      "autores2": "Amarilla 20', 44' (pen) Romero 50'",
+      "autores1": "Fontaine 25', 30', 67'; Piantoni 52'; Wisniewski 61'; Kopa 70'; Vincent 83'",
+      "autores2": "Amarilla 20', 44' (pen); Romero 50'",
       "publico_arbitro": "",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 2, 8 de junho 19:00: França 7 x 3 Paraguai. Estádio: Norrköping, Idrottsparken Árbitro: Gardeazabal (Espanha) Público: 16500. Gols de França: Fontaine 25', 30', 67' Piantoni 52' Wisniewski 61' Kopa 70' Vincent 83'. Gols de Paraguai: Amarilla 20', 44' (pen) Romero 50'."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 2, 8 de junho 19:00: França 7 x 3 Paraguai. Estádio: Norrköping, Idrottsparken Árbitro: Gardeazabal (Espanha) Público: 16500. Gols de França: Fontaine 25', 30', 67'; Piantoni 52'; Wisniewski 61'; Kopa 70'; Vincent 83'. Gols de Paraguai: Amarilla 20', 44' (pen); Romero 50'."
     },
     {
       "fase": "Fase de grupos > Grupo 2",
@@ -157,12 +157,12 @@
       "gols_time2": 2,
       "nota_placar": "",
       "estadio": "Västerås, Arosvallen Árbitro: Griffiths (País de Gales) Público: 12000",
-      "autores1": "Petaković 16' Veselinović 65', 87'",
+      "autores1": "Petaković 16'; Veselinović 65', 87'",
       "autores2": "Fontaine 5', 85'",
       "publico_arbitro": "",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 2, 11 de junho 19:00: Iugoslávia 3 x 2 França. Estádio: Västerås, Arosvallen Árbitro: Griffiths (País de Gales) Público: 12000. Gols de Iugoslávia: Petaković 16' Veselinović 65', 87'. Gols de França: Fontaine 5', 85'."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 2, 11 de junho 19:00: Iugoslávia 3 x 2 França. Estádio: Västerås, Arosvallen Árbitro: Griffiths (País de Gales) Público: 12000. Gols de Iugoslávia: Petaković 16'; Veselinović 65', 87'. Gols de França: Fontaine 5', 85'."
     },
     {
       "fase": "Fase de grupos > Grupo 2",
@@ -173,12 +173,12 @@
       "gols_time2": 2,
       "nota_placar": "",
       "estadio": "Norrköping, Idrottsparken Árbitro: Orlandini (Itália) Público: 12000",
-      "autores1": "Aguero 4' Ré 44' Parodi 74'",
-      "autores2": "Mudie 23' (pen) Collins 76'",
+      "autores1": "Aguero 4'; Ré 44'; Parodi 74'",
+      "autores2": "Mudie 23' (pen); Collins 76'",
       "publico_arbitro": "",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 2, 11 de junho 19:00: Paraguai 3 x 2 Escócia. Estádio: Norrköping, Idrottsparken Árbitro: Orlandini (Itália) Público: 12000. Gols de Paraguai: Aguero 4' Ré 44' Parodi 74'. Gols de Escócia: Mudie 23' (pen) Collins 76'."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 2, 11 de junho 19:00: Paraguai 3 x 2 Escócia. Estádio: Norrköping, Idrottsparken Árbitro: Orlandini (Itália) Público: 12000. Gols de Paraguai: Aguero 4'; Ré 44'; Parodi 74'. Gols de Escócia: Mudie 23' (pen); Collins 76'."
     },
     {
       "fase": "Fase de grupos > Grupo 2",
@@ -189,12 +189,12 @@
       "gols_time2": 1,
       "nota_placar": "",
       "estadio": "Örebro, Eyravallen Árbitro: Brozzi (Argentina) Público: 13500",
-      "autores1": "Kopa 22' Fontaine 45'",
+      "autores1": "Kopa 22'; Fontaine 45'",
       "autores2": "Baird 66'",
       "publico_arbitro": "",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 2, 15 de junho 19:00: França 2 x 1 Escócia. Estádio: Örebro, Eyravallen Árbitro: Brozzi (Argentina) Público: 13500. Gols de França: Kopa 22' Fontaine 45'. Gols de Escócia: Baird 66'."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 2, 15 de junho 19:00: França 2 x 1 Escócia. Estádio: Örebro, Eyravallen Árbitro: Brozzi (Argentina) Público: 13500. Gols de França: Kopa 22'; Fontaine 45'. Gols de Escócia: Baird 66'."
     },
     {
       "fase": "Fase de grupos > Grupo 2",
@@ -205,12 +205,12 @@
       "gols_time2": 3,
       "nota_placar": "",
       "estadio": "Eskilstuna, Tunavallen Árbitro: Macko (Tchecoslováquia) Público: 12000",
-      "autores1": "Parodi 21' Agüero 49' Romero 90'",
-      "autores2": "Ognjanovic 12' Veselinović 29' Rajkov 74'",
+      "autores1": "Parodi 21'; Agüero 49'; Romero 90'",
+      "autores2": "Ognjanovic 12'; Veselinović 29'; Rajkov 74'",
       "publico_arbitro": "",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 2, 15 de junho 19:00: Paraguai 3 x 3 Iugoslávia. Estádio: Eskilstuna, Tunavallen Árbitro: Macko (Tchecoslováquia) Público: 12000. Gols de Paraguai: Parodi 21' Agüero 49' Romero 90'. Gols de Iugoslávia: Ognjanovic 12' Veselinović 29' Rajkov 74'."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 2, 15 de junho 19:00: Paraguai 3 x 3 Iugoslávia. Estádio: Eskilstuna, Tunavallen Árbitro: Macko (Tchecoslováquia) Público: 12000. Gols de Paraguai: Parodi 21'; Agüero 49'; Romero 90'. Gols de Iugoslávia: Ognjanovic 12'; Veselinović 29'; Rajkov 74'."
     },
     {
       "fase": "Fase de grupos > Grupo 3",
@@ -221,12 +221,12 @@
       "gols_time2": 0,
       "nota_placar": "",
       "estadio": "Estádio Råsunda, Estocolmo",
-      "autores1": "Simonsson 17', 64' Liedholm 58' (pen)",
+      "autores1": "Simonsson 17', 64'; Liedholm 58' (pen)",
       "autores2": "",
       "publico_arbitro": "Público: 34 107. Árbitro: Nikolaj Latychev",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 3, 8 de junho: Suécia 3 x 0 México. Estádio: Estádio Råsunda, Estocolmo. Gols de Suécia: Simonsson 17', 64' Liedholm 58' (pen). Público: 34 107. Árbitro: Nikolaj Latychev."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 3, 8 de junho: Suécia 3 x 0 México. Estádio: Estádio Råsunda, Estocolmo. Gols de Suécia: Simonsson 17', 64'; Liedholm 58' (pen). Público: 34 107. Árbitro: Nikolaj Latychev."
     },
     {
       "fase": "Fase de grupos > Grupo 3",
@@ -301,12 +301,12 @@
       "gols_time2": 0,
       "nota_placar": "",
       "estadio": "Sandviken, Järnvallen Árbitro: Eriksson (Finlândia) Público: 13300",
-      "autores1": "Tichy 19', 46' Sándor 54' Bencsis 69'",
+      "autores1": "Tichy 19', 46'; Sándor 54'; Bencsis 69'",
       "autores2": "",
       "publico_arbitro": "",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 3, 15 de junho 19:00: Hungria 4 x 0 México. Estádio: Sandviken, Järnvallen Árbitro: Eriksson (Finlândia) Público: 13300. Gols de Hungria: Tichy 19', 46' Sándor 54' Bencsis 69'."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 3, 15 de junho 19:00: Hungria 4 x 0 México. Estádio: Sandviken, Järnvallen Árbitro: Eriksson (Finlândia) Público: 13300. Gols de Hungria: Tichy 19', 46'; Sándor 54'; Bencsis 69'."
     },
     {
       "fase": "Fase de grupos > Grupo 3",
@@ -317,12 +317,12 @@
       "gols_time2": 1,
       "nota_placar": "",
       "estadio": "Estocolmo, Estádio Råsunda Árbitro: Latychev (União Soviética) Público: 20000",
-      "autores1": "I. Allchurch 55' Medwin 76'",
+      "autores1": "I. Allchurch 55'; Medwin 76'",
       "autores2": "Tichy 33'",
       "publico_arbitro": "",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 3, 17 de junho 19:00: País de Gales 2 x 1 Hungria. Estádio: Estocolmo, Estádio Råsunda Árbitro: Latychev (União Soviética) Público: 20000. Gols de País de Gales: I. Allchurch 55' Medwin 76'. Gols de Hungria: Tichy 33'."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 3, 17 de junho 19:00: País de Gales 2 x 1 Hungria. Estádio: Estocolmo, Estádio Råsunda Árbitro: Latychev (União Soviética) Público: 20000. Gols de País de Gales: I. Allchurch 55'; Medwin 76'. Gols de Hungria: Tichy 33'."
     },
     {
       "fase": "Fase de grupos > Grupo 4",
@@ -333,12 +333,12 @@
       "gols_time2": 0,
       "nota_placar": "",
       "estadio": "Rimnersvallen, Uddevalla",
-      "autores1": "Mazzola 38', 89' Nílton Santos 49'",
+      "autores1": "Mazzola 38', 89'; Nílton Santos 49'",
       "autores2": "",
       "publico_arbitro": "Público: 17 788. Árbitro: Maurice Guigue",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 4, 8 de junho: Brasil 3 x 0 Áustria. Estádio: Rimnersvallen, Uddevalla. Gols de Brasil: Mazzola 38', 89' Nílton Santos 49'. Público: 17 788. Árbitro: Maurice Guigue."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 4, 8 de junho: Brasil 3 x 0 Áustria. Estádio: Rimnersvallen, Uddevalla. Gols de Brasil: Mazzola 38', 89'; Nílton Santos 49'. Público: 17 788. Árbitro: Maurice Guigue."
     },
     {
       "fase": "Fase de grupos > Grupo 4",
@@ -349,12 +349,12 @@
       "gols_time2": 2,
       "nota_placar": "",
       "estadio": "Nya Ullevi, Gotemburgo",
-      "autores1": "Simonyan 13' A. Ivanov 55'",
-      "autores2": "Kevan 66' Finney 85' (pen)",
+      "autores1": "Simonyan 13'; A. Ivanov 55'",
+      "autores2": "Kevan 66'; Finney 85' (pen)",
       "publico_arbitro": "Público: 49 348. Árbitro: István Zsolt",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 4, 8 de junho: União Soviética 2 x 2 Inglaterra. Estádio: Nya Ullevi, Gotemburgo. Gols de União Soviética: Simonyan 13' A. Ivanov 55'. Gols de Inglaterra: Kevan 66' Finney 85' (pen). Público: 49 348. Árbitro: István Zsolt."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 4, 8 de junho: União Soviética 2 x 2 Inglaterra. Estádio: Nya Ullevi, Gotemburgo. Gols de União Soviética: Simonyan 13'; A. Ivanov 55'. Gols de Inglaterra: Kevan 66'; Finney 85' (pen). Público: 49 348. Árbitro: István Zsolt."
     },
     {
       "fase": "Fase de grupos > Grupo 4",
@@ -381,12 +381,12 @@
       "gols_time2": 0,
       "nota_placar": "",
       "estadio": "Rimnersvallen, Uddevalla",
-      "autores1": "Ilyin 15' V. Ivanov 63'",
+      "autores1": "Ilyin 15'; V. Ivanov 63'",
       "autores2": "",
       "publico_arbitro": "Público: 21 239. Árbitro: Carl Frederik Jørgensen",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 4, 11 de junho: União Soviética 2 x 0 Áustria. Estádio: Rimnersvallen, Uddevalla. Gols de União Soviética: Ilyin 15' V. Ivanov 63'. Público: 21 239. Árbitro: Carl Frederik Jørgensen."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 4, 11 de junho: União Soviética 2 x 0 Áustria. Estádio: Rimnersvallen, Uddevalla. Gols de União Soviética: Ilyin 15'; V. Ivanov 63'. Público: 21 239. Árbitro: Carl Frederik Jørgensen."
     },
     {
       "fase": "Fase de grupos > Grupo 4",
@@ -397,12 +397,12 @@
       "gols_time2": 2,
       "nota_placar": "",
       "estadio": "Borås, Ryavallen Árbitro: Bronkhorst (Países Baixos) Público: 16800",
-      "autores1": "Haynes 56' Kevan 74'",
-      "autores2": "Koller 15' Körner 71'",
+      "autores1": "Haynes 56'; Kevan 74'",
+      "autores2": "Koller 15'; Körner 71'",
       "publico_arbitro": "",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 4, 15 de junho 19:00: Inglaterra 2 x 2 Áustria. Estádio: Borås, Ryavallen Árbitro: Bronkhorst (Países Baixos) Público: 16800. Gols de Inglaterra: Haynes 56' Kevan 74'. Gols de Áustria: Koller 15' Körner 71'."
+      "frase": "Copa do Mundo de 1958, Fase de grupos > Grupo 4, 15 de junho 19:00: Inglaterra 2 x 2 Áustria. Estádio: Borås, Ryavallen Árbitro: Bronkhorst (Países Baixos) Público: 16800. Gols de Inglaterra: Haynes 56'; Kevan 74'. Gols de Áustria: Koller 15'; Körner 71'."
     },
     {
       "fase": "Fase de grupos > Grupo 4",
@@ -445,12 +445,12 @@
       "gols_time2": 0,
       "nota_placar": "",
       "estadio": "Norrköping, Idrottsparken",
-      "autores1": "Wisnieski 22' Fontaine 55', 63' Piantoni 68'",
+      "autores1": "Wisnieski 22'; Fontaine 55', 63'; Piantoni 68'",
       "autores2": "",
       "publico_arbitro": "Público: 12 000. Árbitro: Gardeazabal",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase final > Quartas de Finais, 19 de junho: França 4 x 0 Irlanda do Norte. Estádio: Norrköping, Idrottsparken. Gols de França: Wisnieski 22' Fontaine 55', 63' Piantoni 68'. Público: 12 000. Árbitro: Gardeazabal."
+      "frase": "Copa do Mundo de 1958, Fase final > Quartas de Finais, 19 de junho: França 4 x 0 Irlanda do Norte. Estádio: Norrköping, Idrottsparken. Gols de França: Wisnieski 22'; Fontaine 55', 63'; Piantoni 68'. Público: 12 000. Árbitro: Gardeazabal."
     },
     {
       "fase": "Fase final > Quartas de Finais",
@@ -461,12 +461,12 @@
       "gols_time2": 0,
       "nota_placar": "",
       "estadio": "Estocolmo, Estádio Råsunda",
-      "autores1": "Hamrin 49' Simonsson 88'",
+      "autores1": "Hamrin 49'; Simonsson 88'",
       "autores2": "",
       "publico_arbitro": "Público: 45 000. Árbitro: Leafe",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase final > Quartas de Finais, 19 de junho: Suécia 2 x 0 União Soviética. Estádio: Estocolmo, Estádio Råsunda. Gols de Suécia: Hamrin 49' Simonsson 88'. Público: 45 000. Árbitro: Leafe."
+      "frase": "Copa do Mundo de 1958, Fase final > Quartas de Finais, 19 de junho: Suécia 2 x 0 União Soviética. Estádio: Estocolmo, Estádio Råsunda. Gols de Suécia: Hamrin 49'; Simonsson 88'. Público: 45 000. Árbitro: Leafe."
     },
     {
       "fase": "Fase final > Quartas de Finais",
@@ -509,12 +509,12 @@
       "gols_time2": 2,
       "nota_placar": "",
       "estadio": "Estádio Råsunda, Suécia",
-      "autores1": "Vavá 2' Didi 39' Pelé 52', 64', 75'",
-      "autores2": "Fontaine 9' Piantoni 83'",
+      "autores1": "Vavá 2'; Didi 39'; Pelé 52', 64', 75'",
+      "autores2": "Fontaine 9'; Piantoni 83'",
       "publico_arbitro": "Público: 27 100. Árbitro: Benjamin Griffiths",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase final > Semifinais, 24 de junho: Brasil 5 x 2 França. Estádio: Estádio Råsunda, Suécia. Gols de Brasil: Vavá 2' Didi 39' Pelé 52', 64', 75'. Gols de França: Fontaine 9' Piantoni 83'. Público: 27 100. Árbitro: Benjamin Griffiths."
+      "frase": "Copa do Mundo de 1958, Fase final > Semifinais, 24 de junho: Brasil 5 x 2 França. Estádio: Estádio Råsunda, Suécia. Gols de Brasil: Vavá 2'; Didi 39'; Pelé 52', 64', 75'. Gols de França: Fontaine 9'; Piantoni 83'. Público: 27 100. Árbitro: Benjamin Griffiths."
     },
     {
       "fase": "Fase final > Semifinais",
@@ -525,12 +525,12 @@
       "gols_time2": 1,
       "nota_placar": "",
       "estadio": "Gotemburgo, Estádio Ullevi",
-      "autores1": "Skoglund 32' Gren 81' Hamrin 88'",
+      "autores1": "Skoglund 32'; Gren 81'; Hamrin 88'",
       "autores2": "Schäfer 24'",
       "publico_arbitro": "Público: 50 000. Árbitro: Zsolt",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase final > Semifinais, 24 de junho: Suécia 3 x 1 Alemanha Ocidental. Estádio: Gotemburgo, Estádio Ullevi. Gols de Suécia: Skoglund 32' Gren 81' Hamrin 88'. Gols de Alemanha Ocidental: Schäfer 24'. Público: 50 000. Árbitro: Zsolt."
+      "frase": "Copa do Mundo de 1958, Fase final > Semifinais, 24 de junho: Suécia 3 x 1 Alemanha Ocidental. Estádio: Gotemburgo, Estádio Ullevi. Gols de Suécia: Skoglund 32'; Gren 81'; Hamrin 88'. Gols de Alemanha Ocidental: Schäfer 24'. Público: 50 000. Árbitro: Zsolt."
     },
     {
       "fase": "Fase final > Disputa pelo 3º lugar",
@@ -541,12 +541,12 @@
       "gols_time2": 3,
       "nota_placar": "",
       "estadio": "Gotemburgo, Estádio Ullevi",
-      "autores1": "Fontaine 16', 36', 78', 89' Kopa 27' (pen) Douis 50'",
-      "autores2": "Cieslarczyk 18' Rahn 52' Schäfer 84'",
+      "autores1": "Fontaine 16', 36', 78', 89'; Kopa 27' (pen); Douis 50'",
+      "autores2": "Cieslarczyk 18'; Rahn 52'; Schäfer 84'",
       "publico_arbitro": "Público: 25 000. Árbitro: Brozzi",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase final > Disputa pelo 3º lugar, 28 de junho: França 6 x 3 Alemanha Ocidental. Estádio: Gotemburgo, Estádio Ullevi. Gols de França: Fontaine 16', 36', 78', 89' Kopa 27' (pen) Douis 50'. Gols de Alemanha Ocidental: Cieslarczyk 18' Rahn 52' Schäfer 84'. Público: 25 000. Árbitro: Brozzi."
+      "frase": "Copa do Mundo de 1958, Fase final > Disputa pelo 3º lugar, 28 de junho: França 6 x 3 Alemanha Ocidental. Estádio: Gotemburgo, Estádio Ullevi. Gols de França: Fontaine 16', 36', 78', 89'; Kopa 27' (pen); Douis 50'. Gols de Alemanha Ocidental: Cieslarczyk 18'; Rahn 52'; Schäfer 84'. Público: 25 000. Árbitro: Brozzi."
     },
     {
       "fase": "Fase final > Final",
@@ -557,12 +557,12 @@
       "gols_time2": 2,
       "nota_placar": "",
       "estadio": "Estádio Råsunda, Suécia",
-      "autores1": "Vavá 9', 32' Pelé 55', 90' Zagallo 68'",
-      "autores2": "Liedholm 4' Simonsson 80'",
+      "autores1": "Vavá 9', 32'; Pelé 55', 90'; Zagallo 68'",
+      "autores2": "Liedholm 4'; Simonsson 80'",
       "publico_arbitro": "Público: 49 737. Árbitro: Maurice Guigue (FFF)",
       "penaltis": null,
       "observacao": "",
-      "frase": "Copa do Mundo de 1958, Fase final > Final, 29 de junho de 1958: Brasil 5 x 2 Suécia. Estádio: Estádio Råsunda, Suécia. Gols de Brasil: Vavá 9', 32' Pelé 55', 90' Zagallo 68'. Gols de Suécia: Liedholm 4' Simonsson 80'. Público: 49 737. Árbitro: Maurice Guigue (FFF)."
+      "frase": "Copa do Mundo de 1958, Fase final > Final, 29 de junho de 1958: Brasil 5 x 2 Suécia. Estádio: Estádio Råsunda, Suécia. Gols de Brasil: Vavá 9', 32'; Pelé 55', 90'; Zagallo 68'. Gols de Suécia: Liedholm 4'; Simonsson 80'. Público: 49 737. Árbitro: Maurice Guigue (FFF)."
     }
   ]
 }

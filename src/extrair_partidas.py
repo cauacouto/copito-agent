@@ -3,7 +3,8 @@
 Le dados/html/AAAA.json e grava dados/partidas/AAAA.json. Cada quadro e uma tabela:
   linha 1: data | time 1 | placar | time 2 | estadio
   linha 2: hora | gols 1 | relatorio | gols 2 | publico e arbitro
-Linhas extras (penaltis, por exemplo) sao mantidas como observacao.
+Os penaltis vem em uma tabela logo abaixo. Quando falta o quadro de um jogo (1930 e
+parte de 2014), ele e completado por tabelas resumidas, sem os autores dos gols.
 """
 import json
 import re
@@ -21,10 +22,22 @@ JOGOS_ESPERADOS = dict(zip(ANOS, [18, 17, 18, 22, 26, 35, 32, 32, 32, 38, 38, 52
 
 
 def limpar(texto):
-    texto = re.sub(r"\[\s*carece de fontes\s*\]\s*\??", "", texto)
-    texto = re.sub(r"\s+", " ", texto).strip()
+    texto = re.sub(r"\s+", " ", texto)
+    texto = re.sub(r"\[ ?carece de fontes ?\] ?\??", "", texto)
+    texto = re.sub(r" +", " ", texto).strip()
     texto = re.sub(r"\s+([,.;:)])", r"\1", texto)
     return texto.replace("( ", "(")
+
+
+def separar_autores(celula):
+    """Um item de lista (ou linha) por autor, separados por ponto e virgula."""
+    marca = "␞"
+    for quebra in celula.find_all("br"):
+        quebra.replace_with(marca)
+    for item in celula.find_all(["li", "p"]):
+        item.append(marca)
+    textos = celula.get_text(" ").split(marca)
+    return "; ".join(t for t in map(limpar, textos) if t)
 
 
 def linhas_proprias(tabela):
@@ -97,16 +110,38 @@ def quadros(sopa, fase_fixa=None):
         gols1, gols2, nota = PLACAR.match(placar).groups()
         tem_segunda = len(linhas) > 1 and len(linhas[1]) == 5
         segunda = linhas[1] if tem_segunda else ["", "", "", "", ""]
+        autores = ["", ""]
+        if tem_segunda:
+            trs = [tr for tr in tabela.find_all("tr") if tr.find_parent("table") is tabela]
+            celulas = trs[1].find_all(["td", "th"], recursive=False)
+            autores = [separar_autores(celulas[1]), separar_autores(celulas[3])]
         extras = linhas[2:] if tem_segunda else linhas[1:]
         publico = re.sub(r"(Árbitro:) [A-Z]{3} ", r"\1 ", segunda[4])
         yield {
             "fase": fase_fixa or fase_de(tabela), "data": data, "time1": time1, "time2": time2,
             "gols_time1": int(gols1), "gols_time2": int(gols2), "nota_placar": nota,
-            "estadio": estadio, "autores1": segunda[1], "autores2": segunda[3],
+            "estadio": estadio, "autores1": autores[0], "autores2": autores[1],
             "publico_arbitro": publico.replace(" Árbitro:", ". Árbitro:"),
             "penaltis": penaltis_de(tabela),
             "observacao": "; ".join(" ".join(c for c in l if c) for l in extras if any(l)),
         }
+
+
+def tabelas_resumidas(sopa):
+    """Resumo com linha de data seguida de linhas: time 1 | placar | time 2 | local."""
+    for tabela in sopa.find_all("table"):
+        data = ""
+        for linha in linhas_proprias(tabela):
+            if len(linha) == 1:
+                data = linha[0]
+            elif len(linha) == 4 and PLACAR.match(linha[1]):
+                gols1, gols2, nota = PLACAR.match(linha[1]).groups()
+                yield {
+                    "fase": fase_de(tabela), "data": data, "time1": linha[0], "time2": linha[2],
+                    "gols_time1": int(gols1), "gols_time2": int(gols2), "nota_placar": nota,
+                    "estadio": linha[3], "autores1": "", "autores2": "",
+                    "publico_arbitro": "", "penaltis": None, "observacao": "",
+                }
 
 
 def linhas_com_rowspan(tabela):
@@ -155,7 +190,11 @@ def extrair(ano):
     if len(partidas) < JOGOS_ESPERADOS[ano]:
         chave = lambda p: (frozenset((p["time1"], p["time2"])), p["gols_time1"] + p["gols_time2"])
         ja_tem = {chave(p) for p in partidas}
-        partidas += [p for p in lista_de_jogos(sopa) if chave(p) not in ja_tem]
+        for fonte in (tabelas_resumidas, lista_de_jogos):
+            for p in fonte(sopa):
+                if len(partidas) < JOGOS_ESPERADOS[ano] and chave(p) not in ja_tem:
+                    partidas.append(p)
+                    ja_tem.add(chave(p))
     for partida in partidas:
         partida["frase"] = montar_frase(ano, partida)
     return partidas

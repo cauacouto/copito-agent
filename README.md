@@ -29,4 +29,14 @@ Máquina: i5-3450 (AVX, sem AVX2), 8 GB de RAM, sem GPU dedicada, Python 3.12.
 
 `src\baixar_artigos.py` salva em `dados/artigos/` o artigo geral e o de cada Copa. Texto da Wikipedia em portugues, licenca CC BY-SA 4.0; cada JSON guarda o endereco da revisao usada.
 
-Limite conhecido: o texto puro nao traz tabelas nem os quadros de resultado das partidas.
+O texto puro nao traz tabelas nem quadros de partida. Por isso:
+
+```powershell
+.\.venv\Scripts\python.exe srcaixar_artigos.py    # artigo geral e um por Copa
+.\.venv\Scripts\python.exe srcaixar_extras.py     # artigos das finais e HTML (cache local)
+.\.venv\Scripts\python.exe src\extrair_partidas.py  # uma frase por jogo em dados/partidas/
+```
+
+Jogos completados por tabela resumida (1930 e parte de 2014) nao tem autores dos gols.
+
+Alguns quadros da propria Wikipedia listam menos gols que o placar (casos em 1970, 2006 e 2026).
