@@ -1,6 +1,6 @@
 """Agente das Copas: busca hibrida + modelo local respondendo com base nos trechos.
 
-Uso: python src/agente.py [--mostrar-trechos]
+Uso: python src/agente.py [--mostrar-trechos] [--pensar] [--modelo arquivo.gguf]
 """
 import argparse
 import re
@@ -11,25 +11,31 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
 from recuperar import Recuperador
-from servidor_llm import servidor_llm
+from servidor_llm import MODELO, servidor_llm
 
 NAO_ENCONTREI = "Não encontrei essa informação na base."
 
+REGRAS = (
+    "Você responde perguntas sobre as Copas do Mundo de futebol masculino (1930 a 2026).\n"
+    "Regras:\n"
+    "1. Use somente as informações dos trechos numerados. Não use conhecimento próprio.\n"
+    f"2. Se os trechos não trazem a resposta, responda exatamente: \"{NAO_ENCONTREI}\"\n"
+    "3. Responda em português, de forma curta e direta (até 3 frases).\n"
+    "4. Depois de cada informação, indique entre colchetes o número do trecho de onde ela veio, por exemplo [2].\n"
+    "Exemplo: se perguntarem algo que não aparece nos trechos (como a capital de um país, "
+    f"ou o resultado de uma Copa que não está nos trechos), responda apenas \"{NAO_ENCONTREI}\""
+)
+# Modelos pequenos esquecem regras distantes: repetimos a principal junto da pergunta.
+LEMBRETE = ("Responda usando só os trechos acima, citando os números. Se a resposta não estiver "
+            f"neles, escreva apenas: {NAO_ENCONTREI}")
+PERGUNTA = "Trechos:\n{contexto}\n\nPergunta: {pergunta}\n\n" + LEMBRETE
+
 PROMPT = ChatPromptTemplate.from_messages([
-    ("system",
-     "Você responde perguntas sobre as Copas do Mundo de futebol masculino (1930 a 2026).\n"
-     "Regras:\n"
-     "1. Use somente as informações dos trechos numerados. Não use conhecimento próprio.\n"
-     f"2. Se os trechos não trazem a resposta, responda exatamente: \"{NAO_ENCONTREI}\"\n"
-     "3. Responda em português, de forma curta e direta (até 3 frases).\n"
-     "4. Depois de cada informação, indique entre colchetes o número do trecho de onde ela veio, por exemplo [2].\n"
-     "Exemplo: se perguntarem algo que não aparece nos trechos (como a capital de um país, "
-     f"ou o resultado de uma Copa que não está nos trechos), responda apenas \"{NAO_ENCONTREI}\""),
-    # Modelos pequenos esquecem regras distantes: repetimos a principal junto da pergunta.
-    ("human", "Trechos:\n{contexto}\n\nPergunta: {pergunta}\n\n"
-              "Responda usando só os trechos acima, citando os números. Se a resposta não estiver "
-              f"neles, escreva apenas: {NAO_ENCONTREI}"),
+    ("system", REGRAS),
+    ("human", PERGUNTA + " Escreva somente a resposta final, sem explicar o raciocínio."),
 ])
+# Tokens que o modelo pode gerar. Pensando, o raciocinio tambem conta nesse limite.
+MAX_TOKENS = {False: 250, True: 700}
 
 
 def montar_contexto(trechos):
@@ -37,18 +43,22 @@ def montar_contexto(trechos):
 
 
 class Agente:
-    def __init__(self, url_llm, recuperador=None):
+    def __init__(self, url_llm, recuperador=None, pensar=False):
         self.recuperador = recuperador or Recuperador.criar()
         llm = ChatOpenAI(base_url=url_llm, api_key="local", model="local",
-                         temperature=0, max_tokens=250, timeout=900)
+                         temperature=0, max_tokens=MAX_TOKENS[pensar], timeout=900)
         # LCEL: o prompt preenchido vai para o modelo, e o texto da resposta e extraido.
+        # Com o pensamento ligado, o servidor devolve o raciocinio em outro campo:
+        # aqui chega so a resposta final.
         self.cadeia = PROMPT | llm | StrOutputParser()
 
     def responder(self, pergunta):
         trechos = self.recuperador.invoke(pergunta)
         texto = self.cadeia.invoke({"contexto": montar_contexto(trechos), "pergunta": pergunta})
-        texto = re.sub(r"<think>.*?</think>", "", texto, flags=re.S).strip()
-        citados = sorted({int(n) for n in re.findall(r"\[(\d+)\]", texto) if 1 <= int(n) <= len(trechos)})
+        texto = re.sub(r"<think>.*?</think>", "", texto, flags=re.S).strip() or "[sem resposta final]"
+        numeros = re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", texto)
+        citados = sorted({int(n) for grupo in numeros for n in grupo.split(",")
+                          if 1 <= int(n) <= len(trechos)})
         return {"resposta": texto, "trechos": trechos, "citados": citados}
 
 
@@ -64,11 +74,13 @@ def mostrar_fontes(resultado):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mostrar-trechos", action="store_true")
+    parser.add_argument("--pensar", action="store_true", help="liga o modo de pensamento do modelo")
+    parser.add_argument("--modelo", default=MODELO.name, help="arquivo .gguf dentro de modelos/")
     args = parser.parse_args()
 
     print("Carregando a busca e o modelo...")
-    with servidor_llm() as url:
-        agente = Agente(url)
+    with servidor_llm(MODELO.parent / args.modelo, pensar=args.pensar) as url:
+        agente = Agente(url, pensar=args.pensar)
         print("Pronto. Texto da Wikipédia (CC BY-SA 4.0). Enter vazio para sair.")
         while True:
             pergunta = input("\nPergunta: ").strip()

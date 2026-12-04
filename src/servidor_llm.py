@@ -20,7 +20,7 @@ def _pronto(url):
 
 
 @contextmanager
-def servidor_llm(modelo=MODELO, porta=PORTA, contexto=4096):
+def servidor_llm(modelo=MODELO, porta=PORTA, contexto=4096, pensar=False):
     """Devolve o endereco da API compativel com a da OpenAI (usada pelo LangChain)."""
     url = f"http://127.0.0.1:{porta}"
     if _pronto(url):  # ja existe um servidor rodando: reaproveita
@@ -30,7 +30,10 @@ def servidor_llm(modelo=MODELO, porta=PORTA, contexto=4096):
     processo = subprocess.Popen(
         [str(SERVIDOR), "-m", str(modelo), "--host", "127.0.0.1", "--port", str(porta),
          "-c", str(contexto), "-t", "4", "--jinja",
-         "--reasoning-budget", "0"],  # desliga o "pensamento" do Qwen3: respostas mais rapidas
+         # Sem pensar: resposta direta e mais rapida. Pensando: o servidor separa o
+         # raciocinio (reasoning_content) da resposta final (content).
+         "--reasoning-budget", "400" if pensar else "0",
+         "--reasoning-budget-message", "Vou responder agora."],
         stdout=log, stderr=subprocess.STDOUT,
     )
     try:

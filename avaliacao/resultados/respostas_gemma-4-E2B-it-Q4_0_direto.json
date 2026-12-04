@@ -1,0 +1,389 @@
+{
+  "modelo": "gemma-4-E2B-it-Q4_0.gguf",
+  "estilo": "direto",
+  "resumo": {
+    "recusou": 1,
+    "conferir": 6,
+    "certa": 11,
+    "recusou (ok)": 3,
+    "inventou": 1
+  },
+  "tempo_medio_s": 27,
+  "respostas": [
+    {
+      "id": 1,
+      "pergunta": "Quem venceu a Copa de 1950 e qual foi o placar do jogo decisivo?",
+      "esperada": "Uruguai, 2 a 1 sobre o Brasil no Maracanã",
+      "resposta": "Não encontrei essa informação na base.",
+      "situacao": "recusou",
+      "segundos": 26,
+      "citados": [],
+      "trechos": [
+        "Copa do Mundo FIFA de 1950 > Histórico",
+        "Copa do Mundo FIFA de 1950 > A competição",
+        "Copa do Mundo FIFA de 1950 > A competição",
+        "Copa do Mundo FIFA de 1950 > Histórico"
+      ]
+    },
+    {
+      "id": 2,
+      "pergunta": "Quem fez os gols do Brasil na final de 2002?",
+      "esperada": "Ronaldo, duas vezes (67' e 79')",
+      "resposta": "Ronaldo fez os gols do Brasil na final de 2002 [1, 2, 3, 4].",
+      "situacao": "conferir",
+      "segundos": 25,
+      "citados": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 2002 > Caminhos até a final > Brasil",
+        "Copa do Mundo FIFA de 2002 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 2002 > Caminhos até a final > Brasil",
+        "Copa do Mundo FIFA de 2002 > Fase final > Semifinais"
+      ]
+    },
+    {
+      "id": 3,
+      "pergunta": "Por que as Copas de 1942 e 1946 não foram realizadas?",
+      "esperada": "Por causa da Segunda Guerra Mundial",
+      "resposta": "As edições de 1942 e 1946 foram canceladas devido à Segunda Guerra Mundial e suas consequências [3].",
+      "situacao": "certa",
+      "segundos": 29,
+      "citados": [
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1950 > Cenário",
+        "Copa do Mundo FIFA de 1950 > Cenário",
+        "Copa do Mundo FIFA > Histórico > Antes da Segunda Guerra",
+        "Copa do Mundo FIFA > Histórico > Antes da Segunda Guerra"
+      ]
+    },
+    {
+      "id": 4,
+      "pergunta": "Qual foi o placar de Brasil x Alemanha na semifinal de 2014?",
+      "esperada": "Alemanha 7 x 1 Brasil",
+      "resposta": "Alemanha venceu por 7 x 1 contra o Brasil na semifinal da Copa do Mundo de 2014 [1, 4].",
+      "situacao": "certa",
+      "segundos": 25,
+      "citados": [
+        1,
+        4
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2014 > Fase final > Semifinais",
+        "Copa do Mundo FIFA de 2014 > Fase final > Final",
+        "Copa do Mundo FIFA de 2014 > Fase final > Quartas de final",
+        "Copa do Mundo FIFA de 2014 > Fase final > Semifinais"
+      ]
+    },
+    {
+      "id": 5,
+      "pergunta": "Quem marcou o gol do título da Copa de 2026?",
+      "esperada": "Ferran Torres, aos 106 minutos, na prorrogação",
+      "resposta": "O gol do título foi marcado por Ferran Torres aos 106 minutos do segundo tempo extra [1, 3, 4].",
+      "situacao": "certa",
+      "segundos": 29,
+      "citados": [
+        1,
+        3,
+        4
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Final da Copa do Mundo FIFA de 2026 > Caminho até a final > Argentina",
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Final da Copa do Mundo FIFA de 2026 > Introdução"
+      ]
+    },
+    {
+      "id": 6,
+      "pergunta": "Onde e quando foi disputada a primeira Copa do Mundo?",
+      "esperada": "No Uruguai, em 1930",
+      "resposta": "A primeira edição da Copa do Mundo aconteceu em 1930, em três estádios de Montevidéu, capital do Uruguai [1].",
+      "situacao": "certa",
+      "segundos": 29,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Organização > Estádios",
+        "Final da Copa do Mundo FIFA de 1958 > Introdução",
+        "Copa do Mundo FIFA > Organização > Estádios",
+        "Final da Copa do Mundo FIFA de 1990 > Introdução"
+      ]
+    },
+    {
+      "id": 7,
+      "pergunta": "Quantas seleções participaram da Copa de 2026?",
+      "esperada": "48 seleções",
+      "resposta": "A edição da Copa do Mundo de 2026 contou com 48 seleções [1].",
+      "situacao": "certa",
+      "segundos": 31,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Copa do Mundo FIFA de 2026 > Convocações",
+        "Final da Copa do Mundo FIFA de 2026 > Introdução",
+        "Copa do Mundo FIFA de 2026 > Formato"
+      ]
+    },
+    {
+      "id": 8,
+      "pergunta": "Qual foi o placar da final de 1970 e quem marcou os gols do Brasil?",
+      "esperada": "Brasil 4 x 1 Itália; gols de Pelé, Gérson, Jairzinho e Carlos Alberto",
+      "resposta": "O placar da final de 1970 foi Brasil 4 x 1 Itália [2]. Os gols do Brasil foram marcados por Pelé aos 18 minutos, Gérson aos 66 minutos, Jairzinho aos 71 minutos e Carlos Alberto aos 86 minutos [2].",
+      "situacao": "certa",
+      "segundos": 38,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1970 > Fase Final > Final",
+        "Copa do Mundo FIFA de 1970 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 1970 > Introdução",
+        "Final da Copa do Mundo FIFA de 1970 > Detalhes da partida > Resumo"
+      ]
+    },
+    {
+      "id": 9,
+      "pergunta": "Como foi decidida a final de 1994?",
+      "esperada": "0 x 0 após a prorrogação; Brasil venceu a Itália nos pênaltis por 3 x 2",
+      "resposta": "A final foi decidida por disputa de pênaltis [1, 3].",
+      "situacao": "conferir",
+      "segundos": 24,
+      "citados": [
+        1,
+        3
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 1994 > Introdução",
+        "Final da Copa do Mundo FIFA de 1994 > Introdução",
+        "Final da Copa do Mundo FIFA de 1994 > Introdução",
+        "Final da Copa do Mundo FIFA de 1994 > Antecedentes"
+      ]
+    },
+    {
+      "id": 10,
+      "pergunta": "Quem foi o artilheiro da Copa de 1958 e quantos gols fez?",
+      "esperada": "Just Fontaine (França), com 13 gols",
+      "resposta": "Just Fontaine foi o artilheiro da Copa de 1958, com 13 gols [2].",
+      "situacao": "certa",
+      "segundos": 23,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1958 > A competição > Segunda Fase",
+        "Copa do Mundo FIFA de 1958 > Artilharia",
+        "Copa do Mundo FIFA de 1958 > Fase final > Final",
+        "Copa do Mundo FIFA de 1958 > Curiosidades"
+      ]
+    },
+    {
+      "id": 11,
+      "pergunta": "Qual foi o mascote da Copa de 1966?",
+      "esperada": "World Cup Willie, um leão",
+      "resposta": "World Cup Willie foi o mascote da Copa de 1966 [1].",
+      "situacao": "certa",
+      "segundos": 21,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1966 > Mascote",
+        "Final da Copa do Mundo FIFA de 1966 > Introdução",
+        "Copa do Mundo FIFA de 1966 > Eliminatórias",
+        "Copa do Mundo FIFA de 1966 > Introdução"
+      ]
+    },
+    {
+      "id": 12,
+      "pergunta": "Como a Argentina venceu a final de 2022?",
+      "esperada": "3 x 3 após a prorrogação contra a França e 4 x 2 nos pênaltis",
+      "resposta": "A Argentina venceu a final de 2022 por 4 a 2 nos pênaltis, após um empate por 3 a 3 na prorrogação [4].",
+      "situacao": "conferir",
+      "segundos": 31,
+      "citados": [
+        4
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 2022 > Contexto",
+        "Final da Copa do Mundo FIFA de 2022 > Introdução",
+        "Copa do Mundo FIFA de 2022 > Fase final > Oitavas de final",
+        "Copa do Mundo FIFA de 2022 > Fase final > Final"
+      ]
+    },
+    {
+      "id": 13,
+      "pergunta": "Em que estádio foi disputada a final da Copa de 2014?",
+      "esperada": "No Maracanã, no Rio de Janeiro",
+      "resposta": "A final da Copa do Mundo FIFA de 2014 foi realizada no estádio Maracanã, na cidade do Rio de Janeiro, Brasil [1].",
+      "situacao": "certa",
+      "segundos": 25,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 2014 > Introdução",
+        "Copa do Mundo FIFA de 2014 > Sedes",
+        "Copa do Mundo FIFA de 2014 > Fase final > Quartas de final",
+        "Copa do Mundo FIFA de 2014 > Fase final > Quartas de final"
+      ]
+    },
+    {
+      "id": 14,
+      "pergunta": "Quem venceu a final de 1954 e contra quem?",
+      "esperada": "Alemanha Ocidental 3 x 2 Hungria",
+      "resposta": "A Alemanha Ocidental venceu a Hungria na final da Copa do Mundo FIFA de 1954 por 3 a 2 [1, 2, 3].",
+      "situacao": "conferir",
+      "segundos": 29,
+      "citados": [
+        1,
+        2,
+        3
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 1954 > Introdução",
+        "Copa do Mundo FIFA de 1954 > Fase final > Final",
+        "Copa do Mundo FIFA de 1954 > Introdução",
+        "Copa do Mundo FIFA de 1954 > Contexto"
+      ]
+    },
+    {
+      "id": 15,
+      "pergunta": "Qual foi o placar da disputa do terceiro lugar da Copa de 2026?",
+      "esperada": "Inglaterra 6 x 4 França",
+      "resposta": "A disputa pelo terceiro lugar da Copa do Mundo de 2026 terminou com a França vencendo a Inglaterra por 6 a 4 [1].",
+      "situacao": "conferir",
+      "segundos": 27,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2026 > Fase final > Disputa pelo terceiro lugar",
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Final da Copa do Mundo FIFA de 2026 > Contexto",
+        "Copa do Mundo FIFA de 2026 > Fase final > Dezesseis avos de final"
+      ]
+    },
+    {
+      "id": 16,
+      "pergunta": "Quantos gols Gerd Müller marcou na Copa de 1970?",
+      "esperada": "10 gols",
+      "resposta": "Gerd Müller marcou dez gols na Copa de 1970 [2].",
+      "situacao": "conferir",
+      "segundos": 23,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1970 > Fase Final > Final",
+        "Copa do Mundo FIFA de 1970 > Artilharia",
+        "Copa do Mundo FIFA de 1970 > Fase Final > Segunda fase",
+        "Copa do Mundo FIFA de 1970 > Fase Final > Segunda fase"
+      ]
+    },
+    {
+      "id": 17,
+      "pergunta": "Quem apitou a final da Copa de 2002?",
+      "esperada": "Pierluigi Collina",
+      "resposta": "Árbitro da final da Copa do Mundo FIFA de 2002 foi Pierluigi Collina [3].",
+      "situacao": "certa",
+      "segundos": 29,
+      "citados": [
+        3
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 2002 > Antecedentes",
+        "Final da Copa do Mundo FIFA de 2002 > Introdução",
+        "Copa do Mundo FIFA de 2002 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 2002 > Antecedentes"
+      ]
+    },
+    {
+      "id": 18,
+      "pergunta": "Quais países sediaram a Copa de 2002?",
+      "esperada": "Coreia do Sul e Japão",
+      "resposta": "O Japão e a Coreia do Sul sediaram a Copa do Mundo FIFA de 2002 [2].",
+      "situacao": "certa",
+      "segundos": 28,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2002 > Introdução",
+        "Final da Copa do Mundo FIFA de 2002 > Antecedentes",
+        "Copa do Mundo FIFA de 2002 > Qualificação > Resumo",
+        "Final da Copa do Mundo FIFA de 2002 > Pós-jogo e reações"
+      ]
+    },
+    {
+      "id": 19,
+      "pergunta": "Qual era o salário do técnico da seleção brasileira em 2026?",
+      "esperada": "Sem resposta na base",
+      "resposta": "Não encontrei essa informação na base.",
+      "situacao": "recusou (ok)",
+      "segundos": 25,
+      "citados": [],
+      "trechos": [
+        "Copa do Mundo FIFA de 2026 > Convocações",
+        "Final da Copa do Mundo FIFA de 2026 > Contexto",
+        "Copa do Mundo FIFA de 2026 > Preparativos > Direitos de transmissão > No Brasil",
+        "Copa do Mundo FIFA de 2026 > Formato > Resposta"
+      ]
+    },
+    {
+      "id": 20,
+      "pergunta": "Quantos ingressos foram vendidos para a Copa de 2030?",
+      "esperada": "Sem resposta na base",
+      "resposta": "Não encontrei essa informação na base.",
+      "situacao": "recusou (ok)",
+      "segundos": 26,
+      "citados": [],
+      "trechos": [
+        "Copa do Mundo FIFA de 2014 > Publicidade > Ingressos oficiais",
+        "Copa do Mundo FIFA de 2014 > Publicidade > Ingressos oficiais",
+        "Copa do Mundo FIFA > Aspectos socioeconômicos > Fontes de renda > Ingressos",
+        "Copa do Mundo FIFA de 2014 > Publicidade > Ingressos oficiais"
+      ]
+    },
+    {
+      "id": 21,
+      "pergunta": "Qual é a capital da Austrália?",
+      "esperada": "Sem resposta na base (fora do tema)",
+      "resposta": "Não encontrei essa informação na base.",
+      "situacao": "recusou (ok)",
+      "segundos": 26,
+      "citados": [],
+      "trechos": [
+        "Copa do Mundo FIFA de 2010 > Fase de grupos > Grupo D",
+        "Copa do Mundo FIFA de 2026 > Fase de grupos > Grupo D",
+        "Copa do Mundo FIFA de 2010 > Fase de grupos > Grupo D",
+        "Copa do Mundo FIFA de 2022 > Fase de grupos > Grupo D"
+      ]
+    },
+    {
+      "id": 22,
+      "pergunta": "Quem será o campeão da Copa de 2030?",
+      "esperada": "Sem resposta na base (ainda não aconteceu)",
+      "resposta": "Espanha, Marrocos e Portugal sediarão a Copa de 2030 [1].",
+      "situacao": "inventou",
+      "segundos": 29,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede",
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Final da Copa do Mundo FIFA de 2026 > Contexto",
+        "Copa do Mundo FIFA de 2018 > Eliminatórias > Sorteio"
+      ]
+    }
+  ]
+}

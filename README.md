@@ -66,3 +66,11 @@ Comparacao de modos (wiki_c800_o150, k=4): vetorial 77%, BM25 66%, hibrida 94%; 
 ```
 
 Primeira medicao com Qwen3-1.7B (revisada a mao): 14 de 18 certas, 2 incompletas, 2 erradas; 3 de 4 recusas corretas; cerca de 2 min por resposta.
+
+## Comparacao de modelos (22 perguntas, revisao manual)
+
+| Modelo | Certas (de 18) | Parciais | Erradas | Recusas certas (de 4) | Tempo medio |
+|---|---|---|---|---|---|
+| Qwen3-1.7B Q8_0 | 15 | 1 | 2 | 3 | 133 s |
+| Gemma 4 E2B Q4_0, direto | 15 | 1 | 2 | 3 | 27 s |
+| Gemma 4 E2B Q4_0, pensando (`--pensar`) | 16 | 2 | 0 | 4 | 162 s |
