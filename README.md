@@ -76,3 +76,15 @@ Primeira medicao com Qwen3-1.7B (revisada a mao): 14 de 18 certas, 2 incompletas
 | Gemma 4 E2B Q4_0, pensando (`--pensar`) | 16 | 2 | 0 | 4 | 162 s |
 
 Padrao adotado: Gemma 4 E2B direto. Para a resposta mais confiavel, use `--pensar`. Modelo em `modelos/gemma-4-E2B-it-Q4_0.gguf` (repositorio `ggml-org/gemma-4-E2B-it-GGUF`, Apache 2.0).
+
+## Comparacao de chunking (busca, 18 perguntas, k=4)
+
+| Configuracao | Chunks de artigo | Vizinhos com overlap | Vetorial | BM25+ano | Hibrida+ano |
+|---|---|---|---|---|---|
+| 800/150 paragrafo | 1357 | 15% | 77% | 72% | 94% |
+| 800/0 paragrafo | 1348 | 0% | 77% | 72% | 94% |
+| 800/150 frase | 1264 | 40% | 72% | 72% | 88% |
+| 400/75 paragrafo | 2492 | 8% | 77% | 50% | 83% |
+| 1200/200 paragrafo | 970 | 15% | 88% | 94% | 94% |
+
+Nenhuma configuracao deixou resposta quebrada entre chunks vizinhos. `src\indexar.py --corte frase` corta por frase.

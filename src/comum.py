@@ -10,8 +10,8 @@ PASTA_INDICE = RAIZ / "indice"
 MODELO_EMBEDDINGS = "intfloat/multilingual-e5-small"
 
 
-def nome_colecao(tamanho, overlap):
-    return f"wiki_c{tamanho}_o{overlap}"
+def nome_colecao(tamanho, overlap, corte="paragrafo"):
+    return f"wiki_c{tamanho}_o{overlap}" + ("" if corte == "paragrafo" else f"_{corte}")
 
 
 def criar_embeddings(mostrar_progresso=False):

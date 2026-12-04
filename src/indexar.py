@@ -17,6 +17,13 @@ TITULO_SECAO = re.compile(r"^(={2,6})\s*(.*?)\s*\1\s*$", re.M)
 IGNORAR = re.compile(r"^(Refer[eê]ncias|Notas|Notas e refer[eê]ncias|Liga[cç][oõ]es externas|"
                      r"Ver tamb[eé]m|Bibliografia|Leitura adicional)$", re.I)
 MINIMO_CARACTERES = 40
+# O divisor tenta o primeiro separador; se o pedaco ainda for grande, tenta o proximo.
+# O overlap so aparece quando um chunk e montado juntando pedacos menores: cortando
+# por paragrafo ele e raro; cortando por frase ele quase sempre acontece.
+SEPARADORES = {
+    "paragrafo": ["\n\n", "\n", ". ", " ", ""],
+    "frase": [". ", "\n", " ", ""],
+}
 
 
 def secoes(texto):
@@ -72,30 +79,38 @@ def documentos_das_partidas():
 
 
 def mostrar_overlap(documentos):
-    """Exibe dois chunks seguidos da mesma secao para ver a parte repetida."""
+    """Conta quantos pares de chunks vizinhos repetem um trecho e mostra um exemplo."""
+    pares, repetidos, exemplo = 0, [], None
     for anterior, atual in zip(documentos, documentos[1:]):
-        if anterior.metadata["secao"] == atual.metadata["secao"] and anterior.metadata["fonte"] == atual.metadata["fonte"]:
-            fim = anterior.page_content.split("\n", 1)[1]
-            inicio = atual.page_content.split("\n", 1)[1]
-            comum = next((fim[i:] for i in range(len(fim)) if inicio.startswith(fim[i:]) and len(fim) - i > 20), "")
-            print(f"\nExemplo de overlap ({anterior.metadata['fonte']} > {anterior.metadata['secao']}):")
-            print(f"  fim do chunk 1:    ...{fim[-200:]}")
-            print(f"  inicio do chunk 2: {inicio[:200]}...")
-            print(f"  trecho repetido: {len(comum)} caracteres")
-            return
+        if (anterior.metadata["fonte"], anterior.metadata["secao"]) != (atual.metadata["fonte"], atual.metadata["secao"]):
+            continue
+        pares += 1
+        fim = anterior.page_content.split("\n", 1)[1]
+        inicio = atual.page_content.split("\n", 1)[1]
+        comum = next((fim[i:] for i in range(len(fim) - 20) if inicio.startswith(fim[i:])), "")
+        if comum:
+            repetidos.append(len(comum))
+            exemplo = exemplo or (fim, inicio, comum)
+    media = sum(repetidos) // len(repetidos) if repetidos else 0
+    print(f"vizinhos com overlap: {len(repetidos)} de {pares} ({100 * len(repetidos) // max(pares, 1)}%), "
+          f"trecho repetido medio {media} caracteres")
+    if exemplo:
+        fim, inicio, comum = exemplo
+        print(f"  exemplo: fim do chunk 1 ...{fim[-120:]!r}")
+        print(f"           inicio do 2   {inicio[:120]!r}...")
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--tamanho", type=int, default=800)
     parser.add_argument("--overlap", type=int, default=150)
+    parser.add_argument("--corte", choices=SEPARADORES, default="paragrafo")
     args = parser.parse_args()
 
     divisor = RecursiveCharacterTextSplitter(
         chunk_size=args.tamanho,
         chunk_overlap=args.overlap,
-        # Tenta cortar primeiro entre paragrafos, depois entre linhas, depois entre frases.
-        separators=["\n\n", "\n", ". ", " ", ""],
+        separators=SEPARADORES[args.corte],
         keep_separator="end",
     )
     artigos = documentos_dos_artigos(divisor)
@@ -108,7 +123,7 @@ def main():
     print(f"chunks de partidas: {len(partidas)}")
     mostrar_overlap(artigos)
 
-    colecao = nome_colecao(args.tamanho, args.overlap)
+    colecao = nome_colecao(args.tamanho, args.overlap, args.corte)
     print(f"\ngerando embeddings para a colecao {colecao}...")
     inicio = time.time()
     embeddings = criar_embeddings(mostrar_progresso=True)

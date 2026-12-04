@@ -8,7 +8,7 @@ from langchain_openai import ChatOpenAI
 
 RAIZ = Path(__file__).resolve().parent.parent
 SERVIDOR = RAIZ / "ferramentas" / "llama.cpp" / "llama-server.exe"
-MODELO = RAIZ / "modelos" / "Qwen3-1.7B-Q8_0.gguf"
+MODELO = RAIZ / "modelos" / "gemma-4-E2B-it-Q4_0.gguf"
 PORTA = 8089
 
 TRECHO = (

@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from comum import RAIZ
 
 SERVIDOR = RAIZ / "ferramentas" / "llama.cpp" / "llama-server.exe"
-MODELO = RAIZ / "modelos" / "gemma-4-E2B-it-Q4_0.gguf"  # padrao; Qwen3-1.7B-Q8_0.gguf tambem funciona
+MODELO = RAIZ / "modelos" / "gemma-4-E2B-it-Q4_0.gguf"  # modelo padrao
 PORTA = 8089
 
 
