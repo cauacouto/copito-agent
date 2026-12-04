@@ -1,0 +1,48 @@
+"""Inicia o llama-server com o modelo local e encerra ao sair do bloco `with`."""
+import subprocess
+import time
+import urllib.request
+from contextlib import contextmanager
+
+from comum import RAIZ
+
+SERVIDOR = RAIZ / "ferramentas" / "llama.cpp" / "llama-server.exe"
+MODELO = RAIZ / "modelos" / "Qwen3-1.7B-Q8_0.gguf"
+PORTA = 8089
+
+
+def _pronto(url):
+    try:
+        urllib.request.urlopen(f"{url}/health", timeout=2)
+        return True
+    except OSError:
+        return False
+
+
+@contextmanager
+def servidor_llm(modelo=MODELO, porta=PORTA, contexto=4096):
+    """Devolve o endereco da API compativel com a da OpenAI (usada pelo LangChain)."""
+    url = f"http://127.0.0.1:{porta}"
+    if _pronto(url):  # ja existe um servidor rodando: reaproveita
+        yield f"{url}/v1"
+        return
+    log = open(RAIZ / "llama-server.log", "w", encoding="utf-8")
+    processo = subprocess.Popen(
+        [str(SERVIDOR), "-m", str(modelo), "--host", "127.0.0.1", "--port", str(porta),
+         "-c", str(contexto), "-t", "4", "--jinja",
+         "--reasoning-budget", "0"],  # desliga o "pensamento" do Qwen3: respostas mais rapidas
+        stdout=log, stderr=subprocess.STDOUT,
+    )
+    try:
+        inicio = time.time()
+        while not _pronto(url):
+            if processo.poll() is not None:
+                raise RuntimeError(f"llama-server encerrou (codigo {processo.returncode}); veja llama-server.log")
+            if time.time() - inicio > 300:
+                raise RuntimeError("llama-server nao ficou pronto em 5 minutos")
+            time.sleep(2)
+        yield f"{url}/v1"
+    finally:
+        processo.terminate()
+        processo.wait(timeout=30)
+        log.close()

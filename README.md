@@ -57,3 +57,12 @@ Primeira indexacao: 1361 chunks de artigos e 1068 de partidas, em 546 s.
 Primeira medicao (wiki_c800_o150, k=4): 14 de 18 (77%); nenhuma resposta quebrada entre chunks.
 
 Comparacao de modos (wiki_c800_o150, k=4): vetorial 77%, BM25 66%, hibrida 94%; com filtro por ano: 77%, 83% e 94%. Padrao adotado em `src\recuperar.py`: hibrida com filtro por ano.
+
+## Agente
+
+```powershell
+.\.venv\Scripts\python.exe src\agente.py              # perguntas no terminal
+.\.venv\Scripts\python.exe src\avaliar_respostas.py  # roda as 22 perguntas de avaliacao
+```
+
+Primeira medicao com Qwen3-1.7B (revisada a mao): 14 de 18 certas, 2 incompletas, 2 erradas; 3 de 4 recusas corretas; cerca de 2 min por resposta.

@@ -1,0 +1,62 @@
+"""Roda o agente nas perguntas de avaliacao e confere as respostas.
+
+Conferencia automatica (rigida; "conferir" pede leitura humana):
+  com resposta: "certa" se a resposta contem os fatos; "recusou" se disse que nao encontrou.
+  sem resposta: "recusou (ok)" se disse que nao encontrou; senao "inventou".
+Uso: python src/avaliar_respostas.py [--ids 1 2 3]
+"""
+import argparse
+import json
+import time
+
+from agente import Agente
+from avaliar_busca import PASTA_AVALIACAO, contem, normalizar
+from servidor_llm import servidor_llm
+
+
+def classificar(pergunta, resposta):
+    texto = normalizar(resposta)
+    recusou = "nao encontrei" in texto
+    if pergunta["fatos"]:
+        if contem(texto, pergunta["fatos"]):
+            return "certa"
+        return "recusou" if recusou else "conferir"
+    return "recusou (ok)" if recusou else "inventou"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ids", type=int, nargs="*")
+    args = parser.parse_args()
+
+    perguntas = json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
+    if args.ids:
+        perguntas = [p for p in perguntas if p["id"] in args.ids]
+    resultados = []
+    with servidor_llm() as url:
+        agente = Agente(url)
+        for p in perguntas:
+            inicio = time.time()
+            r = agente.responder(p["pergunta"])
+            segundos = round(time.time() - inicio)
+            situacao = classificar(p, r["resposta"])
+            resultados.append({"id": p["id"], "pergunta": p["pergunta"], "esperada": p["resposta_esperada"],
+                               "resposta": r["resposta"], "situacao": situacao, "segundos": segundos,
+                               "citados": r["citados"],
+                               "trechos": [f"{d.metadata['fonte']} > {d.metadata['secao']}" for d in r["trechos"]]})
+            print(f"\n[{p['id']}] {situacao.upper()} ({segundos} s) {p['pergunta']}\n"
+                  f"  esperada: {p['resposta_esperada']}\n  resposta: {r['resposta']}", flush=True)
+
+    contagem = {}
+    for r in resultados:
+        contagem[r["situacao"]] = contagem.get(r["situacao"], 0) + 1
+    media = sum(r["segundos"] for r in resultados) // max(len(resultados), 1)
+    print(f"\nresumo: {contagem}; tempo medio {media} s por pergunta")
+    if not args.ids:
+        saida = PASTA_AVALIACAO / "resultados" / "respostas_qwen3-1.7b.json"
+        saida.write_text(json.dumps({"resumo": contagem, "tempo_medio_s": media, "respostas": resultados},
+                                    ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
