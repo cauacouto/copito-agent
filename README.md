@@ -88,3 +88,5 @@ Padrao adotado: Gemma 4 E2B direto. Para a resposta mais confiavel, use `--pensa
 | 1200/200 paragrafo | 970 | 15% | 88% | 94% | 94% |
 
 Nenhuma configuracao deixou resposta quebrada entre chunks vizinhos. `src\indexar.py --corte frase` corta por frase.
+
+Respostas com Gemma direto: chunks de 800 = 15 certas, 1 parcial, 2 erradas; chunks de 1200 = 16 certas, 1 parcial, 1 errada; 27 s nos dois. Padrao adotado: 1200/200 (`TAMANHO_PADRAO` e `OVERLAP_PADRAO` em `src\comum.py`).

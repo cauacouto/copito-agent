@@ -3,13 +3,15 @@
 Conferencia automatica (rigida; "conferir" pede leitura humana):
   com resposta: "certa" se a resposta contem os fatos; "recusou" se disse que nao encontrou.
   sem resposta: "recusou (ok)" se disse que nao encontrou; senao "inventou".
-Uso: python src/avaliar_respostas.py [--ids 1 2 3] [--modelo arquivo.gguf] [--pensar]
+Uso: python src/avaliar_respostas.py [--ids 1 2 3] [--modelo arquivo.gguf] [--pensar] [--colecao wiki_c1200_o200]
 """
 import argparse
 import json
 import time
 
 from agente import Agente
+from comum import COLECAO_PADRAO
+from recuperar import Recuperador
 from avaliar_busca import PASTA_AVALIACAO, contem, normalizar
 from servidor_llm import MODELO, servidor_llm
 
@@ -29,9 +31,10 @@ def main():
     parser.add_argument("--ids", type=int, nargs="*")
     parser.add_argument("--modelo", default=MODELO.name, help="arquivo .gguf dentro de modelos/")
     parser.add_argument("--pensar", action="store_true", help="liga o modo de pensamento do modelo")
+    parser.add_argument("--colecao", default=COLECAO_PADRAO)
     args = parser.parse_args()
     modelo = MODELO.parent / args.modelo
-    nome = "pensando" if args.pensar else "direto"
+    nome = ("pensando" if args.pensar else "direto") + f"_{args.colecao}"
     print(f"modelo: {modelo.name}, estilo: {nome}", flush=True)
 
     perguntas = json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
@@ -39,7 +42,7 @@ def main():
         perguntas = [p for p in perguntas if p["id"] in args.ids]
     resultados = []
     with servidor_llm(modelo, pensar=args.pensar) as url:
-        agente = Agente(url, pensar=args.pensar)
+        agente = Agente(url, recuperador=Recuperador.criar(args.colecao), pensar=args.pensar)
         for p in perguntas:
             inicio = time.time()
             r = agente.responder(p["pergunta"])

@@ -5,14 +5,14 @@ aparecer juntos (basta uma alternativa de cada grupo). O script responde:
   1. Na base inteira, a resposta esta INTEIRA em um chunk, QUEBRADA entre dois
      chunks vizinhos, ou AUSENTE/espalhada?
   2. Para cada modo de busca, algum dos k chunks recuperados tem a resposta inteira?
-Uso: python src/avaliar_busca.py [--colecao wiki_c800_o150] [-k 4]
+Uso: python src/avaliar_busca.py [--colecao wiki_c1200_o200] [-k 4]
 """
 import argparse
 import json
 import re
 import unicodedata
 
-from comum import RAIZ, nome_colecao
+from comum import RAIZ, COLECAO_PADRAO
 from recuperar import Recuperador
 
 PASTA_AVALIACAO = RAIZ / "avaliacao"
@@ -42,7 +42,7 @@ def situacao_na_base(textos, vizinhos, fatos):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--colecao", default=nome_colecao(800, 150))
+    parser.add_argument("--colecao", default=COLECAO_PADRAO)
     parser.add_argument("-k", type=int, default=4)
     args = parser.parse_args()
 

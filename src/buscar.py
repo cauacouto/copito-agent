@@ -1,17 +1,17 @@
 """Mostra os chunks recuperados para uma ou mais perguntas (sem modelo de resposta).
 
-Uso: python src/buscar.py "pergunta 1" "pergunta 2" [-k 4] [--colecao wiki_c800_o150]
+Uso: python src/buscar.py "pergunta 1" "pergunta 2" [-k 4] [--colecao wiki_c1200_o200]
 """
 import argparse
 
-from comum import abrir_indice, criar_embeddings, nome_colecao
+from comum import abrir_indice, criar_embeddings, COLECAO_PADRAO
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("perguntas", nargs="+")
     parser.add_argument("-k", type=int, default=4)
-    parser.add_argument("--colecao", default=nome_colecao(800, 150))
+    parser.add_argument("--colecao", default=COLECAO_PADRAO)
     args = parser.parse_args()
 
     indice = abrir_indice(args.colecao, criar_embeddings())

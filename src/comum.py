@@ -8,10 +8,15 @@ RAIZ = Path(__file__).resolve().parent.parent
 PASTA_DADOS = RAIZ / "dados"
 PASTA_INDICE = RAIZ / "indice"
 MODELO_EMBEDDINGS = "intfloat/multilingual-e5-small"
+# Escolhido na comparacao de chunking (ver README): 1200 caracteres, overlap de 200.
+TAMANHO_PADRAO, OVERLAP_PADRAO = 1200, 200
 
 
 def nome_colecao(tamanho, overlap, corte="paragrafo"):
     return f"wiki_c{tamanho}_o{overlap}" + ("" if corte == "paragrafo" else f"_{corte}")
+
+
+COLECAO_PADRAO = nome_colecao(TAMANHO_PADRAO, OVERLAP_PADRAO)
 
 
 def criar_embeddings(mostrar_progresso=False):

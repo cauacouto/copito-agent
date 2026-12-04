@@ -1,6 +1,6 @@
 """Corta os textos em chunks, gera os embeddings e grava tudo no Chroma.
 
-Uso: python src/indexar.py [--tamanho 800] [--overlap 150]
+Uso: python src/indexar.py [--tamanho 1200] [--overlap 200]
 Cada combinacao de tamanho e overlap vira uma colecao separada, para comparar.
 """
 import argparse
@@ -11,7 +11,7 @@ import time
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from comum import PASTA_DADOS, abrir_indice, criar_embeddings, nome_colecao
+from comum import OVERLAP_PADRAO, PASTA_DADOS, TAMANHO_PADRAO, abrir_indice, criar_embeddings, nome_colecao
 
 TITULO_SECAO = re.compile(r"^(={2,6})\s*(.*?)\s*\1\s*$", re.M)
 IGNORAR = re.compile(r"^(Refer[eê]ncias|Notas|Notas e refer[eê]ncias|Liga[cç][oõ]es externas|"
@@ -102,8 +102,8 @@ def mostrar_overlap(documentos):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--tamanho", type=int, default=800)
-    parser.add_argument("--overlap", type=int, default=150)
+    parser.add_argument("--tamanho", type=int, default=TAMANHO_PADRAO)
+    parser.add_argument("--overlap", type=int, default=OVERLAP_PADRAO)
     parser.add_argument("--corte", choices=SEPARADORES, default="paragrafo")
     args = parser.parse_args()
 

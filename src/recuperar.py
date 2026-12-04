@@ -10,7 +10,7 @@ from langchain_core.documents import Document
 from langchain_core.retrievers import BaseRetriever
 from rank_bm25 import BM25Okapi
 
-from comum import abrir_indice, criar_embeddings, nome_colecao
+from comum import COLECAO_PADRAO, abrir_indice, criar_embeddings
 
 ANOS_COPA = {1930, 1934, 1938} | set(range(1950, 2027, 4))
 PALAVRAS_VAZIAS = set("a o as os de da do das dos e em no na nos nas um uma que qual quais quem "
@@ -39,7 +39,7 @@ class Recuperador(BaseRetriever):
     candidatos: int = 20  # quantos de cada lista entram na fusao
 
     @classmethod
-    def criar(cls, colecao=nome_colecao(800, 150), **opcoes):
+    def criar(cls, colecao=COLECAO_PADRAO, **opcoes):
         indice = abrir_indice(colecao, criar_embeddings())
         base = indice.get(include=["documents", "metadatas"])
         documentos = [Document(page_content=t, metadata=m, id=i)
