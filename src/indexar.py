@@ -39,7 +39,8 @@ def documentos_dos_artigos(divisor):
     documentos = []
     for arquivo in sorted((PASTA_DADOS / "artigos").glob("*.json")):
         artigo = json.loads(arquivo.read_text(encoding="utf-8"))
-        for caminho, corpo in secoes(artigo["texto"]):
+        texto = re.sub(r"\[\s*carece de fontes\s*\]\s*\??", "", artigo["texto"])
+        for caminho, corpo in secoes(texto):
             corpo = corpo.strip()
             if any(IGNORAR.match(t) for t in caminho) or len(corpo) < MINIMO_CARACTERES:
                 continue

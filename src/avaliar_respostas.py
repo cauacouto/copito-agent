@@ -3,7 +3,7 @@
 Conferencia automatica (rigida; "conferir" pede leitura humana):
   com resposta: "certa" se a resposta contem os fatos; "recusou" se disse que nao encontrou.
   sem resposta: "recusou (ok)" se disse que nao encontrou; senao "inventou".
-Uso: python src/avaliar_respostas.py [--ids 1 2 3]
+Uso: python src/avaliar_respostas.py [--ids 1 2 3] [--modelo arquivo.gguf]
 """
 import argparse
 import json
@@ -11,7 +11,7 @@ import time
 
 from agente import Agente
 from avaliar_busca import PASTA_AVALIACAO, contem, normalizar
-from servidor_llm import servidor_llm
+from servidor_llm import MODELO, servidor_llm
 
 
 def classificar(pergunta, resposta):
@@ -27,13 +27,16 @@ def classificar(pergunta, resposta):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ids", type=int, nargs="*")
+    parser.add_argument("--modelo", default=MODELO.name, help="arquivo .gguf dentro de modelos/")
     args = parser.parse_args()
+    modelo = MODELO.parent / args.modelo
+    print(f"modelo: {modelo.name}", flush=True)
 
     perguntas = json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
     if args.ids:
         perguntas = [p for p in perguntas if p["id"] in args.ids]
     resultados = []
-    with servidor_llm() as url:
+    with servidor_llm(modelo) as url:
         agente = Agente(url)
         for p in perguntas:
             inicio = time.time()
@@ -53,8 +56,8 @@ def main():
     media = sum(r["segundos"] for r in resultados) // max(len(resultados), 1)
     print(f"\nresumo: {contagem}; tempo medio {media} s por pergunta")
     if not args.ids:
-        saida = PASTA_AVALIACAO / "resultados" / "respostas_qwen3-1.7b.json"
-        saida.write_text(json.dumps({"resumo": contagem, "tempo_medio_s": media, "respostas": resultados},
+        saida = PASTA_AVALIACAO / "resultados" / f"respostas_{modelo.stem}.json"
+        saida.write_text(json.dumps({"modelo": modelo.name, "resumo": contagem, "tempo_medio_s": media, "respostas": resultados},
                                     ensure_ascii=False, indent=2), encoding="utf-8")
 
 

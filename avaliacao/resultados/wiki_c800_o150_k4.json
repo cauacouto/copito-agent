@@ -25,9 +25,9 @@
   "totais": {
     "vetorial": 14,
     "bm25": 12,
-    "hibrida": 17,
+    "hibrida": 16,
     "vetorial+ano": 14,
-    "bm25+ano": 15,
+    "bm25+ano": 13,
     "hibrida+ano": 17
   },
   "acertos": {
@@ -52,7 +52,7 @@
       "18": true
     },
     "bm25": {
-      "1": false,
+      "1": true,
       "2": false,
       "3": true,
       "4": true,
@@ -63,7 +63,7 @@
       "9": false,
       "10": true,
       "11": true,
-      "12": true,
+      "12": false,
       "13": true,
       "14": true,
       "15": true,
@@ -78,7 +78,7 @@
       "4": true,
       "5": true,
       "6": true,
-      "7": true,
+      "7": false,
       "8": true,
       "9": true,
       "10": true,
@@ -123,12 +123,12 @@
       "9": false,
       "10": true,
       "11": true,
-      "12": true,
+      "12": false,
       "13": true,
       "14": true,
       "15": true,
       "16": true,
-      "17": true,
+      "17": false,
       "18": true
     },
     "hibrida+ano": {

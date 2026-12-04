@@ -58,6 +58,23 @@ def fase_de(tabela):
     return " > ".join(titulos)
 
 
+def resultado(p):
+    """Diz com todas as letras quem venceu, com o placar do vencedor primeiro.
+
+    Modelos pequenos erram ao deduzir o vencedor de "Franca 4 x 6 Inglaterra".
+    """
+    g1, g2 = p["gols_time1"], p["gols_time2"]
+    if g1 != g2:
+        vencedor = p["time1"] if g1 > g2 else p["time2"]
+        return f"Resultado: {vencedor} venceu por {max(g1, g2)} x {min(g1, g2)}."
+    texto = f"Resultado: empate por {g1} x {g2}"
+    if p["penaltis"]:
+        a, b = p["penaltis"]
+        vencedor = p["time1"] if a > b else p["time2"]
+        texto += f"; {vencedor} venceu nos pênaltis por {max(a, b)} x {min(a, b)}"
+    return texto + "."
+
+
 def montar_frase(ano, p):
     frase = (f"Copa do Mundo de {ano}, {p['fase']}, {p['data']}: "
              f"{p['time1']} {p['gols_time1']} x {p['gols_time2']} {p['time2']}")
@@ -65,6 +82,7 @@ def montar_frase(ano, p):
     if re.search(r"pro", nota, flags=re.I):
         nota = "(na prorrogação)"
     frase += f" {nota}." if nota else "."
+    frase += f" {resultado(p)}"
     if p["estadio"]:
         frase += f" Estádio: {p['estadio']}."
     for time, autores in ((p["time1"], p["autores1"]), (p["time2"], p["autores2"])):
@@ -72,11 +90,6 @@ def montar_frase(ano, p):
             frase += f" Gols de {time}: {autores}."
     if p["publico_arbitro"]:
         frase += f" {p['publico_arbitro']}."
-    if p["penaltis"]:
-        a, b = p["penaltis"]
-        vencedor = p["time1"] if a > b else p["time2"]
-        frase += (f" Decidido nos pênaltis: {p['time1']} {a} x {b} {p['time2']}; "
-                  f"{vencedor} venceu a disputa.")
     if p["observacao"]:
         frase += f" Observação: {p['observacao']}."
     return frase
