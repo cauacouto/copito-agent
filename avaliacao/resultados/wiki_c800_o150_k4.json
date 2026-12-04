@@ -1,0 +1,281 @@
+{
+  "colecao": "wiki_c800_o150",
+  "k": 4,
+  "acertos": 14,
+  "com_resposta": 18,
+  "na_base": {
+    "inteira": 18,
+    "quebrada": 0,
+    "ausente": 0
+  },
+  "chunks_cortados": [
+    23,
+    1361
+  ],
+  "perguntas": [
+    {
+      "id": 1,
+      "pergunta": "Quem venceu a Copa de 1950 e qual foi o placar do jogo decisivo?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 1950 > Histórico",
+        "Copa do Mundo FIFA de 1950 > Quadrangular final",
+        "Copa do Mundo FIFA de 1950 > Quadrangular final",
+        "Copa do Mundo FIFA de 1950 > A competição"
+      ],
+      "na_base": "inteira",
+      "busca": "errou"
+    },
+    {
+      "id": 2,
+      "pergunta": "Quem fez os gols do Brasil na final de 2002?",
+      "recuperados": [
+        "Final da Copa do Mundo FIFA de 2002 > Caminhos até a final > Brasil",
+        "Final da Copa do Mundo FIFA de 2002 > Caminhos até a final > Brasil",
+        "Copa do Mundo FIFA de 2002 > Fase final > Semifinais",
+        "Final da Copa do Mundo FIFA de 2002 > Caminhos até a final > Brasil"
+      ],
+      "na_base": "inteira",
+      "busca": "errou"
+    },
+    {
+      "id": 3,
+      "pergunta": "Por que as Copas de 1942 e 1946 não foram realizadas?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 1950 > Cenário",
+        "Copa do Mundo FIFA > Histórico > Antes da Segunda Guerra",
+        "Copa do Mundo FIFA > Histórico > Antes da Segunda Guerra",
+        "Copa do Mundo FIFA de 1950 > Cenário"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 4,
+      "pergunta": "Qual foi o placar de Brasil x Alemanha na semifinal de 2014?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 2014 > Fase final > Semifinais",
+        "Copa do Mundo FIFA de 2014 > Fase final > Semifinais",
+        "Final da Copa do Mundo FIFA de 2014 > Performances dos finalistas > Alemanha",
+        "Copa do Mundo FIFA de 2014 > Fase final > Quartas de final"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 5,
+      "pergunta": "Quem marcou o gol do título da Copa de 2026?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Final da Copa do Mundo FIFA de 2026 > Caminho até a final > Argentina",
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Copa do Mundo FIFA de 2026 > Fase final > Dezesseis avos de final"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 6,
+      "pergunta": "Onde e quando foi disputada a primeira Copa do Mundo?",
+      "recuperados": [
+        "Copa do Mundo FIFA > Organização > Estádios",
+        "Copa do Mundo FIFA > Introdução",
+        "Copa do Mundo FIFA > Histórico > Antecedentes",
+        "Copa do Mundo FIFA > Histórico > Antes da Segunda Guerra"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 7,
+      "pergunta": "Quantas seleções participaram da Copa de 2026?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 2026 > Convocações",
+        "Copa do Mundo FIFA de 2026 > Antecedentes > Processo de escolha",
+        "Final da Copa do Mundo FIFA de 2026 > Introdução",
+        "Copa do Mundo FIFA de 2026 > Eliminatórias > Seleções qualificadas"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 8,
+      "pergunta": "Qual foi o placar da final de 1970 e quem marcou os gols do Brasil?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 1970 > Fase final > Final",
+        "Copa do Mundo FIFA de 1970 > Fase Final > Final",
+        "Final da Copa do Mundo FIFA de 1970 > Detalhes da partida > Resumo",
+        "Copa do Mundo FIFA de 1970 > Fase Final > Final"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 9,
+      "pergunta": "Como foi decidida a final de 1994?",
+      "recuperados": [
+        "Final da Copa do Mundo FIFA de 1994 > Antecedentes",
+        "Final da Copa do Mundo FIFA de 1994 > Introdução",
+        "Final da Copa do Mundo FIFA de 1994 > Antecedentes",
+        "Final da Copa do Mundo FIFA de 1994 > Antecedentes"
+      ],
+      "na_base": "inteira",
+      "busca": "errou"
+    },
+    {
+      "id": 10,
+      "pergunta": "Quem foi o artilheiro da Copa de 1958 e quantos gols fez?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 1958 > Artilharia",
+        "Copa do Mundo FIFA de 1958 > A competição > Segunda Fase",
+        "Copa do Mundo FIFA de 1958 > Curiosidades",
+        "Copa do Mundo FIFA de 1958 > Fase final > Final"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 11,
+      "pergunta": "Qual foi o mascote da Copa de 1966?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 1966 > Mascote",
+        "Copa do Mundo FIFA de 1994 > Símbolos > Mascote",
+        "Copa do Mundo FIFA de 1966 > Fase final > Primeira Fase",
+        "Copa do Mundo FIFA > Símbolos > Mascotes"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 12,
+      "pergunta": "Como a Argentina venceu a final de 2022?",
+      "recuperados": [
+        "Final da Copa do Mundo FIFA de 2022 > Contexto",
+        "Final da Copa do Mundo FIFA de 2022 > Introdução",
+        "Copa do Mundo FIFA de 2022 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 2022 > Pós-jogo"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 13,
+      "pergunta": "Em que estádio foi disputada a final da Copa de 2014?",
+      "recuperados": [
+        "Final da Copa do Mundo FIFA de 2014 > Introdução",
+        "Final da Copa do Mundo FIFA de 2014 > Performances dos finalistas > Alemanha",
+        "Copa do Mundo FIFA de 2014 > Preparativos > Estádios",
+        "Copa do Mundo FIFA de 2014 > Sedes"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 14,
+      "pergunta": "Quem venceu a final de 1954 e contra quem?",
+      "recuperados": [
+        "Final da Copa do Mundo FIFA de 1954 > Introdução",
+        "Copa do Mundo FIFA de 1954 > Introdução",
+        "Copa do Mundo FIFA de 1954 > Fase final > Final",
+        "Copa do Mundo FIFA de 1954 > Fase final > Quartas de final"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 15,
+      "pergunta": "Qual foi o placar da disputa do terceiro lugar da Copa de 2026?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 2026 > Fase final > Disputa pelo terceiro lugar",
+        "Final da Copa do Mundo FIFA de 2026 > Contexto",
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Final da Copa do Mundo FIFA de 2026 > Introdução"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 16,
+      "pergunta": "Quantos gols Gerd Müller marcou na Copa de 1970?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 1970 > Fase Final > Final",
+        "Copa do Mundo FIFA de 1970 > Artilharia",
+        "Copa do Mundo FIFA de 1970 > Fase Final > Segunda fase",
+        "Copa do Mundo FIFA de 1970 > Fase Final > Segunda fase"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 17,
+      "pergunta": "Quem apitou a final da Copa de 2002?",
+      "recuperados": [
+        "Final da Copa do Mundo FIFA de 2002 > Introdução",
+        "Final da Copa do Mundo FIFA de 2002 > Antecedentes",
+        "Final da Copa do Mundo FIFA de 2002 > Caminhos até a final > Brasil",
+        "Final da Copa do Mundo FIFA de 2002 > Caminhos até a final > Brasil"
+      ],
+      "na_base": "inteira",
+      "busca": "errou"
+    },
+    {
+      "id": 18,
+      "pergunta": "Quais países sediaram a Copa de 2002?",
+      "recuperados": [
+        "Final da Copa do Mundo FIFA de 2002 > Antecedentes",
+        "Final da Copa do Mundo FIFA de 2002 > Introdução",
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede",
+        "Copa do Mundo FIFA de 2002 > Introdução"
+      ],
+      "na_base": "inteira",
+      "busca": "acertou"
+    },
+    {
+      "id": 19,
+      "pergunta": "Qual era o salário do técnico da seleção brasileira em 2026?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 2026 > Premiações > Premiações a clubes",
+        "Copa do Mundo FIFA de 2026 > Fase de grupos > Grupo C",
+        "Final da Copa do Mundo FIFA de 2026 > Contexto",
+        "Copa do Mundo FIFA de 2026 > Premiações > Premiações a clubes"
+      ],
+      "na_base": "-",
+      "busca": "sem resposta"
+    },
+    {
+      "id": 20,
+      "pergunta": "Quantos ingressos foram vendidos para a Copa de 2030?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 2014 > Publicidade > Ingressos oficiais",
+        "Copa do Mundo FIFA de 2014 > Publicidade > Ingressos oficiais",
+        "Copa do Mundo FIFA de 2014 > Publicidade > Ingressos oficiais",
+        "Copa do Mundo FIFA de 2014 > Publicidade > Ingressos oficiais"
+      ],
+      "na_base": "-",
+      "busca": "sem resposta"
+    },
+    {
+      "id": 21,
+      "pergunta": "Qual é a capital da Austrália?",
+      "recuperados": [
+        "Copa do Mundo FIFA de 2010 > Fase de grupos > Grupo D",
+        "Copa do Mundo FIFA de 2010 > Fase de grupos > Grupo D",
+        "Copa do Mundo FIFA de 2026 > Fase final > Dezesseis avos de final",
+        "Copa do Mundo FIFA de 2006 > Fase de grupos > Grupo F"
+      ],
+      "na_base": "-",
+      "busca": "sem resposta"
+    },
+    {
+      "id": 22,
+      "pergunta": "Quem será o campeão da Copa de 2030?",
+      "recuperados": [
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede",
+        "Final da Copa do Mundo FIFA de 2026 > Contexto",
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede"
+      ],
+      "na_base": "-",
+      "busca": "sem resposta"
+    }
+  ]
+}
