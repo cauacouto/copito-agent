@@ -74,3 +74,5 @@ Primeira medicao com Qwen3-1.7B (revisada a mao): 14 de 18 certas, 2 incompletas
 | Qwen3-1.7B Q8_0 | 15 | 1 | 2 | 3 | 133 s |
 | Gemma 4 E2B Q4_0, direto | 15 | 1 | 2 | 3 | 27 s |
 | Gemma 4 E2B Q4_0, pensando (`--pensar`) | 16 | 2 | 0 | 4 | 162 s |
+
+Padrao adotado: Gemma 4 E2B direto. Para a resposta mais confiavel, use `--pensar`. Modelo em `modelos/gemma-4-E2B-it-Q4_0.gguf` (repositorio `ggml-org/gemma-4-E2B-it-GGUF`, Apache 2.0).
