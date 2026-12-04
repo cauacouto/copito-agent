@@ -1,0 +1,543 @@
+{
+  "ano": 2002,
+  "titulo": "Copa do Mundo FIFA de 2002",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73519279",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Ronaldo",
+      "pais": "Brasil",
+      "gols": 8
+    },
+    {
+      "jogador": "Rivaldo",
+      "pais": "Brasil",
+      "gols": 5
+    },
+    {
+      "jogador": "Miroslav Klose",
+      "pais": "",
+      "gols": 5
+    },
+    {
+      "jogador": "Jon Dahl Tomasson",
+      "pais": "Dinamarca",
+      "gols": 4
+    },
+    {
+      "jogador": "Christian Vieri",
+      "pais": "Itália",
+      "gols": 4
+    },
+    {
+      "jogador": "Pauleta",
+      "pais": "Portugal",
+      "gols": 3
+    },
+    {
+      "jogador": "Marc Wilmots",
+      "pais": "Bélgica",
+      "gols": 3
+    },
+    {
+      "jogador": "Papa Bouba Diop",
+      "pais": "Senegal",
+      "gols": 3
+    },
+    {
+      "jogador": "İlhan Mansız",
+      "pais": "Turquia",
+      "gols": 3
+    },
+    {
+      "jogador": "Robbie Keane",
+      "pais": "República da Irlanda",
+      "gols": 3
+    },
+    {
+      "jogador": "Michael Ballack",
+      "pais": "",
+      "gols": 3
+    },
+    {
+      "jogador": "Fernando Morientes",
+      "pais": "Espanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Raúl",
+      "pais": "Espanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Henrik Larsson",
+      "pais": "Suécia",
+      "gols": 3
+    },
+    {
+      "jogador": "Ronaldinho Gaúcho",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Rónald Gómez",
+      "pais": "Costa Rica",
+      "gols": 2
+    },
+    {
+      "jogador": "Michael Owen",
+      "pais": "Inglaterra",
+      "gols": 2
+    },
+    {
+      "jogador": "Junichi Inamoto",
+      "pais": "Japão",
+      "gols": 2
+    },
+    {
+      "jogador": "Jared Borgetti",
+      "pais": "México",
+      "gols": 2
+    },
+    {
+      "jogador": "Henri Camara",
+      "pais": "Senegal",
+      "gols": 2
+    },
+    {
+      "jogador": "Nelson Cuevas",
+      "pais": "Paraguai",
+      "gols": 2
+    },
+    {
+      "jogador": "Ahn Jung-Hwan",
+      "pais": "Coreia do Sul",
+      "gols": 2
+    },
+    {
+      "jogador": "Fernando Hierro",
+      "pais": "Espanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Hasan Sas",
+      "pais": "Turquia",
+      "gols": 2
+    },
+    {
+      "jogador": "Umit Davala",
+      "pais": "Turquia",
+      "gols": 2
+    },
+    {
+      "jogador": "Brian McBride",
+      "pais": "Estados Unidos",
+      "gols": 2
+    },
+    {
+      "jogador": "Landon Donovan",
+      "pais": "Estados Unidos",
+      "gols": 2
+    },
+    {
+      "jogador": "Gabriel Batistuta",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Hernán Crespo",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Wesley Sonck",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Peter van der Heyden",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Johan Walem",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Roberto Carlos",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Edmilson",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Júnior",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Samuel Eto'o",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Patrick Mboma",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Winston Parks",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Paulo Wanchope",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Mauricio Wright",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Ivica Olić",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Milan Rapaić",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Agustín Delgado",
+      "pais": "Equador",
+      "gols": 1
+    },
+    {
+      "jogador": "Edison Méndez",
+      "pais": "Equador",
+      "gols": 1
+    },
+    {
+      "jogador": "David Beckham",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Sol Campbell",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Rio Ferdinand",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Emile Heskey",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Oliver Bierhoff",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Marco Bode",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Carsten Jancker",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Thomas Linke",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Oliver Neuville",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Bernd Schneider",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Dennis Rommedahl",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Alessandro Del Piero",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Gary Breen",
+      "pais": "República da Irlanda",
+      "gols": 1
+    },
+    {
+      "jogador": "Damien Duff",
+      "pais": "República da Irlanda",
+      "gols": 1
+    },
+    {
+      "jogador": "Matt Holland",
+      "pais": "República da Irlanda",
+      "gols": 1
+    },
+    {
+      "jogador": "Hiroaki Morishima",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Takayuki Suzuki",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Hidetoshi Nakata",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Cuauhtémoc Blanco",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Gerardo Torrado",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Julius Aghahowa",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Francisco Arce",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Jorge Luis Campos",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Roque Santa Cruz",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Paweł Kryszałowicz",
+      "pais": "Polónia",
+      "gols": 1
+    },
+    {
+      "jogador": "Emmanuel Olisadebe",
+      "pais": "Polónia",
+      "gols": 1
+    },
+    {
+      "jogador": "Marcin Zewlakow",
+      "pais": "Polónia",
+      "gols": 1
+    },
+    {
+      "jogador": "Beto",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Rui Costa",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Vladimir Beschastnykh",
+      "pais": "Rússia",
+      "gols": 1
+    },
+    {
+      "jogador": "Valery Karpin",
+      "pais": "Rússia",
+      "gols": 1
+    },
+    {
+      "jogador": "Dmitri Sychev",
+      "pais": "Rússia",
+      "gols": 1
+    },
+    {
+      "jogador": "Egor Titov",
+      "pais": "Rússia",
+      "gols": 1
+    },
+    {
+      "jogador": "Salif Diao",
+      "pais": "Senegal",
+      "gols": 1
+    },
+    {
+      "jogador": "Khalilou Fadiga",
+      "pais": "Senegal",
+      "gols": 1
+    },
+    {
+      "jogador": "Sebastjan Cimirotic",
+      "pais": "Eslovénia",
+      "gols": 1
+    },
+    {
+      "jogador": "Quinton Fortune",
+      "pais": "África do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Benni McCarthy",
+      "pais": "África do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Teboho Mokoena",
+      "pais": "África do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Siyabonga Nomvethe",
+      "pais": "África do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Lucas Radebe",
+      "pais": "África do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Song Chong-Guk",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Lee Eul-Yong",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Park Ji-Sung",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Seol Ki-Hyeon",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Hwang Seon-Hong",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Yoo Sang-Chul",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Gaizka Mendieta",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Juan Carlos Valerón",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Niclas Alexandersson",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Anders Svensson",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Raouf Bouzaiene",
+      "pais": "Tunísia",
+      "gols": 1
+    },
+    {
+      "jogador": "Emre Belözoğlu",
+      "pais": "Turquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Bülent Korkmaz",
+      "pais": "Turquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Hakan Şükür",
+      "pais": "Turquia",
+      "gols": 1
+    },
+    {
+      "jogador": "John O'Brien",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Clint Mathis",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Diego Forlán",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Richard Morales",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Darío Rodríguez",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Álvaro Recoba",
+      "pais": "",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 2002, artilharia: o artilheiro (maior goleador) da Copa foi Ronaldo (Brasil), com 8 gols.",
+    "Copa do Mundo de 2002, artilharia, jogadores com 8 gols: Ronaldo (Brasil).",
+    "Copa do Mundo de 2002, artilharia, jogadores com 5 gols: Rivaldo (Brasil); Miroslav Klose.",
+    "Copa do Mundo de 2002, artilharia, jogadores com 4 gols: Jon Dahl Tomasson (Dinamarca); Christian Vieri (Itália).",
+    "Copa do Mundo de 2002, artilharia, jogadores com 3 gols: Pauleta (Portugal); Marc Wilmots (Bélgica); Papa Bouba Diop (Senegal); İlhan Mansız (Turquia); Robbie Keane (República da Irlanda); Michael Ballack; Fernando Morientes (Espanha); Raúl (Espanha); Henrik Larsson (Suécia).",
+    "Copa do Mundo de 2002, artilharia, jogadores com 2 gols: Ronaldinho Gaúcho (Brasil); Rónald Gómez (Costa Rica); Michael Owen (Inglaterra); Junichi Inamoto (Japão); Jared Borgetti (México); Henri Camara (Senegal); Nelson Cuevas (Paraguai); Ahn Jung-Hwan (Coreia do Sul); Fernando Hierro (Espanha); Hasan Sas (Turquia); Umit Davala (Turquia); Brian McBride (Estados Unidos); Landon Donovan (Estados Unidos).",
+    "Copa do Mundo de 2002, artilharia, jogadores com 1 gol: Gabriel Batistuta (Argentina); Hernán Crespo (Argentina); Wesley Sonck (Bélgica); Peter van der Heyden (Bélgica); Johan Walem (Bélgica); Roberto Carlos (Brasil); Edmilson (Brasil); Júnior (Brasil); Samuel Eto'o; Patrick Mboma; Winston Parks (Costa Rica); Paulo Wanchope (Costa Rica); Mauricio Wright (Costa Rica); Ivica Olić (Croácia); Milan Rapaić (Croácia); Agustín Delgado (Equador); Edison Méndez (Equador); David Beckham (Inglaterra); Sol Campbell (Inglaterra); Rio Ferdinand (Inglaterra); Emile Heskey (Inglaterra); Oliver Bierhoff; Marco Bode; Carsten Jancker; Thomas Linke; Oliver Neuville; Bernd Schneider; Dennis Rommedahl (Dinamarca); Alessandro Del Piero (Itália); Gary Breen (República da Irlanda); Damien Duff (República da Irlanda); Matt Holland (República da Irlanda); Hiroaki Morishima (Japão); Takayuki Suzuki (Japão); Hidetoshi Nakata (Japão); Cuauhtémoc Blanco (México); Gerardo Torrado (México); Julius Aghahowa; Francisco Arce (Paraguai); Jorge Luis Campos (Paraguai); Roque Santa Cruz (Paraguai).",
+    "Copa do Mundo de 2002, artilharia, jogadores com 1 gol: Paweł Kryszałowicz (Polónia); Emmanuel Olisadebe (Polónia); Marcin Zewlakow (Polónia); Beto (Portugal); Rui Costa (Portugal); Vladimir Beschastnykh (Rússia); Valery Karpin (Rússia); Dmitri Sychev (Rússia); Egor Titov (Rússia); Salif Diao (Senegal); Khalilou Fadiga (Senegal); Sebastjan Cimirotic (Eslovénia); Quinton Fortune (África do Sul); Benni McCarthy (África do Sul); Teboho Mokoena (África do Sul); Siyabonga Nomvethe (África do Sul); Lucas Radebe (África do Sul); Song Chong-Guk (Coreia do Sul); Lee Eul-Yong (Coreia do Sul); Park Ji-Sung (Coreia do Sul); Seol Ki-Hyeon (Coreia do Sul); Hwang Seon-Hong (Coreia do Sul); Yoo Sang-Chul (Coreia do Sul); Gaizka Mendieta (Espanha); Juan Carlos Valerón (Espanha); Niclas Alexandersson (Suécia); Anders Svensson (Suécia); Raouf Bouzaiene (Tunísia); Emre Belözoğlu (Turquia); Bülent Korkmaz (Turquia); Hakan Şükür (Turquia); John O'Brien (Estados Unidos); Clint Mathis (Estados Unidos); Diego Forlán; Richard Morales; Darío Rodríguez; Álvaro Recoba."
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "ano": 1958,
+  "titulo": "Copa do Mundo FIFA de 1958",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73321943",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Just Fontaine",
+      "pais": "França",
+      "gols": 13
+    },
+    {
+      "jogador": "Pelé",
+      "pais": "Brasil",
+      "gols": 6
+    },
+    {
+      "jogador": "Helmut Rahn",
+      "pais": "Alemanha Ocidental",
+      "gols": 6
+    },
+    {
+      "jogador": "Vavá",
+      "pais": "Brasil",
+      "gols": 5
+    },
+    {
+      "jogador": "Peter McParland",
+      "pais": "Irlanda do Norte",
+      "gols": 5
+    },
+    {
+      "jogador": "Roger Piantoni",
+      "pais": "França",
+      "gols": 4
+    },
+    {
+      "jogador": "Zdeněk Zikán",
+      "pais": "Checoslováquia",
+      "gols": 4
+    },
+    {
+      "jogador": "Lajos Tichy",
+      "pais": "Hungria",
+      "gols": 4
+    },
+    {
+      "jogador": "Kurt Hamrin",
+      "pais": "Suécia",
+      "gols": 4
+    },
+    {
+      "jogador": "Agne Simonsson",
+      "pais": "Suécia",
+      "gols": 4
+    },
+    {
+      "jogador": "Oreste Corbatta",
+      "pais": "Argentina",
+      "gols": 3
+    },
+    {
+      "jogador": "Hans Schäfer",
+      "pais": "Alemanha Ocidental",
+      "gols": 3
+    },
+    {
+      "jogador": "Todor Veselinović",
+      "pais": "República Socialista Federativa da Iugoslávia",
+      "gols": 3
+    },
+    {
+      "jogador": "Mazzola",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Milan Dvořák",
+      "pais": "Checoslováquia",
+      "gols": 2
+    },
+    {
+      "jogador": "Václav Hovorka",
+      "pais": "Checoslováquia",
+      "gols": 2
+    },
+    {
+      "jogador": "Derek Kevan",
+      "pais": "Inglaterra",
+      "gols": 2
+    },
+    {
+      "jogador": "Raymond Kopa",
+      "pais": "França",
+      "gols": 2
+    },
+    {
+      "jogador": "Maryan Wisnieski",
+      "pais": "França",
+      "gols": 2
+    },
+    {
+      "jogador": "Uwe Seeler",
+      "pais": "Alemanha Ocidental",
+      "gols": 2
+    },
+    {
+      "jogador": "Juan Agüero",
+      "pais": "Paraguai",
+      "gols": 2
+    },
+    {
+      "jogador": "Florencio Amarilla",
+      "pais": "Paraguai",
+      "gols": 2
+    },
+    {
+      "jogador": "José Parodi",
+      "pais": "Paraguai",
+      "gols": 2
+    },
+    {
+      "jogador": "Jorge Lino Romero",
+      "pais": "Paraguai",
+      "gols": 2
+    },
+    {
+      "jogador": "Aleksandr Ivanov",
+      "pais": "União Soviética",
+      "gols": 2
+    },
+    {
+      "jogador": "Nils Liedholm",
+      "pais": "Suécia",
+      "gols": 2
+    },
+    {
+      "jogador": "Ivor Allchurch",
+      "pais": "",
+      "gols": 2
+    },
+    {
+      "jogador": "Aleksandar Petaković",
+      "pais": "República Socialista Federativa da Iugoslávia",
+      "gols": 2
+    },
+    {
+      "jogador": "Ludovico Avio",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Norberto Menéndez",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Karl Koller",
+      "pais": "Áustria",
+      "gols": 1
+    },
+    {
+      "jogador": "Alfred Körner",
+      "pais": "Áustria",
+      "gols": 1
+    },
+    {
+      "jogador": "Didi",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Nílton Santos",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Mário Zagallo",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Jiří Feureisl",
+      "pais": "Checoslováquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Tom Finney",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Johnny Haynes",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Yvon Douis",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Jean Vincent",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Hans Cieslarczyk",
+      "pais": "Alemanha Ocidental",
+      "gols": 1
+    },
+    {
+      "jogador": "József Bencsics",
+      "pais": "Hungria",
+      "gols": 1
+    },
+    {
+      "jogador": "József Bozsik",
+      "pais": "Hungria",
+      "gols": 1
+    },
+    {
+      "jogador": "Károly Sándor",
+      "pais": "Hungria",
+      "gols": 1
+    },
+    {
+      "jogador": "Jaime Belmonte",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Wilbur Cush",
+      "pais": "Irlanda do Norte",
+      "gols": 1
+    },
+    {
+      "jogador": "Cayetano Ré",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Sammy Baird",
+      "pais": "Escócia",
+      "gols": 1
+    },
+    {
+      "jogador": "Bobby Collins",
+      "pais": "Escócia",
+      "gols": 1
+    },
+    {
+      "jogador": "Jackie Mudie",
+      "pais": "Escócia",
+      "gols": 1
+    },
+    {
+      "jogador": "Jimmy Murray",
+      "pais": "Escócia",
+      "gols": 1
+    },
+    {
+      "jogador": "Anatoli Ilyin",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Valentin Ivanov",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Nikita Simonian",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Gunnar Gren",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Lennart Skoglund",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "John Charles",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Terry Medwin",
+      "pais": "",
+      "gols": 1
+    },
+    {
+      "jogador": "Radivoje Ognjanović",
+      "pais": "República Socialista Federativa da Iugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Zdravko Rajkov",
+      "pais": "República Socialista Federativa da Iugoslávia",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 1958, artilharia: o artilheiro (maior goleador) da Copa foi Just Fontaine (França), com 13 gols.",
+    "Copa do Mundo de 1958, artilharia, jogadores com 13 gols: Just Fontaine (França).",
+    "Copa do Mundo de 1958, artilharia, jogadores com 6 gols: Pelé (Brasil); Helmut Rahn (Alemanha Ocidental).",
+    "Copa do Mundo de 1958, artilharia, jogadores com 5 gols: Vavá (Brasil); Peter McParland (Irlanda do Norte).",
+    "Copa do Mundo de 1958, artilharia, jogadores com 4 gols: Roger Piantoni (França); Zdeněk Zikán (Checoslováquia); Lajos Tichy (Hungria); Kurt Hamrin (Suécia); Agne Simonsson (Suécia).",
+    "Copa do Mundo de 1958, artilharia, jogadores com 3 gols: Oreste Corbatta (Argentina); Hans Schäfer (Alemanha Ocidental); Todor Veselinović (República Socialista Federativa da Iugoslávia).",
+    "Copa do Mundo de 1958, artilharia, jogadores com 2 gols: Mazzola (Brasil); Milan Dvořák (Checoslováquia); Václav Hovorka (Checoslováquia); Derek Kevan (Inglaterra); Raymond Kopa (França); Maryan Wisnieski (França); Uwe Seeler (Alemanha Ocidental); Juan Agüero (Paraguai); Florencio Amarilla (Paraguai); José Parodi (Paraguai); Jorge Lino Romero (Paraguai); Aleksandr Ivanov (União Soviética); Nils Liedholm (Suécia); Ivor Allchurch; Aleksandar Petaković (República Socialista Federativa da Iugoslávia).",
+    "Copa do Mundo de 1958, artilharia, jogadores com 1 gol: Ludovico Avio (Argentina); Norberto Menéndez (Argentina); Karl Koller (Áustria); Alfred Körner (Áustria); Didi (Brasil); Nílton Santos (Brasil); Mário Zagallo (Brasil); Jiří Feureisl (Checoslováquia); Tom Finney (Inglaterra); Johnny Haynes (Inglaterra); Yvon Douis (França); Jean Vincent (França); Hans Cieslarczyk (Alemanha Ocidental); József Bencsics (Hungria); József Bozsik (Hungria); Károly Sándor (Hungria); Jaime Belmonte (México); Wilbur Cush (Irlanda do Norte); Cayetano Ré (Paraguai); Sammy Baird (Escócia); Bobby Collins (Escócia); Jackie Mudie (Escócia); Jimmy Murray (Escócia); Anatoli Ilyin (União Soviética); Valentin Ivanov (União Soviética); Nikita Simonian (União Soviética); Gunnar Gren (Suécia); Lennart Skoglund (Suécia); John Charles; Terry Medwin; Radivoje Ognjanović (República Socialista Federativa da Iugoslávia); Zdravko Rajkov (República Socialista Federativa da Iugoslávia)."
+  ]
+}

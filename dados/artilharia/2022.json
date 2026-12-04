@@ -1,0 +1,604 @@
+{
+  "ano": 2022,
+  "titulo": "Copa do Mundo FIFA de 2022",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73070700",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Kylian Mbappé",
+      "pais": "França",
+      "gols": 8
+    },
+    {
+      "jogador": "Lionel Messi",
+      "pais": "Argentina",
+      "gols": 7
+    },
+    {
+      "jogador": "Julián Alvarez",
+      "pais": "Argentina",
+      "gols": 4
+    },
+    {
+      "jogador": "Olivier Giroud",
+      "pais": "França",
+      "gols": 4
+    },
+    {
+      "jogador": "Richarlison",
+      "pais": "Brasil",
+      "gols": 3
+    },
+    {
+      "jogador": "Enner Valencia",
+      "pais": "Equador",
+      "gols": 3
+    },
+    {
+      "jogador": "Bukayo Saka",
+      "pais": "Inglaterra",
+      "gols": 3
+    },
+    {
+      "jogador": "Marcus Rashford",
+      "pais": "Inglaterra",
+      "gols": 3
+    },
+    {
+      "jogador": "Álvaro Morata",
+      "pais": "Espanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Cody Gakpo",
+      "pais": "Países Baixos",
+      "gols": 3
+    },
+    {
+      "jogador": "Gonçalo Ramos",
+      "pais": "Portugal",
+      "gols": 3
+    },
+    {
+      "jogador": "Neymar",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Vincent Aboubakar",
+      "pais": "Camarões",
+      "gols": 2
+    },
+    {
+      "jogador": "Andrej Kramarić",
+      "pais": "Croácia",
+      "gols": 2
+    },
+    {
+      "jogador": "Harry Kane",
+      "pais": "Inglaterra",
+      "gols": 2
+    },
+    {
+      "jogador": "Ferran Torres",
+      "pais": "Espanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Kai Havertz",
+      "pais": "Alemanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Niclas Füllkrug",
+      "pais": "Alemanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Mohammed Kudus",
+      "pais": "Gana",
+      "gols": 2
+    },
+    {
+      "jogador": "Mehdi Taremi",
+      "pais": "Irã",
+      "gols": 2
+    },
+    {
+      "jogador": "Ritsu Dōan",
+      "pais": "Japão",
+      "gols": 2
+    },
+    {
+      "jogador": "Cho Gue-sung",
+      "pais": "Coreia do Sul",
+      "gols": 2
+    },
+    {
+      "jogador": "Salem Al-Dawsari",
+      "pais": "Arábia Saudita",
+      "gols": 2
+    },
+    {
+      "jogador": "Youssef En-Nesyri",
+      "pais": "Marrocos",
+      "gols": 2
+    },
+    {
+      "jogador": "Wout Weghorst",
+      "pais": "Países Baixos",
+      "gols": 2
+    },
+    {
+      "jogador": "Robert Lewandowski",
+      "pais": "Polônia",
+      "gols": 2
+    },
+    {
+      "jogador": "Bruno Fernandes",
+      "pais": "Portugal",
+      "gols": 2
+    },
+    {
+      "jogador": "Rafael Leão",
+      "pais": "Portugal",
+      "gols": 2
+    },
+    {
+      "jogador": "Aleksandar Mitrović",
+      "pais": "Sérvia",
+      "gols": 2
+    },
+    {
+      "jogador": "Breel Embolo",
+      "pais": "Suíça",
+      "gols": 2
+    },
+    {
+      "jogador": "Giorgian De Arrascaeta",
+      "pais": "Uruguai",
+      "gols": 2
+    },
+    {
+      "jogador": "Alexis Mac Allister",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Ángel Di María",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Enzo Fernández",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Nahuel Molina",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Craig Goodwin",
+      "pais": "Austrália",
+      "gols": 1
+    },
+    {
+      "jogador": "Mathew Leckie",
+      "pais": "Austrália",
+      "gols": 1
+    },
+    {
+      "jogador": "Mitchell Duke",
+      "pais": "Austrália",
+      "gols": 1
+    },
+    {
+      "jogador": "Michy Batshuayi",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Casemiro",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Lucas Paquetá",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Vinícius Júnior",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Eric Maxim Choupo-Moting",
+      "pais": "Camarões",
+      "gols": 1
+    },
+    {
+      "jogador": "Jean-Charles Castelletto",
+      "pais": "Camarões",
+      "gols": 1
+    },
+    {
+      "jogador": "Alphonso Davies",
+      "pais": "Canadá",
+      "gols": 1
+    },
+    {
+      "jogador": "Juan Pablo Vargas",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Keysher Fuller",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Yeltsin Tejeda",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Bruno Petković",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Ivan Perišić",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Joško Gvardiol",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Lovro Majer",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Marko Livaja",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Mislav Oršić",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Andreas Christensen",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Moisés Caicedo",
+      "pais": "Equador",
+      "gols": 1
+    },
+    {
+      "jogador": "Jack Grealish",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Jordan Henderson",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Jude Bellingham",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Phil Foden",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Raheem Sterling",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Carlos Soler",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Dani Olmo",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Gavi",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Marco Asensio",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Adrien Rabiot",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Aurélien Tchouaméni",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Randal Kolo Muani",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Theo Hernández",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "İlkay Gündoğan",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Serge Gnabry",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "André Ayew",
+      "pais": "Gana",
+      "gols": 1
+    },
+    {
+      "jogador": "Mohammed Salisu",
+      "pais": "Gana",
+      "gols": 1
+    },
+    {
+      "jogador": "Osman Bukari",
+      "pais": "Gana",
+      "gols": 1
+    },
+    {
+      "jogador": "Ramin Rezaeian",
+      "pais": "Irã",
+      "gols": 1
+    },
+    {
+      "jogador": "Rouzbeh Cheshmi",
+      "pais": "Irã",
+      "gols": 1
+    },
+    {
+      "jogador": "Ao Tanaka",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Daizen Maeda",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Takuma Asano",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Hwang Hee-chan",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Kim Young-gwon",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Paik Seung-Ho",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Saleh Al-Shehri",
+      "pais": "Arábia Saudita",
+      "gols": 1
+    },
+    {
+      "jogador": "Achraf Dari",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Hakim Ziyech",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Romain Saïss",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Zakaria Aboukhlal",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Henry Martín",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Luis Chávez",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Daley Blind",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Davy Klaassen",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Denzel Dumfries",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Frenkie de Jong",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Memphis Depay",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Piotr Zieliński",
+      "pais": "Polônia",
+      "gols": 1
+    },
+    {
+      "jogador": "Cristiano Ronaldo",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "João Félix",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Pepe",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Raphaël Guerreiro",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Ricardo Horta",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Mohammed Muntari",
+      "pais": "Catar",
+      "gols": 1
+    },
+    {
+      "jogador": "Bamba Dieng",
+      "pais": "Senegal",
+      "gols": 1
+    },
+    {
+      "jogador": "Boulaye Dia",
+      "pais": "Senegal",
+      "gols": 1
+    },
+    {
+      "jogador": "Famara Diédhiou",
+      "pais": "Senegal",
+      "gols": 1
+    },
+    {
+      "jogador": "Ismaïla Sarr",
+      "pais": "Senegal",
+      "gols": 1
+    },
+    {
+      "jogador": "Kalidou Koulibaly",
+      "pais": "Senegal",
+      "gols": 1
+    },
+    {
+      "jogador": "Dušan Vlahović",
+      "pais": "Sérvia",
+      "gols": 1
+    },
+    {
+      "jogador": "Sergej Milinković-Savić",
+      "pais": "Sérvia",
+      "gols": 1
+    },
+    {
+      "jogador": "Strahinja Pavlović",
+      "pais": "Sérvia",
+      "gols": 1
+    },
+    {
+      "jogador": "Manuel Akanji",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Remo Freuler",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Xherdan Shaqiri",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Wahbi Khazri",
+      "pais": "Tunísia",
+      "gols": 1
+    },
+    {
+      "jogador": "Christian Pulisic",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Haji Wright",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Timothy Weah",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Gareth Bale",
+      "pais": "País de Gales",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 2022, artilharia: o artilheiro (maior goleador) da Copa foi Kylian Mbappé (França), com 8 gols.",
+    "Copa do Mundo de 2022, artilharia, jogadores com 8 gols: Kylian Mbappé (França).",
+    "Copa do Mundo de 2022, artilharia, jogadores com 7 gols: Lionel Messi (Argentina).",
+    "Copa do Mundo de 2022, artilharia, jogadores com 4 gols: Julián Alvarez (Argentina); Olivier Giroud (França).",
+    "Copa do Mundo de 2022, artilharia, jogadores com 3 gols: Richarlison (Brasil); Enner Valencia (Equador); Bukayo Saka (Inglaterra); Marcus Rashford (Inglaterra); Álvaro Morata (Espanha); Cody Gakpo (Países Baixos); Gonçalo Ramos (Portugal).",
+    "Copa do Mundo de 2022, artilharia, jogadores com 2 gols: Neymar (Brasil); Vincent Aboubakar (Camarões); Andrej Kramarić (Croácia); Harry Kane (Inglaterra); Ferran Torres (Espanha); Kai Havertz (Alemanha); Niclas Füllkrug (Alemanha); Mohammed Kudus (Gana); Mehdi Taremi (Irã); Ritsu Dōan (Japão); Cho Gue-sung (Coreia do Sul); Salem Al-Dawsari (Arábia Saudita); Youssef En-Nesyri (Marrocos); Wout Weghorst (Países Baixos); Robert Lewandowski (Polônia); Bruno Fernandes (Portugal); Rafael Leão (Portugal); Aleksandar Mitrović (Sérvia); Breel Embolo (Suíça); Giorgian De Arrascaeta (Uruguai).",
+    "Copa do Mundo de 2022, artilharia, jogadores com 1 gol: Alexis Mac Allister (Argentina); Ángel Di María (Argentina); Enzo Fernández (Argentina); Nahuel Molina (Argentina); Craig Goodwin (Austrália); Mathew Leckie (Austrália); Mitchell Duke (Austrália); Michy Batshuayi (Bélgica); Casemiro (Brasil); Lucas Paquetá (Brasil); Vinícius Júnior (Brasil); Eric Maxim Choupo-Moting (Camarões); Jean-Charles Castelletto (Camarões); Alphonso Davies (Canadá); Juan Pablo Vargas (Costa Rica); Keysher Fuller (Costa Rica); Yeltsin Tejeda (Costa Rica); Bruno Petković (Croácia); Ivan Perišić (Croácia); Joško Gvardiol (Croácia); Lovro Majer (Croácia); Marko Livaja (Croácia); Mislav Oršić (Croácia); Andreas Christensen (Dinamarca); Moisés Caicedo (Equador); Jack Grealish (Inglaterra); Jordan Henderson (Inglaterra); Jude Bellingham (Inglaterra); Phil Foden (Inglaterra); Raheem Sterling (Inglaterra); Carlos Soler (Espanha); Dani Olmo (Espanha); Gavi (Espanha); Marco Asensio (Espanha); Adrien Rabiot (França); Aurélien Tchouaméni (França); Randal Kolo Muani (França); Theo Hernández (França).",
+    "Copa do Mundo de 2022, artilharia, jogadores com 1 gol: İlkay Gündoğan (Alemanha); Serge Gnabry (Alemanha); André Ayew (Gana); Mohammed Salisu (Gana); Osman Bukari (Gana); Ramin Rezaeian (Irã); Rouzbeh Cheshmi (Irã); Ao Tanaka (Japão); Daizen Maeda (Japão); Takuma Asano (Japão); Hwang Hee-chan (Coreia do Sul); Kim Young-gwon (Coreia do Sul); Paik Seung-Ho (Coreia do Sul); Saleh Al-Shehri (Arábia Saudita); Achraf Dari (Marrocos); Hakim Ziyech (Marrocos); Romain Saïss (Marrocos); Zakaria Aboukhlal (Marrocos); Henry Martín (México); Luis Chávez (México); Daley Blind (Países Baixos); Davy Klaassen (Países Baixos); Denzel Dumfries (Países Baixos); Frenkie de Jong (Países Baixos); Memphis Depay (Países Baixos); Piotr Zieliński (Polônia); Cristiano Ronaldo (Portugal); João Félix (Portugal); Pepe (Portugal); Raphaël Guerreiro (Portugal); Ricardo Horta (Portugal); Mohammed Muntari (Catar); Bamba Dieng (Senegal); Boulaye Dia (Senegal); Famara Diédhiou (Senegal); Ismaïla Sarr (Senegal); Kalidou Koulibaly (Senegal); Dušan Vlahović (Sérvia); Sergej Milinković-Savić (Sérvia).",
+    "Copa do Mundo de 2022, artilharia, jogadores com 1 gol: Strahinja Pavlović (Sérvia); Manuel Akanji (Suíça); Remo Freuler (Suíça); Xherdan Shaqiri (Suíça); Wahbi Khazri (Tunísia); Christian Pulisic (Estados Unidos); Haji Wright (Estados Unidos); Timothy Weah (Estados Unidos); Gareth Bale (País de Gales)."
+  ]
+}

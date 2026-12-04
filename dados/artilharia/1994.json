@@ -1,0 +1,418 @@
+{
+  "ano": 1994,
+  "titulo": "Copa do Mundo FIFA de 1994",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73330599",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Hristo Stoichkov",
+      "pais": "Bulgária",
+      "gols": 6
+    },
+    {
+      "jogador": "Oleg Salenko",
+      "pais": "Rússia",
+      "gols": 6
+    },
+    {
+      "jogador": "Jürgen Klinsmann",
+      "pais": "Alemanha",
+      "gols": 5
+    },
+    {
+      "jogador": "Romário",
+      "pais": "Brasil",
+      "gols": 5
+    },
+    {
+      "jogador": "Roberto Baggio",
+      "pais": "Itália",
+      "gols": 5
+    },
+    {
+      "jogador": "Kennet Andersson",
+      "pais": "Suécia",
+      "gols": 5
+    },
+    {
+      "jogador": "Gabriel Batistuta",
+      "pais": "Argentina",
+      "gols": 4
+    },
+    {
+      "jogador": "Florin Răducioiu",
+      "pais": "Romênia",
+      "gols": 4
+    },
+    {
+      "jogador": "Martin Dahlin",
+      "pais": "Suécia",
+      "gols": 4
+    },
+    {
+      "jogador": "Bebeto",
+      "pais": "Brasil",
+      "gols": 3
+    },
+    {
+      "jogador": "José Luis Caminero",
+      "pais": "Espanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Dennis Bergkamp",
+      "pais": "Países Baixos",
+      "gols": 3
+    },
+    {
+      "jogador": "Gheorghe Hagi",
+      "pais": "Romênia",
+      "gols": 3
+    },
+    {
+      "jogador": "Tomas Brolin",
+      "pais": "Suécia",
+      "gols": 3
+    },
+    {
+      "jogador": "Claudio Caniggia",
+      "pais": "Argentina",
+      "gols": 2
+    },
+    {
+      "jogador": "Philippe Albert",
+      "pais": "Bélgica",
+      "gols": 2
+    },
+    {
+      "jogador": "Yordan Lechkov",
+      "pais": "Bulgária",
+      "gols": 2
+    },
+    {
+      "jogador": "Adolfo Valencia",
+      "pais": "Colômbia",
+      "gols": 2
+    },
+    {
+      "jogador": "Ion Andoni Goikoetxea",
+      "pais": "Espanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Rudi Völler",
+      "pais": "Alemanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Dino Baggio",
+      "pais": "Itália",
+      "gols": 2
+    },
+    {
+      "jogador": "Hong Myung-Bo",
+      "pais": "Coreia do Sul",
+      "gols": 2
+    },
+    {
+      "jogador": "Fuad Amin",
+      "pais": "Arábia Saudita",
+      "gols": 2
+    },
+    {
+      "jogador": "Luis García",
+      "pais": "México",
+      "gols": 2
+    },
+    {
+      "jogador": "Wim Jonk",
+      "pais": "Países Baixos",
+      "gols": 2
+    },
+    {
+      "jogador": "Daniel Amokachi",
+      "pais": "Nigéria",
+      "gols": 2
+    },
+    {
+      "jogador": "Emmanuel Amuneke",
+      "pais": "Nigéria",
+      "gols": 2
+    },
+    {
+      "jogador": "Ilie Dumitrescu",
+      "pais": "Romênia",
+      "gols": 2
+    },
+    {
+      "jogador": "Adrian Knup",
+      "pais": "Suíça",
+      "gols": 2
+    },
+    {
+      "jogador": "Abel Balbo",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Diego Maradona",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Marc Degryse",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Georges Grün",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Erwin Sánchez",
+      "pais": "Bolívia",
+      "gols": 1
+    },
+    {
+      "jogador": "Branco",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Márcio Santos",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Raí",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Daniel Borimirov",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "Nasko Sirakov",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "David Embé",
+      "pais": "Camarões",
+      "gols": 1
+    },
+    {
+      "jogador": "François Omam-Biyik",
+      "pais": "Camarões",
+      "gols": 1
+    },
+    {
+      "jogador": "Roger Milla",
+      "pais": "Camarões",
+      "gols": 1
+    },
+    {
+      "jogador": "Hernán Gaviria",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "John Harold Lozano",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Txiki Beguiristáin",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Josep Guardiola",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Fernando Hierro",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Luis Enrique",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Julio Salinas",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Karl-Heinz Riedle",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Lothar Matthäus",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "John Aldridge",
+      "pais": "Irlanda",
+      "gols": 1
+    },
+    {
+      "jogador": "Ray Houghton",
+      "pais": "Irlanda",
+      "gols": 1
+    },
+    {
+      "jogador": "Daniele Massaro",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Hassan Nader",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Mohammed Chaouch",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Marcelino Bernal",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Alberto García Aspe",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Bryan Roy",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Gaston Taument",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Aron Winter",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Finidi George",
+      "pais": "Nigéria",
+      "gols": 1
+    },
+    {
+      "jogador": "Samson Siasia",
+      "pais": "Nigéria",
+      "gols": 1
+    },
+    {
+      "jogador": "Rashidi Yekini",
+      "pais": "Nigéria",
+      "gols": 1
+    },
+    {
+      "jogador": "Kjetil Rekdal",
+      "pais": "Noruega",
+      "gols": 1
+    },
+    {
+      "jogador": "Dan Petrescu",
+      "pais": "Romênia",
+      "gols": 1
+    },
+    {
+      "jogador": "Dmitriy Radchenko",
+      "pais": "Rússia",
+      "gols": 1
+    },
+    {
+      "jogador": "Fahad Al-Ghesheyan",
+      "pais": "Arábia Saudita",
+      "gols": 1
+    },
+    {
+      "jogador": "Sami Al-Jaber",
+      "pais": "Arábia Saudita",
+      "gols": 1
+    },
+    {
+      "jogador": "Saeed Al-Owairan",
+      "pais": "Arábia Saudita",
+      "gols": 1
+    },
+    {
+      "jogador": "Hwang Sun-Hong",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Seo Jung-Won",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Henrik Larsson",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Roger Ljung",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Håkan Mild",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Georges Bregy",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Stéphane Chapuisat",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Alain Sutter",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Earnie Stewart",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Eric Wynalda",
+      "pais": "Estados Unidos",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 1994, artilharia: o artilheiro (maior goleador) da Copa foi Hristo Stoichkov (Bulgária) e Oleg Salenko (Rússia), com 6 gols.",
+    "Copa do Mundo de 1994, artilharia, jogadores com 6 gols: Hristo Stoichkov (Bulgária); Oleg Salenko (Rússia).",
+    "Copa do Mundo de 1994, artilharia, jogadores com 5 gols: Jürgen Klinsmann (Alemanha); Romário (Brasil); Roberto Baggio (Itália); Kennet Andersson (Suécia).",
+    "Copa do Mundo de 1994, artilharia, jogadores com 4 gols: Gabriel Batistuta (Argentina); Florin Răducioiu (Romênia); Martin Dahlin (Suécia).",
+    "Copa do Mundo de 1994, artilharia, jogadores com 3 gols: Bebeto (Brasil); José Luis Caminero (Espanha); Dennis Bergkamp (Países Baixos); Gheorghe Hagi (Romênia); Tomas Brolin (Suécia).",
+    "Copa do Mundo de 1994, artilharia, jogadores com 2 gols: Claudio Caniggia (Argentina); Philippe Albert (Bélgica); Yordan Lechkov (Bulgária); Adolfo Valencia (Colômbia); Ion Andoni Goikoetxea (Espanha); Rudi Völler (Alemanha); Dino Baggio (Itália); Hong Myung-Bo (Coreia do Sul); Fuad Amin (Arábia Saudita); Luis García (México); Wim Jonk (Países Baixos); Daniel Amokachi (Nigéria); Emmanuel Amuneke (Nigéria); Ilie Dumitrescu (Romênia); Adrian Knup (Suíça).",
+    "Copa do Mundo de 1994, artilharia, jogadores com 1 gol: Abel Balbo (Argentina); Diego Maradona (Argentina); Marc Degryse (Bélgica); Georges Grün (Bélgica); Erwin Sánchez (Bolívia); Branco (Brasil); Márcio Santos (Brasil); Raí (Brasil); Daniel Borimirov (Bulgária); Nasko Sirakov (Bulgária); David Embé (Camarões); François Omam-Biyik (Camarões); Roger Milla (Camarões); Hernán Gaviria (Colômbia); John Harold Lozano (Colômbia); Txiki Beguiristáin (Espanha); Josep Guardiola (Espanha); Fernando Hierro (Espanha); Luis Enrique (Espanha); Julio Salinas (Espanha); Karl-Heinz Riedle (Alemanha); Lothar Matthäus (Alemanha); John Aldridge (Irlanda); Ray Houghton (Irlanda); Daniele Massaro (Itália); Hassan Nader (Marrocos); Mohammed Chaouch (Marrocos); Marcelino Bernal (México); Alberto García Aspe (México); Bryan Roy (Países Baixos); Gaston Taument (Países Baixos); Aron Winter (Países Baixos); Finidi George (Nigéria); Samson Siasia (Nigéria); Rashidi Yekini (Nigéria); Kjetil Rekdal (Noruega); Dan Petrescu (Romênia); Dmitriy Radchenko (Rússia); Fahad Al-Ghesheyan (Arábia Saudita).",
+    "Copa do Mundo de 1994, artilharia, jogadores com 1 gol: Sami Al-Jaber (Arábia Saudita); Saeed Al-Owairan (Arábia Saudita); Hwang Sun-Hong (Coreia do Sul); Seo Jung-Won (Coreia do Sul); Henrik Larsson (Suécia); Roger Ljung (Suécia); Håkan Mild (Suécia); Georges Bregy (Suíça); Stéphane Chapuisat (Suíça); Alain Sutter (Suíça); Earnie Stewart (Estados Unidos); Eric Wynalda (Estados Unidos)."
+  ]
+}

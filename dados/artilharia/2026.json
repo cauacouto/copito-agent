@@ -1,0 +1,913 @@
+{
+  "ano": 2026,
+  "titulo": "Copa do Mundo FIFA de 2026",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73617689",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Kylian Mbappé",
+      "pais": "França",
+      "gols": 10
+    },
+    {
+      "jogador": "Lionel Messi",
+      "pais": "Argentina",
+      "gols": 8
+    },
+    {
+      "jogador": "Erling Haaland",
+      "pais": "Noruega",
+      "gols": 7
+    },
+    {
+      "jogador": "Jude Bellingham",
+      "pais": "Inglaterra",
+      "gols": 7
+    },
+    {
+      "jogador": "Harry Kane",
+      "pais": "Inglaterra",
+      "gols": 6
+    },
+    {
+      "jogador": "Ousmane Dembélé",
+      "pais": "França",
+      "gols": 6
+    },
+    {
+      "jogador": "Mikel Oyarzabal",
+      "pais": "Espanha",
+      "gols": 5
+    },
+    {
+      "jogador": "Vinícius Júnior",
+      "pais": "Brasil",
+      "gols": 4
+    },
+    {
+      "jogador": "Julián Quiñones",
+      "pais": "México",
+      "gols": 4
+    },
+    {
+      "jogador": "Ismaïla Sarr",
+      "pais": "Senegal",
+      "gols": 4
+    },
+    {
+      "jogador": "Lautaro Martínez",
+      "pais": "Argentina",
+      "gols": 3
+    },
+    {
+      "jogador": "Charles De Ketelaere",
+      "pais": "Bélgica",
+      "gols": 3
+    },
+    {
+      "jogador": "Romelu Lukaku",
+      "pais": "Bélgica",
+      "gols": 3
+    },
+    {
+      "jogador": "Matheus Cunha",
+      "pais": "Brasil",
+      "gols": 3
+    },
+    {
+      "jogador": "Jonathan David",
+      "pais": "Canadá",
+      "gols": 3
+    },
+    {
+      "jogador": "Yoane Wissa",
+      "pais": "República Democrática do Congo",
+      "gols": 3
+    },
+    {
+      "jogador": "Bukayo Saka",
+      "pais": "Inglaterra",
+      "gols": 3
+    },
+    {
+      "jogador": "Bradley Barcola",
+      "pais": "França",
+      "gols": 3
+    },
+    {
+      "jogador": "Deniz Undav",
+      "pais": "Alemanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Kai Havertz",
+      "pais": "Alemanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Ismael Saibari",
+      "pais": "Marrocos",
+      "gols": 3
+    },
+    {
+      "jogador": "Raúl Jiménez",
+      "pais": "México",
+      "gols": 3
+    },
+    {
+      "jogador": "Brian Brobbey",
+      "pais": "Países Baixos",
+      "gols": 3
+    },
+    {
+      "jogador": "Cody Gakpo",
+      "pais": "Países Baixos",
+      "gols": 3
+    },
+    {
+      "jogador": "Elijah Just",
+      "pais": "Nova Zelândia",
+      "gols": 3
+    },
+    {
+      "jogador": "Cristiano Ronaldo",
+      "pais": "Portugal",
+      "gols": 3
+    },
+    {
+      "jogador": "Johan Manzambi",
+      "pais": "Suíça",
+      "gols": 3
+    },
+    {
+      "jogador": "Folarin Balogun",
+      "pais": "Estados Unidos",
+      "gols": 3
+    },
+    {
+      "jogador": "Riyad Mahrez",
+      "pais": "Argélia",
+      "gols": 2
+    },
+    {
+      "jogador": "Enzo Fernández",
+      "pais": "Argentina",
+      "gols": 2
+    },
+    {
+      "jogador": "Marko Arnautović",
+      "pais": "Áustria",
+      "gols": 2
+    },
+    {
+      "jogador": "Leandro Trossard",
+      "pais": "Bélgica",
+      "gols": 2
+    },
+    {
+      "jogador": "Youri Tielemans",
+      "pais": "Bélgica",
+      "gols": 2
+    },
+    {
+      "jogador": "Ermin Mahmić",
+      "pais": "Bósnia e Herzegovina",
+      "gols": 2
+    },
+    {
+      "jogador": "Cyle Larin",
+      "pais": "Canadá",
+      "gols": 2
+    },
+    {
+      "jogador": "Amad Diallo",
+      "pais": "Costa do Marfim",
+      "gols": 2
+    },
+    {
+      "jogador": "Nicolas Pépé",
+      "pais": "Costa do Marfim",
+      "gols": 2
+    },
+    {
+      "jogador": "Daniel Muñoz",
+      "pais": "Colômbia",
+      "gols": 2
+    },
+    {
+      "jogador": "Emam Ashour",
+      "pais": "Egito",
+      "gols": 2
+    },
+    {
+      "jogador": "Mostafa Ziko",
+      "pais": "Egito",
+      "gols": 2
+    },
+    {
+      "jogador": "Mikel Merino",
+      "pais": "Espanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Pedro Porro",
+      "pais": "Espanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Ramin Rezaeian",
+      "pais": "Irã",
+      "gols": 2
+    },
+    {
+      "jogador": "Ayase Ueda",
+      "pais": "Japão",
+      "gols": 2
+    },
+    {
+      "jogador": "Daichi Kamada",
+      "pais": "Japão",
+      "gols": 2
+    },
+    {
+      "jogador": "Azzedine Ounahi",
+      "pais": "Marrocos",
+      "gols": 2
+    },
+    {
+      "jogador": "Soufiane Rahimi",
+      "pais": "Marrocos",
+      "gols": 2
+    },
+    {
+      "jogador": "Crysencio Summerville",
+      "pais": "Países Baixos",
+      "gols": 2
+    },
+    {
+      "jogador": "Habib Diarra",
+      "pais": "Senegal",
+      "gols": 2
+    },
+    {
+      "jogador": "Pape Gueye",
+      "pais": "Senegal",
+      "gols": 2
+    },
+    {
+      "jogador": "Breel Embolo",
+      "pais": "Suíça",
+      "gols": 2
+    },
+    {
+      "jogador": "Dan Ndoye",
+      "pais": "Suíça",
+      "gols": 2
+    },
+    {
+      "jogador": "Rubén Vargas",
+      "pais": "Suíça",
+      "gols": 2
+    },
+    {
+      "jogador": "Anthony Elanga",
+      "pais": "Suécia",
+      "gols": 2
+    },
+    {
+      "jogador": "Yasin Ayari",
+      "pais": "Suécia",
+      "gols": 2
+    },
+    {
+      "jogador": "Maxi Araújo",
+      "pais": "Uruguai",
+      "gols": 2
+    },
+    {
+      "jogador": "Malik Tillman",
+      "pais": "Estados Unidos",
+      "gols": 2
+    },
+    {
+      "jogador": "Ahmed Benbouali",
+      "pais": "Argélia",
+      "gols": 1
+    },
+    {
+      "jogador": "Amine Gouiri",
+      "pais": "Argélia",
+      "gols": 1
+    },
+    {
+      "jogador": "Rafik Belghali",
+      "pais": "Argélia",
+      "gols": 1
+    },
+    {
+      "jogador": "Alexis Mac Allister",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Cristian Romero",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Giovani Lo Celso",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Julián Álvarez",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Lisandro Martínez",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Connor Metcalfe",
+      "pais": "Austrália",
+      "gols": 1
+    },
+    {
+      "jogador": "Nestory Irankunda",
+      "pais": "Austrália",
+      "gols": 1
+    },
+    {
+      "jogador": "Marcel Sabitzer",
+      "pais": "Áustria",
+      "gols": 1
+    },
+    {
+      "jogador": "Romano Schmid",
+      "pais": "Áustria",
+      "gols": 1
+    },
+    {
+      "jogador": "Saša Kalajdžić",
+      "pais": "Áustria",
+      "gols": 1
+    },
+    {
+      "jogador": "Alexis Saelemaekers",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Hans Vanaken",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Kevin De Bruyne",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Jovo Lukić",
+      "pais": "Bósnia e Herzegovina",
+      "gols": 1
+    },
+    {
+      "jogador": "Kerim Alajbegović",
+      "pais": "Bósnia e Herzegovina",
+      "gols": 1
+    },
+    {
+      "jogador": "Casemiro",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Gabriel Martinelli",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Neymar Jr.",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Nathan Saliba",
+      "pais": "Canadá",
+      "gols": 1
+    },
+    {
+      "jogador": "Promise David",
+      "pais": "Canadá",
+      "gols": 1
+    },
+    {
+      "jogador": "Stephen Eustáquio",
+      "pais": "Canadá",
+      "gols": 1
+    },
+    {
+      "jogador": "Franck Kessié",
+      "pais": "Costa do Marfim",
+      "gols": 1
+    },
+    {
+      "jogador": "Brian Cipenga",
+      "pais": "República Democrática do Congo",
+      "gols": 1
+    },
+    {
+      "jogador": "Fiston Mayele",
+      "pais": "República Democrática do Congo",
+      "gols": 1
+    },
+    {
+      "jogador": "Jaminton Campaz",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "John Arias",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Luis Díaz",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Deroy Duarte",
+      "pais": "Cabo Verde",
+      "gols": 1
+    },
+    {
+      "jogador": "Hélio Varela",
+      "pais": "Cabo Verde",
+      "gols": 1
+    },
+    {
+      "jogador": "Kevin Pina",
+      "pais": "Cabo Verde",
+      "gols": 1
+    },
+    {
+      "jogador": "Sidny Lopes Cabral",
+      "pais": "Cabo Verde",
+      "gols": 1
+    },
+    {
+      "jogador": "Anter Budimir",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Ivan Perišić",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Martin Baturina",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Nikola Vlašić",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Petar Musa",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Petar Sučić",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Livano Comenencia",
+      "pais": "Curaçau",
+      "gols": 1
+    },
+    {
+      "jogador": "Ladislav Krejčí",
+      "pais": "Chéquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Michal Sadílek",
+      "pais": "Chéquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Gonzalo Plata",
+      "pais": "Equador",
+      "gols": 1
+    },
+    {
+      "jogador": "Nilson Angulo",
+      "pais": "Equador",
+      "gols": 1
+    },
+    {
+      "jogador": "Mahmoud Saber",
+      "pais": "Egito",
+      "gols": 1
+    },
+    {
+      "jogador": "Mahmoud Trézéguet",
+      "pais": "Egito",
+      "gols": 1
+    },
+    {
+      "jogador": "Mohamed Salah",
+      "pais": "Egito",
+      "gols": 1
+    },
+    {
+      "jogador": "Yasser Ibrahim",
+      "pais": "Egito",
+      "gols": 1
+    },
+    {
+      "jogador": "Anthony Gordon",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Declan Rice",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Ezri Konsa",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Marcus Rashford",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Álex Baena",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Fabián Ruiz",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Ferran Torres",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Lamine Yamal",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Désiré Doué",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Felix Nmecha",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Jamal Musiala",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Leroy Sané",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Nathaniel Brown",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Nico Schlotterbeck",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Caleb Yirenkyi",
+      "pais": "Gana",
+      "gols": 1
+    },
+    {
+      "jogador": "Derrick Luckassen",
+      "pais": "Gana",
+      "gols": 1
+    },
+    {
+      "jogador": "Wilson Isidor",
+      "pais": "Haiti",
+      "gols": 1
+    },
+    {
+      "jogador": "Mohammad Mohebi",
+      "pais": "Irã",
+      "gols": 1
+    },
+    {
+      "jogador": "Aymen Hussein",
+      "pais": "Iraque",
+      "gols": 1
+    },
+    {
+      "jogador": "Ali Olwan",
+      "pais": "Jordânia",
+      "gols": 1
+    },
+    {
+      "jogador": "Musa Al-Taamari",
+      "pais": "Jordânia",
+      "gols": 1
+    },
+    {
+      "jogador": "Nizar Al-Rashdan",
+      "pais": "Jordânia",
+      "gols": 1
+    },
+    {
+      "jogador": "Daizen Maeda",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Jun'ya Itō",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Kaishu Sano",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Keito Nakamura",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Hwang In-beom",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Oh Hyeon-gyu",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Abdulelah Al-Amri",
+      "pais": "Arábia Saudita",
+      "gols": 1
+    },
+    {
+      "jogador": "Achraf Hakimi",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Gessime Yassine",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Issa Diop",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Álvaro Fidalgo",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Luis Romo",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Mateo Chávez",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Jan Paul van Hecke",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Virgil van Dijk",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Andreas Schjelderup",
+      "pais": "Noruega",
+      "gols": 1
+    },
+    {
+      "jogador": "Antonio Nusa",
+      "pais": "Noruega",
+      "gols": 1
+    },
+    {
+      "jogador": "Leo Østigård",
+      "pais": "Noruega",
+      "gols": 1
+    },
+    {
+      "jogador": "Marcus Holmgren Pedersen",
+      "pais": "Noruega",
+      "gols": 1
+    },
+    {
+      "jogador": "Thelo Aasgaard",
+      "pais": "Noruega",
+      "gols": 1
+    },
+    {
+      "jogador": "Finn Surman",
+      "pais": "Nova Zelândia",
+      "gols": 1
+    },
+    {
+      "jogador": "Julio Enciso",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Matías Galarza",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Maurício",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Gonçalo Ramos",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "João Neves",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Nuno Mendes",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Rafael Leão",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Hassan Al-Haydos",
+      "pais": "Catar",
+      "gols": 1
+    },
+    {
+      "jogador": "Teboho Mokoena",
+      "pais": "África do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Thapelo Maseko",
+      "pais": "África do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Ibrahima Mbaye",
+      "pais": "Senegal",
+      "gols": 1
+    },
+    {
+      "jogador": "Iliman Ndiaye",
+      "pais": "Senegal",
+      "gols": 1
+    },
+    {
+      "jogador": "John McGinn",
+      "pais": "Escócia",
+      "gols": 1
+    },
+    {
+      "jogador": "Granit Xhaka",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Alexander Isak",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Mattias Svanberg",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Viktor Gyökeres",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Hazem Mastouri",
+      "pais": "Tunísia",
+      "gols": 1
+    },
+    {
+      "jogador": "Omar Rekik",
+      "pais": "Tunísia",
+      "gols": 1
+    },
+    {
+      "jogador": "Arda Güler",
+      "pais": "Turquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Baris Yılmaz",
+      "pais": "Turquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Kaan Ayhan",
+      "pais": "Turquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Agustín Canobbio",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Alex Freeman",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Auston Trusty",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Giovanni Reyna",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Sebastian Berhalter",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Abbosbek Fayzullaev",
+      "pais": "Uzbequistão",
+      "gols": 1
+    },
+    {
+      "jogador": "Eldor Shomurodov",
+      "pais": "Uzbequistão",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 2026, artilharia: o artilheiro (maior goleador) da Copa foi Kylian Mbappé (França), com 10 gols.",
+    "Copa do Mundo de 2026, artilharia, jogadores com 10 gols: Kylian Mbappé (França).",
+    "Copa do Mundo de 2026, artilharia, jogadores com 8 gols: Lionel Messi (Argentina).",
+    "Copa do Mundo de 2026, artilharia, jogadores com 7 gols: Erling Haaland (Noruega); Jude Bellingham (Inglaterra).",
+    "Copa do Mundo de 2026, artilharia, jogadores com 6 gols: Harry Kane (Inglaterra); Ousmane Dembélé (França).",
+    "Copa do Mundo de 2026, artilharia, jogadores com 5 gols: Mikel Oyarzabal (Espanha).",
+    "Copa do Mundo de 2026, artilharia, jogadores com 4 gols: Vinícius Júnior (Brasil); Julián Quiñones (México); Ismaïla Sarr (Senegal).",
+    "Copa do Mundo de 2026, artilharia, jogadores com 3 gols: Lautaro Martínez (Argentina); Charles De Ketelaere (Bélgica); Romelu Lukaku (Bélgica); Matheus Cunha (Brasil); Jonathan David (Canadá); Yoane Wissa (República Democrática do Congo); Bukayo Saka (Inglaterra); Bradley Barcola (França); Deniz Undav (Alemanha); Kai Havertz (Alemanha); Ismael Saibari (Marrocos); Raúl Jiménez (México); Brian Brobbey (Países Baixos); Cody Gakpo (Países Baixos); Elijah Just (Nova Zelândia); Cristiano Ronaldo (Portugal); Johan Manzambi (Suíça); Folarin Balogun (Estados Unidos).",
+    "Copa do Mundo de 2026, artilharia, jogadores com 2 gols: Riyad Mahrez (Argélia); Enzo Fernández (Argentina); Marko Arnautović (Áustria); Leandro Trossard (Bélgica); Youri Tielemans (Bélgica); Ermin Mahmić (Bósnia e Herzegovina); Cyle Larin (Canadá); Amad Diallo (Costa do Marfim); Nicolas Pépé (Costa do Marfim); Daniel Muñoz (Colômbia); Emam Ashour (Egito); Mostafa Ziko (Egito); Mikel Merino (Espanha); Pedro Porro (Espanha); Ramin Rezaeian (Irã); Ayase Ueda (Japão); Daichi Kamada (Japão); Azzedine Ounahi (Marrocos); Soufiane Rahimi (Marrocos); Crysencio Summerville (Países Baixos); Habib Diarra (Senegal); Pape Gueye (Senegal); Breel Embolo (Suíça); Dan Ndoye (Suíça); Rubén Vargas (Suíça); Anthony Elanga (Suécia); Yasin Ayari (Suécia); Maxi Araújo (Uruguai); Malik Tillman (Estados Unidos).",
+    "Copa do Mundo de 2026, artilharia, jogadores com 1 gol: Ahmed Benbouali (Argélia); Amine Gouiri (Argélia); Rafik Belghali (Argélia); Alexis Mac Allister (Argentina); Cristian Romero (Argentina); Giovani Lo Celso (Argentina); Julián Álvarez (Argentina); Lisandro Martínez (Argentina); Connor Metcalfe (Austrália); Nestory Irankunda (Austrália); Marcel Sabitzer (Áustria); Romano Schmid (Áustria); Saša Kalajdžić (Áustria); Alexis Saelemaekers (Bélgica); Hans Vanaken (Bélgica); Kevin De Bruyne (Bélgica); Jovo Lukić (Bósnia e Herzegovina); Kerim Alajbegović (Bósnia e Herzegovina); Casemiro (Brasil); Gabriel Martinelli (Brasil); Neymar Jr. (Brasil); Nathan Saliba (Canadá); Promise David (Canadá); Stephen Eustáquio (Canadá); Franck Kessié (Costa do Marfim); Brian Cipenga (República Democrática do Congo); Fiston Mayele (República Democrática do Congo); Jaminton Campaz (Colômbia); John Arias (Colômbia); Luis Díaz (Colômbia); Deroy Duarte (Cabo Verde); Hélio Varela (Cabo Verde); Kevin Pina (Cabo Verde); Sidny Lopes Cabral (Cabo Verde); Anter Budimir (Croácia); Ivan Perišić (Croácia).",
+    "Copa do Mundo de 2026, artilharia, jogadores com 1 gol: Martin Baturina (Croácia); Nikola Vlašić (Croácia); Petar Musa (Croácia); Petar Sučić (Croácia); Livano Comenencia (Curaçau); Ladislav Krejčí (Chéquia); Michal Sadílek (Chéquia); Gonzalo Plata (Equador); Nilson Angulo (Equador); Mahmoud Saber (Egito); Mahmoud Trézéguet (Egito); Mohamed Salah (Egito); Yasser Ibrahim (Egito); Anthony Gordon (Inglaterra); Declan Rice (Inglaterra); Ezri Konsa (Inglaterra); Marcus Rashford (Inglaterra); Álex Baena (Espanha); Fabián Ruiz (Espanha); Ferran Torres (Espanha); Lamine Yamal (Espanha); Désiré Doué (França); Felix Nmecha (Alemanha); Jamal Musiala (Alemanha); Leroy Sané (Alemanha); Nathaniel Brown (Alemanha); Nico Schlotterbeck (Alemanha); Caleb Yirenkyi (Gana); Derrick Luckassen (Gana); Wilson Isidor (Haiti); Mohammad Mohebi (Irã); Aymen Hussein (Iraque); Ali Olwan (Jordânia); Musa Al-Taamari (Jordânia); Nizar Al-Rashdan (Jordânia); Daizen Maeda (Japão); Jun'ya Itō (Japão); Kaishu Sano (Japão); Keito Nakamura (Japão); Hwang In-beom (Coreia do Sul); Oh Hyeon-gyu (Coreia do Sul).",
+    "Copa do Mundo de 2026, artilharia, jogadores com 1 gol: Abdulelah Al-Amri (Arábia Saudita); Achraf Hakimi (Marrocos); Gessime Yassine (Marrocos); Issa Diop (Marrocos); Álvaro Fidalgo (México); Luis Romo (México); Mateo Chávez (México); Jan Paul van Hecke (Países Baixos); Virgil van Dijk (Países Baixos); Andreas Schjelderup (Noruega); Antonio Nusa (Noruega); Leo Østigård (Noruega); Marcus Holmgren Pedersen (Noruega); Thelo Aasgaard (Noruega); Finn Surman (Nova Zelândia); Julio Enciso (Paraguai); Matías Galarza (Paraguai); Maurício (Paraguai); Gonçalo Ramos (Portugal); João Neves (Portugal); Nuno Mendes (Portugal); Rafael Leão (Portugal); Hassan Al-Haydos (Catar); Teboho Mokoena (África do Sul); Thapelo Maseko (África do Sul); Ibrahima Mbaye (Senegal); Iliman Ndiaye (Senegal); John McGinn (Escócia); Granit Xhaka (Suíça); Alexander Isak (Suécia); Mattias Svanberg (Suécia); Viktor Gyökeres (Suécia); Hazem Mastouri (Tunísia); Omar Rekik (Tunísia); Arda Güler (Turquia); Baris Yılmaz (Turquia); Kaan Ayhan (Turquia); Agustín Canobbio (Uruguai); Alex Freeman (Estados Unidos).",
+    "Copa do Mundo de 2026, artilharia, jogadores com 1 gol: Auston Trusty (Estados Unidos); Giovanni Reyna (Estados Unidos); Sebastian Berhalter (Estados Unidos); Abbosbek Fayzullaev (Uzbequistão); Eldor Shomurodov (Uzbequistão)."
+  ]
+}

@@ -1,0 +1,584 @@
+{
+  "ano": 1998,
+  "titulo": "Copa do Mundo FIFA de 1998",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73561937",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Davor Šuker",
+      "pais": "Croácia",
+      "gols": 6
+    },
+    {
+      "jogador": "Gabriel Batistuta",
+      "pais": "Argentina",
+      "gols": 5
+    },
+    {
+      "jogador": "Christian Vieri",
+      "pais": "Itália",
+      "gols": 5
+    },
+    {
+      "jogador": "Ronaldo",
+      "pais": "Brasil",
+      "gols": 4
+    },
+    {
+      "jogador": "Marcelo Salas",
+      "pais": "Chile",
+      "gols": 4
+    },
+    {
+      "jogador": "Luis Hernández",
+      "pais": "México",
+      "gols": 4
+    },
+    {
+      "jogador": "Bebeto",
+      "pais": "Brasil",
+      "gols": 3
+    },
+    {
+      "jogador": "César Sampaio",
+      "pais": "Brasil",
+      "gols": 3
+    },
+    {
+      "jogador": "Rivaldo",
+      "pais": "Brasil",
+      "gols": 3
+    },
+    {
+      "jogador": "Thierry Henry",
+      "pais": "França",
+      "gols": 3
+    },
+    {
+      "jogador": "Oliver Bierhoff",
+      "pais": "Alemanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Jürgen Klinsmann",
+      "pais": "Alemanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Dennis Bergkamp",
+      "pais": "Países Baixos",
+      "gols": 3
+    },
+    {
+      "jogador": "Ariel Ortega",
+      "pais": "Argentina",
+      "gols": 2
+    },
+    {
+      "jogador": "Marc Wilmots",
+      "pais": "Bélgica",
+      "gols": 2
+    },
+    {
+      "jogador": "Robert Prosinečki",
+      "pais": "Croácia",
+      "gols": 2
+    },
+    {
+      "jogador": "Brian Laudrup",
+      "pais": "Dinamarca",
+      "gols": 2
+    },
+    {
+      "jogador": "Alan Shearer",
+      "pais": "Inglaterra",
+      "gols": 2
+    },
+    {
+      "jogador": "Michael Owen",
+      "pais": "Inglaterra",
+      "gols": 2
+    },
+    {
+      "jogador": "Emmanuel Petit",
+      "pais": "França",
+      "gols": 2
+    },
+    {
+      "jogador": "Lilian Thuram",
+      "pais": "França",
+      "gols": 2
+    },
+    {
+      "jogador": "Zinedine Zidane",
+      "pais": "França",
+      "gols": 2
+    },
+    {
+      "jogador": "Roberto Baggio",
+      "pais": "Itália",
+      "gols": 2
+    },
+    {
+      "jogador": "Theodore Whitmore",
+      "pais": "Jamaica",
+      "gols": 2
+    },
+    {
+      "jogador": "Ricardo Peláez",
+      "pais": "México",
+      "gols": 2
+    },
+    {
+      "jogador": "Salaheddine Bassir",
+      "pais": "Marrocos",
+      "gols": 2
+    },
+    {
+      "jogador": "Abdeljalil Hadda",
+      "pais": "Marrocos",
+      "gols": 2
+    },
+    {
+      "jogador": "Phillip Cocu",
+      "pais": "Países Baixos",
+      "gols": 2
+    },
+    {
+      "jogador": "Ronald de Boer",
+      "pais": "Países Baixos",
+      "gols": 2
+    },
+    {
+      "jogador": "Patrick Kluivert",
+      "pais": "Países Baixos",
+      "gols": 2
+    },
+    {
+      "jogador": "Viorel Moldovan",
+      "pais": "Romênia",
+      "gols": 2
+    },
+    {
+      "jogador": "Shaun Bartlett",
+      "pais": "África do Sul",
+      "gols": 2
+    },
+    {
+      "jogador": "Fernando Hierro",
+      "pais": "Espanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Fernando Morientes",
+      "pais": "Espanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Slobodan Komljenović",
+      "pais": "Jugoslávia",
+      "gols": 2
+    },
+    {
+      "jogador": "Claudio López",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Mauricio Pineda",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Javier Zanetti",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Andreas Herzog",
+      "pais": "Áustria",
+      "gols": 1
+    },
+    {
+      "jogador": "Toni Polster",
+      "pais": "Áustria",
+      "gols": 1
+    },
+    {
+      "jogador": "Ivica Vastić",
+      "pais": "Áustria",
+      "gols": 1
+    },
+    {
+      "jogador": "Luc Nilis",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Emil Kostadinov",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "Patrick Mboma",
+      "pais": "Camarões",
+      "gols": 1
+    },
+    {
+      "jogador": "Pierre Njanka",
+      "pais": "Camarões",
+      "gols": 1
+    },
+    {
+      "jogador": "José Luis Sierra",
+      "pais": "Chile",
+      "gols": 1
+    },
+    {
+      "jogador": "Léider Preciado",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Robert Jarni",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Mario Stanić",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Goran Vlaović",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Thomas Helveg",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Martin Jørgensen",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Michael Laudrup",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Peter Møller",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Allan Nielsen",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Marc Rieper",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Ebbe Sand",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Darren Anderton",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "David Beckham",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Paul Scholes",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Laurent Blanc",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Youri Djorkaeff",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Christophe Dugarry",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Bixente Lizarazu",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "David Trezeguet",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Andreas Möller",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Mehdi Mahdavikia",
+      "pais": "Irã",
+      "gols": 1
+    },
+    {
+      "jogador": "Hamid Reza Estili",
+      "pais": "Irã",
+      "gols": 1
+    },
+    {
+      "jogador": "Luigi Di Biagio",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Robbie Earle",
+      "pais": "Jamaica",
+      "gols": 1
+    },
+    {
+      "jogador": "Masashi Nakayama",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Cuauhtémoc Blanco",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Alberto García Aspe",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Mustapha Hadji",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Edgar Davids",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Marc Overmars",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Pierre van Hooijdonk",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Boudewijn Zenden",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Mutiu Adepoju",
+      "pais": "Nigéria",
+      "gols": 1
+    },
+    {
+      "jogador": "Tijjani Babangida",
+      "pais": "Nigéria",
+      "gols": 1
+    },
+    {
+      "jogador": "Victor Ikpeba",
+      "pais": "Nigéria",
+      "gols": 1
+    },
+    {
+      "jogador": "Sunday Oliseh",
+      "pais": "Nigéria",
+      "gols": 1
+    },
+    {
+      "jogador": "Wilson Oruma",
+      "pais": "Nigéria",
+      "gols": 1
+    },
+    {
+      "jogador": "Dan Eggen",
+      "pais": "Noruega",
+      "gols": 1
+    },
+    {
+      "jogador": "Håvard Flo",
+      "pais": "Noruega",
+      "gols": 1
+    },
+    {
+      "jogador": "Tore André Flo",
+      "pais": "Noruega",
+      "gols": 1
+    },
+    {
+      "jogador": "Kjetil Rekdal",
+      "pais": "Noruega",
+      "gols": 1
+    },
+    {
+      "jogador": "Celso Ayala",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Miguel Ángel Benítez",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "José Cardozo",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Adrian Ilie",
+      "pais": "Romênia",
+      "gols": 1
+    },
+    {
+      "jogador": "Dan Petrescu",
+      "pais": "Romênia",
+      "gols": 1
+    },
+    {
+      "jogador": "Sami Al-Jaber",
+      "pais": "Arábia Saudita",
+      "gols": 1
+    },
+    {
+      "jogador": "Yousuf Al-Thunayan",
+      "pais": "Arábia Saudita",
+      "gols": 1
+    },
+    {
+      "jogador": "Craig Burley",
+      "pais": "Escócia",
+      "gols": 1
+    },
+    {
+      "jogador": "John Collins",
+      "pais": "Escócia",
+      "gols": 1
+    },
+    {
+      "jogador": "Benni McCarthy",
+      "pais": "África do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Ha Seok-Ju",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Yoo Sang-Chul",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Kiko",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Luis Enrique",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Raúl",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Skander Souayah",
+      "pais": "Tunísia",
+      "gols": 1
+    },
+    {
+      "jogador": "Brian McBride",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Siniša Mihajlović",
+      "pais": "Jugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Predrag Mijatović",
+      "pais": "Jugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Dragan Stojković",
+      "pais": "Jugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Georgi Bachev (para a Espanha)",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "Youssef Chippo (para a Noruega)",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Tom Boyd (para o Brasil)",
+      "pais": "Escócia",
+      "gols": 1
+    },
+    {
+      "jogador": "Pierre Issa (para a França)",
+      "pais": "África do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Andoni Zubizarreta (para a Nigéria)",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Siniša Mihajlović (para a Alemanha)",
+      "pais": "Jugoslávia",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 1998, artilharia: o artilheiro (maior goleador) da Copa foi Davor Šuker (Croácia), com 6 gols.",
+    "Copa do Mundo de 1998, artilharia, jogadores com 6 gols: Davor Šuker (Croácia).",
+    "Copa do Mundo de 1998, artilharia, jogadores com 5 gols: Gabriel Batistuta (Argentina); Christian Vieri (Itália).",
+    "Copa do Mundo de 1998, artilharia, jogadores com 4 gols: Ronaldo (Brasil); Marcelo Salas (Chile); Luis Hernández (México).",
+    "Copa do Mundo de 1998, artilharia, jogadores com 3 gols: Bebeto (Brasil); César Sampaio (Brasil); Rivaldo (Brasil); Thierry Henry (França); Oliver Bierhoff (Alemanha); Jürgen Klinsmann (Alemanha); Dennis Bergkamp (Países Baixos).",
+    "Copa do Mundo de 1998, artilharia, jogadores com 2 gols: Ariel Ortega (Argentina); Marc Wilmots (Bélgica); Robert Prosinečki (Croácia); Brian Laudrup (Dinamarca); Alan Shearer (Inglaterra); Michael Owen (Inglaterra); Emmanuel Petit (França); Lilian Thuram (França); Zinedine Zidane (França); Roberto Baggio (Itália); Theodore Whitmore (Jamaica); Ricardo Peláez (México); Salaheddine Bassir (Marrocos); Abdeljalil Hadda (Marrocos); Phillip Cocu (Países Baixos); Ronald de Boer (Países Baixos); Patrick Kluivert (Países Baixos); Viorel Moldovan (Romênia); Shaun Bartlett (África do Sul); Fernando Hierro (Espanha); Fernando Morientes (Espanha); Slobodan Komljenović (Jugoslávia).",
+    "Copa do Mundo de 1998, artilharia, jogadores com 1 gol: Claudio López (Argentina); Mauricio Pineda (Argentina); Javier Zanetti (Argentina); Andreas Herzog (Áustria); Toni Polster (Áustria); Ivica Vastić (Áustria); Luc Nilis (Bélgica); Emil Kostadinov (Bulgária); Patrick Mboma (Camarões); Pierre Njanka (Camarões); José Luis Sierra (Chile); Léider Preciado (Colômbia); Robert Jarni (Croácia); Mario Stanić (Croácia); Goran Vlaović (Croácia); Thomas Helveg (Dinamarca); Martin Jørgensen (Dinamarca); Michael Laudrup (Dinamarca); Peter Møller (Dinamarca); Allan Nielsen (Dinamarca); Marc Rieper (Dinamarca); Ebbe Sand (Dinamarca); Darren Anderton (Inglaterra); David Beckham (Inglaterra); Paul Scholes (Inglaterra); Laurent Blanc (França); Youri Djorkaeff (França); Christophe Dugarry (França); Bixente Lizarazu (França); David Trezeguet (França); Andreas Möller (Alemanha); Mehdi Mahdavikia (Irã); Hamid Reza Estili (Irã); Luigi Di Biagio (Itália); Robbie Earle (Jamaica); Masashi Nakayama (Japão); Cuauhtémoc Blanco (México); Alberto García Aspe (México); Mustapha Hadji (Marrocos).",
+    "Copa do Mundo de 1998, artilharia, jogadores com 1 gol: Edgar Davids (Países Baixos); Marc Overmars (Países Baixos); Pierre van Hooijdonk (Países Baixos); Boudewijn Zenden (Países Baixos); Mutiu Adepoju (Nigéria); Tijjani Babangida (Nigéria); Victor Ikpeba (Nigéria); Sunday Oliseh (Nigéria); Wilson Oruma (Nigéria); Dan Eggen (Noruega); Håvard Flo (Noruega); Tore André Flo (Noruega); Kjetil Rekdal (Noruega); Celso Ayala (Paraguai); Miguel Ángel Benítez (Paraguai); José Cardozo (Paraguai); Adrian Ilie (Romênia); Dan Petrescu (Romênia); Sami Al-Jaber (Arábia Saudita); Yousuf Al-Thunayan (Arábia Saudita); Craig Burley (Escócia); John Collins (Escócia); Benni McCarthy (África do Sul); Ha Seok-Ju (Coreia do Sul); Yoo Sang-Chul (Coreia do Sul); Kiko (Espanha); Luis Enrique (Espanha); Raúl (Espanha); Skander Souayah (Tunísia); Brian McBride (Estados Unidos); Siniša Mihajlović (Jugoslávia); Predrag Mijatović (Jugoslávia); Dragan Stojković (Jugoslávia); Georgi Bachev (para a Espanha) (Bulgária); Youssef Chippo (para a Noruega) (Marrocos); Tom Boyd (para o Brasil) (Escócia).",
+    "Copa do Mundo de 1998, artilharia, jogadores com 1 gol: Pierre Issa (para a França) (África do Sul); Andoni Zubizarreta (para a Nigéria) (Espanha); Siniša Mihajlović (para a Alemanha) (Jugoslávia)."
+  ]
+}

@@ -1,0 +1,568 @@
+{
+  "ano": 2018,
+  "titulo": "Copa do Mundo FIFA de 2018",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73234802",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Harry Kane",
+      "pais": "Inglaterra",
+      "gols": 6
+    },
+    {
+      "jogador": "Romelu Lukaku",
+      "pais": "Bélgica",
+      "gols": 4
+    },
+    {
+      "jogador": "Antoine Griezmann",
+      "pais": "França",
+      "gols": 4
+    },
+    {
+      "jogador": "Kylian Mbappé",
+      "pais": "França",
+      "gols": 4
+    },
+    {
+      "jogador": "Cristiano Ronaldo",
+      "pais": "Portugal",
+      "gols": 4
+    },
+    {
+      "jogador": "Denis Cheryshev",
+      "pais": "Rússia",
+      "gols": 4
+    },
+    {
+      "jogador": "Eden Hazard",
+      "pais": "Bélgica",
+      "gols": 3
+    },
+    {
+      "jogador": "Yerry Mina",
+      "pais": "Colômbia",
+      "gols": 3
+    },
+    {
+      "jogador": "Mario Mandžukić",
+      "pais": "Croácia",
+      "gols": 3
+    },
+    {
+      "jogador": "Ivan Perišić",
+      "pais": "Croácia",
+      "gols": 3
+    },
+    {
+      "jogador": "Diego Costa",
+      "pais": "Espanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Artem Dzyuba",
+      "pais": "Rússia",
+      "gols": 3
+    },
+    {
+      "jogador": "Edinson Cavani",
+      "pais": "Uruguai",
+      "gols": 3
+    },
+    {
+      "jogador": "Sergio Agüero",
+      "pais": "Argentina",
+      "gols": 2
+    },
+    {
+      "jogador": "Mile Jedinak",
+      "pais": "Austrália",
+      "gols": 2
+    },
+    {
+      "jogador": "Neymar",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Philippe Coutinho",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Luka Modrić",
+      "pais": "Croácia",
+      "gols": 2
+    },
+    {
+      "jogador": "John Stones",
+      "pais": "Inglaterra",
+      "gols": 2
+    },
+    {
+      "jogador": "Mohamed Salah",
+      "pais": "Egito",
+      "gols": 2
+    },
+    {
+      "jogador": "Takashi Inui",
+      "pais": "Japão",
+      "gols": 2
+    },
+    {
+      "jogador": "Son Heung-min",
+      "pais": "Coreia do Sul",
+      "gols": 2
+    },
+    {
+      "jogador": "Ahmed Musa",
+      "pais": "Nigéria",
+      "gols": 2
+    },
+    {
+      "jogador": "Andreas Granqvist",
+      "pais": "Suécia",
+      "gols": 2
+    },
+    {
+      "jogador": "Wahbi Khazri",
+      "pais": "Tunísia",
+      "gols": 2
+    },
+    {
+      "jogador": "Luis Suárez",
+      "pais": "Uruguai",
+      "gols": 2
+    },
+    {
+      "jogador": "Ángel Di María",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Gabriel Mercado",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Lionel Messi",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Marcos Rojo",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Adnan Januzaj",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Dries Mertens",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Jan Vertonghen",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Kevin De Bruyne",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Marouane Fellaini",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Michy Batshuayi",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Nacer Chadli",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Thomas Meunier",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Paulinho",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Renato Augusto",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Roberto Firmino",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Thiago Silva",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Juan Guillermo Cuadrado",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Juan Quintero",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Radamel Falcao García",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Kendall Waston",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Andrej Kramarić",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Ante Rebić",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Domagoj Vida",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Ivan Rakitić",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Milan Badelj",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Christian Eriksen",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Mathias Jørgensen",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Yussuf Poulsen",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Dele Alli",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Jesse Lingard",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Harry Maguire",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Kieran Trippier",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Iago Aspas",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Isco",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Nacho",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Benjamin Pavard",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Paul Pogba",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Raphaël Varane",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Samuel Umtiti",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Marco Reus",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Toni Kroos",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Karim Ansarifard",
+      "pais": "Irã",
+      "gols": 1
+    },
+    {
+      "jogador": "Alfreð Finnbogason",
+      "pais": "Islândia",
+      "gols": 1
+    },
+    {
+      "jogador": "Gylfi Sigurðsson",
+      "pais": "Islândia",
+      "gols": 1
+    },
+    {
+      "jogador": "Genki Haraguchi",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Keisuke Honda",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Shinji Kagawa",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Yuya Osako",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Kim Young-gwon",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Salem Al-Dawsari",
+      "pais": "Arábia Saudita",
+      "gols": 1
+    },
+    {
+      "jogador": "Salman Al-Faraj",
+      "pais": "Arábia Saudita",
+      "gols": 1
+    },
+    {
+      "jogador": "Khalid Boutaïb",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Youssef En-Nesyri",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Carlos Vela",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Hirving Lozano",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Javier Hernández",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Victor Moses",
+      "pais": "Nigéria",
+      "gols": 1
+    },
+    {
+      "jogador": "Felipe Baloy",
+      "pais": "Panamá",
+      "gols": 1
+    },
+    {
+      "jogador": "André Carrillo",
+      "pais": "Peru",
+      "gols": 1
+    },
+    {
+      "jogador": "Paolo Guerrero",
+      "pais": "Peru",
+      "gols": 1
+    },
+    {
+      "jogador": "Grzegorz Krychowiak",
+      "pais": "Polônia",
+      "gols": 1
+    },
+    {
+      "jogador": "Jan Bednarek",
+      "pais": "Polônia",
+      "gols": 1
+    },
+    {
+      "jogador": "Pepe",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Ricardo Quaresma",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "M'Baye Niang",
+      "pais": "Senegal",
+      "gols": 1
+    },
+    {
+      "jogador": "Moussa Wagué",
+      "pais": "Senegal",
+      "gols": 1
+    },
+    {
+      "jogador": "Sadio Mané",
+      "pais": "Senegal",
+      "gols": 1
+    },
+    {
+      "jogador": "Aleksandar Kolarov",
+      "pais": "Sérvia",
+      "gols": 1
+    },
+    {
+      "jogador": "Aleksandar Mitrović",
+      "pais": "Sérvia",
+      "gols": 1
+    },
+    {
+      "jogador": "Blerim Džemaili",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Granit Xhaka",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Josip Drmić",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Steven Zuber",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Xherdan Shaqiri",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Emil Forsberg",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Ludwig Augustinsson",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Ola Toivonen",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Aleksandr Golovin",
+      "pais": "Rússia",
+      "gols": 1
+    },
+    {
+      "jogador": "Mário Fernandes",
+      "pais": "Rússia",
+      "gols": 1
+    },
+    {
+      "jogador": "Yury Gazinsky",
+      "pais": "Rússia",
+      "gols": 1
+    },
+    {
+      "jogador": "Dylan Bronn",
+      "pais": "Tunísia",
+      "gols": 1
+    },
+    {
+      "jogador": "Fakhreddine Ben Youssef",
+      "pais": "Tunísia",
+      "gols": 1
+    },
+    {
+      "jogador": "Ferjani Sassi",
+      "pais": "Tunísia",
+      "gols": 1
+    },
+    {
+      "jogador": "José Giménez",
+      "pais": "Uruguai",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 2018, artilharia: o artilheiro (maior goleador) da Copa foi Harry Kane (Inglaterra), com 6 gols.",
+    "Copa do Mundo de 2018, artilharia, jogadores com 6 gols: Harry Kane (Inglaterra).",
+    "Copa do Mundo de 2018, artilharia, jogadores com 4 gols: Romelu Lukaku (Bélgica); Antoine Griezmann (França); Kylian Mbappé (França); Cristiano Ronaldo (Portugal); Denis Cheryshev (Rússia).",
+    "Copa do Mundo de 2018, artilharia, jogadores com 3 gols: Eden Hazard (Bélgica); Yerry Mina (Colômbia); Mario Mandžukić (Croácia); Ivan Perišić (Croácia); Diego Costa (Espanha); Artem Dzyuba (Rússia); Edinson Cavani (Uruguai).",
+    "Copa do Mundo de 2018, artilharia, jogadores com 2 gols: Sergio Agüero (Argentina); Mile Jedinak (Austrália); Neymar (Brasil); Philippe Coutinho (Brasil); Luka Modrić (Croácia); John Stones (Inglaterra); Mohamed Salah (Egito); Takashi Inui (Japão); Son Heung-min (Coreia do Sul); Ahmed Musa (Nigéria); Andreas Granqvist (Suécia); Wahbi Khazri (Tunísia); Luis Suárez (Uruguai).",
+    "Copa do Mundo de 2018, artilharia, jogadores com 1 gol: Ángel Di María (Argentina); Gabriel Mercado (Argentina); Lionel Messi (Argentina); Marcos Rojo (Argentina); Adnan Januzaj (Bélgica); Dries Mertens (Bélgica); Jan Vertonghen (Bélgica); Kevin De Bruyne (Bélgica); Marouane Fellaini (Bélgica); Michy Batshuayi (Bélgica); Nacer Chadli (Bélgica); Thomas Meunier (Bélgica); Paulinho (Brasil); Renato Augusto (Brasil); Roberto Firmino (Brasil); Thiago Silva (Brasil); Juan Guillermo Cuadrado (Colômbia); Juan Quintero (Colômbia); Radamel Falcao García (Colômbia); Kendall Waston (Costa Rica); Andrej Kramarić (Croácia); Ante Rebić (Croácia); Domagoj Vida (Croácia); Ivan Rakitić (Croácia); Milan Badelj (Croácia); Christian Eriksen (Dinamarca); Mathias Jørgensen (Dinamarca); Yussuf Poulsen (Dinamarca); Dele Alli (Inglaterra); Jesse Lingard (Inglaterra); Harry Maguire (Inglaterra); Kieran Trippier (Inglaterra); Iago Aspas (Espanha); Isco (Espanha); Nacho (Espanha); Benjamin Pavard (França); Paul Pogba (França); Raphaël Varane (França); Samuel Umtiti (França); Marco Reus (Alemanha).",
+    "Copa do Mundo de 2018, artilharia, jogadores com 1 gol: Toni Kroos (Alemanha); Karim Ansarifard (Irã); Alfreð Finnbogason (Islândia); Gylfi Sigurðsson (Islândia); Genki Haraguchi (Japão); Keisuke Honda (Japão); Shinji Kagawa (Japão); Yuya Osako (Japão); Kim Young-gwon (Coreia do Sul); Salem Al-Dawsari (Arábia Saudita); Salman Al-Faraj (Arábia Saudita); Khalid Boutaïb (Marrocos); Youssef En-Nesyri (Marrocos); Carlos Vela (México); Hirving Lozano (México); Javier Hernández (México); Victor Moses (Nigéria); Felipe Baloy (Panamá); André Carrillo (Peru); Paolo Guerrero (Peru); Grzegorz Krychowiak (Polônia); Jan Bednarek (Polônia); Pepe (Portugal); Ricardo Quaresma (Portugal); M'Baye Niang (Senegal); Moussa Wagué (Senegal); Sadio Mané (Senegal); Aleksandar Kolarov (Sérvia); Aleksandar Mitrović (Sérvia); Blerim Džemaili (Suíça); Granit Xhaka (Suíça); Josip Drmić (Suíça); Steven Zuber (Suíça); Xherdan Shaqiri (Suíça); Emil Forsberg (Suécia); Ludwig Augustinsson (Suécia); Ola Toivonen (Suécia); Aleksandr Golovin (Rússia); Mário Fernandes (Rússia); Yury Gazinsky (Rússia); Dylan Bronn (Tunísia).",
+    "Copa do Mundo de 2018, artilharia, jogadores com 1 gol: Fakhreddine Ben Youssef (Tunísia); Ferjani Sassi (Tunísia); José Giménez (Uruguai)."
+  ]
+}

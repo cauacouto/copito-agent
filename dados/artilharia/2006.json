@@ -1,0 +1,547 @@
+{
+  "ano": 2006,
+  "titulo": "Copa do Mundo FIFA de 2006",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73519457",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Miroslav Klose",
+      "pais": "Alemanha",
+      "gols": 5
+    },
+    {
+      "jogador": "Hernán Crespo",
+      "pais": "Argentina",
+      "gols": 3
+    },
+    {
+      "jogador": "Maxi Rodríguez",
+      "pais": "Argentina",
+      "gols": 3
+    },
+    {
+      "jogador": "Ronaldo",
+      "pais": "Brasil",
+      "gols": 3
+    },
+    {
+      "jogador": "David Villa",
+      "pais": "Espanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Fernando Torres",
+      "pais": "Espanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Thierry Henry",
+      "pais": "França",
+      "gols": 3
+    },
+    {
+      "jogador": "Zinédine Zidane",
+      "pais": "França",
+      "gols": 3
+    },
+    {
+      "jogador": "Lukas Podolski",
+      "pais": "Alemanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Tim Cahill",
+      "pais": "Austrália",
+      "gols": 2
+    },
+    {
+      "jogador": "Adriano",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Bastian Schweinsteiger",
+      "pais": "Alemanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Aruna Dindane",
+      "pais": "Costa do Marfim",
+      "gols": 2
+    },
+    {
+      "jogador": "Paulo Wanchope",
+      "pais": "Costa Rica",
+      "gols": 2
+    },
+    {
+      "jogador": "Agustín Delgado",
+      "pais": "Equador",
+      "gols": 2
+    },
+    {
+      "jogador": "Carlos Tenorio",
+      "pais": "Equador",
+      "gols": 2
+    },
+    {
+      "jogador": "Patrick Vieira",
+      "pais": "França",
+      "gols": 2
+    },
+    {
+      "jogador": "Steven Gerrard",
+      "pais": "Inglaterra",
+      "gols": 2
+    },
+    {
+      "jogador": "Luca Toni",
+      "pais": "Itália",
+      "gols": 2
+    },
+    {
+      "jogador": "Marco Materazzi",
+      "pais": "Itália",
+      "gols": 2
+    },
+    {
+      "jogador": "Omar Bravo",
+      "pais": "México",
+      "gols": 2
+    },
+    {
+      "jogador": "Bartosz Bosacki",
+      "pais": "Polônia",
+      "gols": 2
+    },
+    {
+      "jogador": "Maniche",
+      "pais": "Portugal",
+      "gols": 2
+    },
+    {
+      "jogador": "Tomáš Rosický",
+      "pais": "Chéquia",
+      "gols": 2
+    },
+    {
+      "jogador": "Alexander Frei",
+      "pais": "Suíça",
+      "gols": 2
+    },
+    {
+      "jogador": "Andriy Shevchenko",
+      "pais": "Ucrânia",
+      "gols": 2
+    },
+    {
+      "jogador": "Oliver Neuville",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Philipp Lahm",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Torsten Frings",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Flávio Amado da Silva",
+      "pais": "Angola",
+      "gols": 1
+    },
+    {
+      "jogador": "Sami Al-Jaber",
+      "pais": "Arábia Saudita",
+      "gols": 1
+    },
+    {
+      "jogador": "Yasser Al-Qahtani",
+      "pais": "Arábia Saudita",
+      "gols": 1
+    },
+    {
+      "jogador": "Carlos Tévez",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Esteban Cambiasso",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Javier Saviola",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Lionel Messi",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Roberto Ayala",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Craig Moore",
+      "pais": "Austrália",
+      "gols": 1
+    },
+    {
+      "jogador": "Harry Kewell",
+      "pais": "Austrália",
+      "gols": 1
+    },
+    {
+      "jogador": "John Aloisi",
+      "pais": "Austrália",
+      "gols": 1
+    },
+    {
+      "jogador": "Fred",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Gilberto",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Juninho Pernambucano",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Kaká",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Zé Roberto",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Ahn Jung-hwan",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Lee Chun-soo",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Park Ji-sung",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Bakari Koné",
+      "pais": "Costa do Marfim",
+      "gols": 1
+    },
+    {
+      "jogador": "Bonaventure Kalou",
+      "pais": "Costa do Marfim",
+      "gols": 1
+    },
+    {
+      "jogador": "Didier Drogba",
+      "pais": "Costa do Marfim",
+      "gols": 1
+    },
+    {
+      "jogador": "Rónald Gómez",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Darijo Srna",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Niko Kovač",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Iván Kaviedes",
+      "pais": "Equador",
+      "gols": 1
+    },
+    {
+      "jogador": "Juanito Gutiérrez",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Raúl González Blanco",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Xabi Alonso",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Clint Dempsey",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Franck Ribéry",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Asamoah Gyan",
+      "pais": "Gana",
+      "gols": 1
+    },
+    {
+      "jogador": "Haminu Dramani",
+      "pais": "Gana",
+      "gols": 1
+    },
+    {
+      "jogador": "Stephen Appiah",
+      "pais": "Gana",
+      "gols": 1
+    },
+    {
+      "jogador": "Sulley Muntari",
+      "pais": "Gana",
+      "gols": 1
+    },
+    {
+      "jogador": "Arjen Robben",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Robin van Persie",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Ruud van Nistelrooy",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "David Beckham",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Joe Cole",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Peter Crouch",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Sohrab Bakhtiarizadeh",
+      "pais": "Irã",
+      "gols": 1
+    },
+    {
+      "jogador": "Yahya Golmohammadi",
+      "pais": "Irã",
+      "gols": 1
+    },
+    {
+      "jogador": "Alberto Gilardino",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Andrea Pirlo",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Filippo Inzaghi",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Francesco Totti",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Gianluca Zambrotta",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Vincenzo Iaquinta",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Fabio Grosso",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Alessandro Del Piero",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Keiji Tamada",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Shunsuke Nakamura",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Francisco Fonseca",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Rafael Márquez",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Zinha",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Nelson Cuevas",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Cristiano Ronaldo",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Deco",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Pauleta",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Simão Sabrosa",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Nuno Gomes",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Jan Koller",
+      "pais": "Chéquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Nikola Žigić",
+      "pais": "Sérvia e Montenegro",
+      "gols": 1
+    },
+    {
+      "jogador": "Saša Ilić",
+      "pais": "Sérvia e Montenegro",
+      "gols": 1
+    },
+    {
+      "jogador": "Fredrik Ljungberg",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Henrik Larsson",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Marcus Allbäck",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Philippe Senderos",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Tranquillo Barnetta",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Mohamed Kader",
+      "pais": "Togo",
+      "gols": 1
+    },
+    {
+      "jogador": "Jaouhar Mnari",
+      "pais": "Tunísia",
+      "gols": 1
+    },
+    {
+      "jogador": "Radhi Jaïdi",
+      "pais": "Tunísia",
+      "gols": 1
+    },
+    {
+      "jogador": "Ziad Jaziri",
+      "pais": "Tunísia",
+      "gols": 1
+    },
+    {
+      "jogador": "Andriy Rusol",
+      "pais": "Ucrânia",
+      "gols": 1
+    },
+    {
+      "jogador": "Maksym Kalynychenko",
+      "pais": "Ucrânia",
+      "gols": 1
+    },
+    {
+      "jogador": "Serhiy Rebrov",
+      "pais": "Ucrânia",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 2006, artilharia: o artilheiro (maior goleador) da Copa foi Miroslav Klose (Alemanha), com 5 gols.",
+    "Copa do Mundo de 2006, artilharia, jogadores com 5 gols: Miroslav Klose (Alemanha).",
+    "Copa do Mundo de 2006, artilharia, jogadores com 3 gols: Hernán Crespo (Argentina); Maxi Rodríguez (Argentina); Ronaldo (Brasil); David Villa (Espanha); Fernando Torres (Espanha); Thierry Henry (França); Zinédine Zidane (França); Lukas Podolski (Alemanha).",
+    "Copa do Mundo de 2006, artilharia, jogadores com 2 gols: Tim Cahill (Austrália); Adriano (Brasil); Bastian Schweinsteiger (Alemanha); Aruna Dindane (Costa do Marfim); Paulo Wanchope (Costa Rica); Agustín Delgado (Equador); Carlos Tenorio (Equador); Patrick Vieira (França); Steven Gerrard (Inglaterra); Luca Toni (Itália); Marco Materazzi (Itália); Omar Bravo (México); Bartosz Bosacki (Polônia); Maniche (Portugal); Tomáš Rosický (Chéquia); Alexander Frei (Suíça); Andriy Shevchenko (Ucrânia).",
+    "Copa do Mundo de 2006, artilharia, jogadores com 1 gol: Oliver Neuville (Alemanha); Philipp Lahm (Alemanha); Torsten Frings (Alemanha); Flávio Amado da Silva (Angola); Sami Al-Jaber (Arábia Saudita); Yasser Al-Qahtani (Arábia Saudita); Carlos Tévez (Argentina); Esteban Cambiasso (Argentina); Javier Saviola (Argentina); Lionel Messi (Argentina); Roberto Ayala (Argentina); Craig Moore (Austrália); Harry Kewell (Austrália); John Aloisi (Austrália); Fred (Brasil); Gilberto (Brasil); Juninho Pernambucano (Brasil); Kaká (Brasil); Zé Roberto (Brasil); Ahn Jung-hwan (Coreia do Sul); Lee Chun-soo (Coreia do Sul); Park Ji-sung (Coreia do Sul); Bakari Koné (Costa do Marfim); Bonaventure Kalou (Costa do Marfim); Didier Drogba (Costa do Marfim); Rónald Gómez (Costa Rica); Darijo Srna (Croácia); Niko Kovač (Croácia); Iván Kaviedes (Equador); Juanito Gutiérrez (Espanha); Raúl González Blanco (Espanha); Xabi Alonso (Espanha); Clint Dempsey (Estados Unidos); Franck Ribéry (França); Asamoah Gyan (Gana); Haminu Dramani (Gana); Stephen Appiah (Gana); Sulley Muntari (Gana); Arjen Robben (Países Baixos).",
+    "Copa do Mundo de 2006, artilharia, jogadores com 1 gol: Robin van Persie (Países Baixos); Ruud van Nistelrooy (Países Baixos); David Beckham (Inglaterra); Joe Cole (Inglaterra); Peter Crouch (Inglaterra); Sohrab Bakhtiarizadeh (Irã); Yahya Golmohammadi (Irã); Alberto Gilardino (Itália); Andrea Pirlo (Itália); Filippo Inzaghi (Itália); Francesco Totti (Itália); Gianluca Zambrotta (Itália); Vincenzo Iaquinta (Itália); Fabio Grosso (Itália); Alessandro Del Piero (Itália); Keiji Tamada (Japão); Shunsuke Nakamura (Japão); Francisco Fonseca (México); Rafael Márquez (México); Zinha (México); Nelson Cuevas (Paraguai); Cristiano Ronaldo (Portugal); Deco (Portugal); Pauleta (Portugal); Simão Sabrosa (Portugal); Nuno Gomes (Portugal); Jan Koller (Chéquia); Nikola Žigić (Sérvia e Montenegro); Saša Ilić (Sérvia e Montenegro); Fredrik Ljungberg (Suécia); Henrik Larsson (Suécia); Marcus Allbäck (Suécia); Philippe Senderos (Suíça); Tranquillo Barnetta (Suíça); Mohamed Kader (Togo); Jaouhar Mnari (Tunísia); Radhi Jaïdi (Tunísia); Ziad Jaziri (Tunísia); Andriy Rusol (Ucrânia).",
+    "Copa do Mundo de 2006, artilharia, jogadores com 1 gol: Maksym Kalynychenko (Ucrânia); Serhiy Rebrov (Ucrânia)."
+  ]
+}

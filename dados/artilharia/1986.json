@@ -1,0 +1,418 @@
+{
+  "ano": 1986,
+  "titulo": "Copa do Mundo FIFA de 1986",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73276728",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Gary Lineker",
+      "pais": "Inglaterra",
+      "gols": 6
+    },
+    {
+      "jogador": "Diego Maradona",
+      "pais": "Argentina",
+      "gols": 5
+    },
+    {
+      "jogador": "Careca",
+      "pais": "Brasil",
+      "gols": 5
+    },
+    {
+      "jogador": "Emilio Butragueño",
+      "pais": "Espanha",
+      "gols": 5
+    },
+    {
+      "jogador": "Preben Elkjær Larsen",
+      "pais": "Dinamarca",
+      "gols": 4
+    },
+    {
+      "jogador": "Igor Byelanov",
+      "pais": "União Soviética",
+      "gols": 4
+    },
+    {
+      "jogador": "Jorge Valdano",
+      "pais": "Argentina",
+      "gols": 4
+    },
+    {
+      "jogador": "Alessandro Altobelli",
+      "pais": "Itália",
+      "gols": 4
+    },
+    {
+      "jogador": "Jan Ceulemans",
+      "pais": "Bélgica",
+      "gols": 3
+    },
+    {
+      "jogador": "Nico Claesen",
+      "pais": "Bélgica",
+      "gols": 3
+    },
+    {
+      "jogador": "Jesper Olsen",
+      "pais": "Dinamarca",
+      "gols": 3
+    },
+    {
+      "jogador": "Rudi Völler",
+      "pais": "Alemanha Ocidental",
+      "gols": 3
+    },
+    {
+      "jogador": "Jorge Burruchaga",
+      "pais": "Argentina",
+      "gols": 2
+    },
+    {
+      "jogador": "Enzo Scifo",
+      "pais": "Bélgica",
+      "gols": 2
+    },
+    {
+      "jogador": "Josimar",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Sócrates",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Jean-Pierre Papin",
+      "pais": "França",
+      "gols": 2
+    },
+    {
+      "jogador": "Michel Platini",
+      "pais": "França",
+      "gols": 2
+    },
+    {
+      "jogador": "Yannick Stopyra",
+      "pais": "França",
+      "gols": 2
+    },
+    {
+      "jogador": "Klaus Allofs",
+      "pais": "Alemanha Ocidental",
+      "gols": 2
+    },
+    {
+      "jogador": "Fernando Quirarte",
+      "pais": "México",
+      "gols": 2
+    },
+    {
+      "jogador": "Abderrazak Khairi",
+      "pais": "Marrocos",
+      "gols": 2
+    },
+    {
+      "jogador": "Roberto Cabañas",
+      "pais": "Paraguai",
+      "gols": 2
+    },
+    {
+      "jogador": "Julio César Romero",
+      "pais": "Paraguai",
+      "gols": 2
+    },
+    {
+      "jogador": "Ramón Calderé",
+      "pais": "Espanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Ivan Yaremchuk",
+      "pais": "União Soviética",
+      "gols": 2
+    },
+    {
+      "jogador": "Djamel Zidane",
+      "pais": "Argélia",
+      "gols": 1
+    },
+    {
+      "jogador": "José Luis Brown",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Pedro Pasculli",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Oscar Ruggeri",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Stéphane Demol",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Erwin Vandenbergh",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Franky Vercauteren",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Daniel Veyt",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Edinho",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Plamen Getov",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "Nasko Sirakov",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "John Eriksen",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Michael Laudrup",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Søren Lerby",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Peter Beardsley",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Manuel Amoros",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Luis Fernández",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Jean-Marc Ferreri",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Bernard Genghini",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Dominique Rocheteau",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Jean Tigana",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Andreas Brehme",
+      "pais": "Alemanha Ocidental",
+      "gols": 1
+    },
+    {
+      "jogador": "Lothar Matthäus",
+      "pais": "Alemanha Ocidental",
+      "gols": 1
+    },
+    {
+      "jogador": "Karl-Heinz Rummenigge",
+      "pais": "Alemanha Ocidental",
+      "gols": 1
+    },
+    {
+      "jogador": "Lajos Détári",
+      "pais": "Hungria",
+      "gols": 1
+    },
+    {
+      "jogador": "Márton Esterházy",
+      "pais": "Hungria",
+      "gols": 1
+    },
+    {
+      "jogador": "Ahmed Radhi",
+      "pais": "Iraque",
+      "gols": 1
+    },
+    {
+      "jogador": "Luis Flores",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Manuel Negrete",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Hugo Sánchez",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Raúl Servín",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Abdelkrim Merry Krimau",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Colin Clarke",
+      "pais": "Irlanda do Norte",
+      "gols": 1
+    },
+    {
+      "jogador": "Norman Whiteside",
+      "pais": "Irlanda do Norte",
+      "gols": 1
+    },
+    {
+      "jogador": "Włodzimierz Smolarek",
+      "pais": "Polônia",
+      "gols": 1
+    },
+    {
+      "jogador": "Carlos Manuel",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Diamantino",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Gordon Strachan",
+      "pais": "Escócia",
+      "gols": 1
+    },
+    {
+      "jogador": "Choi Soon-ho",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Huh Jung-moo",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Kim Jong-boo",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Park Chang-sun",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Sergei Aleinikov",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Oleg Blokhin",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Vasiliy Rats",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Sergey Rodionov",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Pavel Yakovenko",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Aleksandr Zavarov",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Eloy",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Andoni Goikoetxea",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Julio Salinas",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Juan Antonio Señor",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Antonio Alzamendi",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Enzo Francescoli",
+      "pais": "Uruguai",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 1986, artilharia: o artilheiro (maior goleador) da Copa foi Gary Lineker (Inglaterra), com 6 gols.",
+    "Copa do Mundo de 1986, artilharia, jogadores com 6 gols: Gary Lineker (Inglaterra).",
+    "Copa do Mundo de 1986, artilharia, jogadores com 5 gols: Diego Maradona (Argentina); Careca (Brasil); Emilio Butragueño (Espanha).",
+    "Copa do Mundo de 1986, artilharia, jogadores com 4 gols: Preben Elkjær Larsen (Dinamarca); Igor Byelanov (União Soviética); Jorge Valdano (Argentina); Alessandro Altobelli (Itália).",
+    "Copa do Mundo de 1986, artilharia, jogadores com 3 gols: Jan Ceulemans (Bélgica); Nico Claesen (Bélgica); Jesper Olsen (Dinamarca); Rudi Völler (Alemanha Ocidental).",
+    "Copa do Mundo de 1986, artilharia, jogadores com 2 gols: Jorge Burruchaga (Argentina); Enzo Scifo (Bélgica); Josimar (Brasil); Sócrates (Brasil); Jean-Pierre Papin (França); Michel Platini (França); Yannick Stopyra (França); Klaus Allofs (Alemanha Ocidental); Fernando Quirarte (México); Abderrazak Khairi (Marrocos); Roberto Cabañas (Paraguai); Julio César Romero (Paraguai); Ramón Calderé (Espanha); Ivan Yaremchuk (União Soviética).",
+    "Copa do Mundo de 1986, artilharia, jogadores com 1 gol: Djamel Zidane (Argélia); José Luis Brown (Argentina); Pedro Pasculli (Argentina); Oscar Ruggeri (Argentina); Stéphane Demol (Bélgica); Erwin Vandenbergh (Bélgica); Franky Vercauteren (Bélgica); Daniel Veyt (Bélgica); Edinho (Brasil); Plamen Getov (Bulgária); Nasko Sirakov (Bulgária); John Eriksen (Dinamarca); Michael Laudrup (Dinamarca); Søren Lerby (Dinamarca); Peter Beardsley (Inglaterra); Manuel Amoros (França); Luis Fernández (França); Jean-Marc Ferreri (França); Bernard Genghini (França); Dominique Rocheteau (França); Jean Tigana (França); Andreas Brehme (Alemanha Ocidental); Lothar Matthäus (Alemanha Ocidental); Karl-Heinz Rummenigge (Alemanha Ocidental); Lajos Détári (Hungria); Márton Esterházy (Hungria); Ahmed Radhi (Iraque); Luis Flores (México); Manuel Negrete (México); Hugo Sánchez (México); Raúl Servín (México); Abdelkrim Merry Krimau (Marrocos); Colin Clarke (Irlanda do Norte); Norman Whiteside (Irlanda do Norte); Włodzimierz Smolarek (Polônia); Carlos Manuel (Portugal); Diamantino (Portugal).",
+    "Copa do Mundo de 1986, artilharia, jogadores com 1 gol: Gordon Strachan (Escócia); Choi Soon-ho (Coreia do Sul); Huh Jung-moo (Coreia do Sul); Kim Jong-boo (Coreia do Sul); Park Chang-sun (Coreia do Sul); Sergei Aleinikov (União Soviética); Oleg Blokhin (União Soviética); Vasiliy Rats (União Soviética); Sergey Rodionov (União Soviética); Pavel Yakovenko (União Soviética); Aleksandr Zavarov (União Soviética); Eloy (Espanha); Andoni Goikoetxea (Espanha); Julio Salinas (Espanha); Juan Antonio Señor (Espanha); Antonio Alzamendi (Uruguai); Enzo Francescoli (Uruguai)."
+  ]
+}

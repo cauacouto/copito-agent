@@ -1,0 +1,262 @@
+{
+  "ano": 1974,
+  "titulo": "Copa do Mundo FIFA de 1974",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73509359",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Grzegorz Lato",
+      "pais": "Polónia",
+      "gols": 7
+    },
+    {
+      "jogador": "Johan Neeskens",
+      "pais": "Países Baixos",
+      "gols": 5
+    },
+    {
+      "jogador": "Andrzej Szarmach",
+      "pais": "Polónia",
+      "gols": 5
+    },
+    {
+      "jogador": "Gerd Müller",
+      "pais": "Alemanha",
+      "gols": 4
+    },
+    {
+      "jogador": "Johnny Rep",
+      "pais": "Países Baixos",
+      "gols": 4
+    },
+    {
+      "jogador": "Ralf Edström",
+      "pais": "Suécia",
+      "gols": 4
+    },
+    {
+      "jogador": "Paul Breitner",
+      "pais": "Alemanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Dušan Bajević",
+      "pais": "Jugoslávia",
+      "gols": 3
+    },
+    {
+      "jogador": "Roberto Rivelino",
+      "pais": "Brasil",
+      "gols": 3
+    },
+    {
+      "jogador": "René Houseman",
+      "pais": "Argentina",
+      "gols": 3
+    },
+    {
+      "jogador": "Kazimierz Deyna",
+      "pais": "Polónia",
+      "gols": 3
+    },
+    {
+      "jogador": "Johan Cruyff",
+      "pais": "Países Baixos",
+      "gols": 3
+    },
+    {
+      "jogador": "Joe Jordan",
+      "pais": "Escócia",
+      "gols": 2
+    },
+    {
+      "jogador": "Joachim Streich",
+      "pais": "Alemanha Oriental",
+      "gols": 2
+    },
+    {
+      "jogador": "Ivica Šurjak",
+      "pais": "Jugoslávia",
+      "gols": 2
+    },
+    {
+      "jogador": "Stanislav Karasi",
+      "pais": "Jugoslávia",
+      "gols": 2
+    },
+    {
+      "jogador": "Jairzinho",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Roland Sandberg",
+      "pais": "Suécia",
+      "gols": 2
+    },
+    {
+      "jogador": "Emmanuel Sanon",
+      "pais": "Haiti",
+      "gols": 2
+    },
+    {
+      "jogador": "Hector Yazalde",
+      "pais": "Argentina",
+      "gols": 2
+    },
+    {
+      "jogador": "Wolfgang Overath",
+      "pais": "Alemanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Rainer Bonhof",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Bernhard Cullmann",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Jürgen Grabowski",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Uli Hoeneß",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Martin Hoffmann",
+      "pais": "Alemanha Oriental",
+      "gols": 1
+    },
+    {
+      "jogador": "Jürgen Sparwasser",
+      "pais": "Alemanha Oriental",
+      "gols": 1
+    },
+    {
+      "jogador": "Ramón Heredia",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Carlos Babington",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Rubén Ayala",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Brindisi",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Valdomiro",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Hristo Bonev",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "Sergio Ahumada",
+      "pais": "Chile",
+      "gols": 1
+    },
+    {
+      "jogador": "Peter Lorimer",
+      "pais": "Escócia",
+      "gols": 1
+    },
+    {
+      "jogador": "Gianni Rivera",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Romeo Benetti",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Pietro Anastasi",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Fabio Capello",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Dragan Džajić",
+      "pais": "Jugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Josip Katalinski",
+      "pais": "Jugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Vladislav Bogićević",
+      "pais": "Jugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Branko Oblak",
+      "pais": "Jugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Ilija Petković",
+      "pais": "Jugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Theo de Jong",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Rob Rensenbrink",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Jerzy Gorgon",
+      "pais": "Polónia",
+      "gols": 1
+    },
+    {
+      "jogador": "Conny Torstensson",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Ricardo Pavoni",
+      "pais": "Uruguai",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 1974, artilharia: o artilheiro (maior goleador) da Copa foi Grzegorz Lato (Polónia), com 7 gols.",
+    "Copa do Mundo de 1974, artilharia, jogadores com 7 gols: Grzegorz Lato (Polónia).",
+    "Copa do Mundo de 1974, artilharia, jogadores com 5 gols: Johan Neeskens (Países Baixos); Andrzej Szarmach (Polónia).",
+    "Copa do Mundo de 1974, artilharia, jogadores com 4 gols: Gerd Müller (Alemanha); Johnny Rep (Países Baixos); Ralf Edström (Suécia).",
+    "Copa do Mundo de 1974, artilharia, jogadores com 3 gols: Paul Breitner (Alemanha); Dušan Bajević (Jugoslávia); Roberto Rivelino (Brasil); René Houseman (Argentina); Kazimierz Deyna (Polónia); Johan Cruyff (Países Baixos).",
+    "Copa do Mundo de 1974, artilharia, jogadores com 2 gols: Joe Jordan (Escócia); Joachim Streich (Alemanha Oriental); Ivica Šurjak (Jugoslávia); Stanislav Karasi (Jugoslávia); Jairzinho (Brasil); Roland Sandberg (Suécia); Emmanuel Sanon (Haiti); Hector Yazalde (Argentina); Wolfgang Overath (Alemanha).",
+    "Copa do Mundo de 1974, artilharia, jogadores com 1 gol: Rainer Bonhof (Alemanha); Bernhard Cullmann (Alemanha); Jürgen Grabowski (Alemanha); Uli Hoeneß (Alemanha); Martin Hoffmann (Alemanha Oriental); Jürgen Sparwasser (Alemanha Oriental); Ramón Heredia (Argentina); Carlos Babington (Argentina); Rubén Ayala (Argentina); Brindisi (Argentina); Valdomiro (Brasil); Hristo Bonev (Bulgária); Sergio Ahumada (Chile); Peter Lorimer (Escócia); Gianni Rivera (Itália); Romeo Benetti (Itália); Pietro Anastasi (Itália); Fabio Capello (Itália); Dragan Džajić (Jugoslávia); Josip Katalinski (Jugoslávia); Vladislav Bogićević (Jugoslávia); Branko Oblak (Jugoslávia); Ilija Petković (Jugoslávia); Theo de Jong (Países Baixos); Rob Rensenbrink (Países Baixos); Jerzy Gorgon (Polónia); Conny Torstensson (Suécia); Ricardo Pavoni (Uruguai)."
+  ]
+}

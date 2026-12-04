@@ -78,6 +78,20 @@ def documentos_das_partidas():
     return documentos
 
 
+def documentos_da_artilharia():
+    """Frases de artilharia extraidas do HTML (o texto puro perde os nomes)."""
+    documentos = []
+    for arquivo in sorted((PASTA_DADOS / "artilharia").glob("*.json")):
+        copa = json.loads(arquivo.read_text(encoding="utf-8"))
+        for frase in copa["frases"]:
+            documentos.append(Document(
+                page_content=frase,
+                metadata={"tipo": "artilharia", "fonte": copa["titulo"], "secao": "Artilharia",
+                          "ano": copa["ano"], "url": copa["url"]},
+            ))
+    return documentos
+
+
 def mostrar_overlap(documentos):
     """Conta quantos pares de chunks vizinhos repetem um trecho e mostra um exemplo."""
     pares, repetidos, exemplo = 0, [], None
@@ -115,12 +129,14 @@ def main():
     )
     artigos = documentos_dos_artigos(divisor)
     partidas = documentos_das_partidas()
-    documentos = artigos + partidas
+    artilharia = documentos_da_artilharia()
+    documentos = artigos + partidas + artilharia
 
     tamanhos = sorted(len(d.page_content) for d in artigos)
     print(f"chunks de artigos: {len(artigos)} (tamanho medio {sum(tamanhos) // len(tamanhos)}, "
           f"menor {tamanhos[0]}, maior {tamanhos[-1]} caracteres, com cabecalho)")
     print(f"chunks de partidas: {len(partidas)}")
+    print(f"chunks de artilharia: {len(artilharia)}")
     mostrar_overlap(artigos)
 
     colecao = nome_colecao(args.tamanho, args.overlap, args.corte)

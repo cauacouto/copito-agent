@@ -1,0 +1,599 @@
+{
+  "ano": 2014,
+  "titulo": "Copa do Mundo FIFA de 2014",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73449806",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "James Rodríguez",
+      "pais": "Colômbia",
+      "gols": 6
+    },
+    {
+      "jogador": "Thomas Müller",
+      "pais": "Alemanha",
+      "gols": 5
+    },
+    {
+      "jogador": "Lionel Messi",
+      "pais": "Argentina",
+      "gols": 4
+    },
+    {
+      "jogador": "Neymar",
+      "pais": "Brasil",
+      "gols": 4
+    },
+    {
+      "jogador": "Robin van Persie",
+      "pais": "Países Baixos",
+      "gols": 4
+    },
+    {
+      "jogador": "Enner Valencia",
+      "pais": "Equador",
+      "gols": 3
+    },
+    {
+      "jogador": "Karim Benzema",
+      "pais": "França",
+      "gols": 3
+    },
+    {
+      "jogador": "André Schürrle",
+      "pais": "Alemanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Arjen Robben",
+      "pais": "Países Baixos",
+      "gols": 3
+    },
+    {
+      "jogador": "Xherdan Shaqiri",
+      "pais": "Suíça",
+      "gols": 3
+    },
+    {
+      "jogador": "Abdelmoumene Djabou",
+      "pais": "Argélia",
+      "gols": 2
+    },
+    {
+      "jogador": "Islam Slimani",
+      "pais": "Argélia",
+      "gols": 2
+    },
+    {
+      "jogador": "Tim Cahill",
+      "pais": "Austrália",
+      "gols": 2
+    },
+    {
+      "jogador": "David Luiz",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Oscar",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Alexis Sánchez",
+      "pais": "Chile",
+      "gols": 2
+    },
+    {
+      "jogador": "Jackson Martínez",
+      "pais": "Colômbia",
+      "gols": 2
+    },
+    {
+      "jogador": "Gervinho",
+      "pais": "Costa do Marfim",
+      "gols": 2
+    },
+    {
+      "jogador": "Wilfried Bony",
+      "pais": "Costa do Marfim",
+      "gols": 2
+    },
+    {
+      "jogador": "Bryan Ruiz",
+      "pais": "Costa Rica",
+      "gols": 2
+    },
+    {
+      "jogador": "Ivan Perišić",
+      "pais": "Croácia",
+      "gols": 2
+    },
+    {
+      "jogador": "Mario Mandžukić",
+      "pais": "Croácia",
+      "gols": 2
+    },
+    {
+      "jogador": "Mario Götze",
+      "pais": "Alemanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Mats Hummels",
+      "pais": "Alemanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Miroslav Klose",
+      "pais": "Alemanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Toni Kroos",
+      "pais": "Alemanha",
+      "gols": 2
+    },
+    {
+      "jogador": "André Ayew",
+      "pais": "Gana",
+      "gols": 2
+    },
+    {
+      "jogador": "Asamoah Gyan",
+      "pais": "Gana",
+      "gols": 2
+    },
+    {
+      "jogador": "Memphis Depay",
+      "pais": "Países Baixos",
+      "gols": 2
+    },
+    {
+      "jogador": "Ahmed Musa",
+      "pais": "Nigéria",
+      "gols": 2
+    },
+    {
+      "jogador": "Luis Suárez",
+      "pais": "Uruguai",
+      "gols": 2
+    },
+    {
+      "jogador": "Clint Dempsey",
+      "pais": "Estados Unidos",
+      "gols": 2
+    },
+    {
+      "jogador": "Rafik Halliche",
+      "pais": "Argélia",
+      "gols": 1
+    },
+    {
+      "jogador": "Sofiane Feghouli",
+      "pais": "Argélia",
+      "gols": 1
+    },
+    {
+      "jogador": "Yacine Brahimi",
+      "pais": "Argélia",
+      "gols": 1
+    },
+    {
+      "jogador": "Ángel Di María",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Gonzalo Higuaín",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Marcos Rojo",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Mile Jedinak",
+      "pais": "Austrália",
+      "gols": 1
+    },
+    {
+      "jogador": "Divock Origi",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Dries Mertens",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Jan Vertonghen",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Kevin De Bruyne",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Marouane Fellaini",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Romelu Lukaku",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Avdija Vršajević",
+      "pais": "Bósnia e Herzegovina",
+      "gols": 1
+    },
+    {
+      "jogador": "Edin Džeko",
+      "pais": "Bósnia e Herzegovina",
+      "gols": 1
+    },
+    {
+      "jogador": "Miralem Pjanić",
+      "pais": "Bósnia e Herzegovina",
+      "gols": 1
+    },
+    {
+      "jogador": "Vedad Ibišević",
+      "pais": "Bósnia e Herzegovina",
+      "gols": 1
+    },
+    {
+      "jogador": "Fernandinho",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Fred",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Thiago Silva",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Charles Aránguiz",
+      "pais": "Chile",
+      "gols": 1
+    },
+    {
+      "jogador": "Eduardo Vargas",
+      "pais": "Chile",
+      "gols": 1
+    },
+    {
+      "jogador": "Jean Beausejour",
+      "pais": "Chile",
+      "gols": 1
+    },
+    {
+      "jogador": "Jorge Valdivia",
+      "pais": "Chile",
+      "gols": 1
+    },
+    {
+      "jogador": "Joël Matip",
+      "pais": "Camarões",
+      "gols": 1
+    },
+    {
+      "jogador": "Juan Cuadrado",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Juan Quintero",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Pablo Armero",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Teófilo Gutiérrez",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Joel Campbell",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Marco Ureña",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Óscar Duarte",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Ivica Olić",
+      "pais": "Croácia",
+      "gols": 1
+    },
+    {
+      "jogador": "Daniel Sturridge",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Wayne Rooney",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "David Villa",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Fernando Torres",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Juan Mata",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Xabi Alonso",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Blaise Matuidi",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Mathieu Valbuena",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Moussa Sissoko",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Olivier Giroud",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Paul Pogba",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Mesut Özil",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Sami Khedira",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Andreas Samaris",
+      "pais": "Grécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Georgios Samaras",
+      "pais": "Grécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Sokratis Papastathopoulos",
+      "pais": "Grécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Carlo Costly",
+      "pais": "Honduras",
+      "gols": 1
+    },
+    {
+      "jogador": "Reza Ghoochannejhad",
+      "pais": "Irã",
+      "gols": 1
+    },
+    {
+      "jogador": "Claudio Marchisio",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Mario Balotelli",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Keisuke Honda",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Shinji Okazaki",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Koo Ja-cheol",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Lee Keun-ho",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Son Heung-min",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Andrés Guardado",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Giovani dos Santos",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Javier Hernández",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Oribe Peralta",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Rafael Márquez",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Daley Blind",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Georginio Wijnaldum",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Klaas-Jan Huntelaar",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Leroy Fer",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Stefan de Vrij",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Wesley Sneijder",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Peter Odemwingie",
+      "pais": "Nigéria",
+      "gols": 1
+    },
+    {
+      "jogador": "Cristiano Ronaldo",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Nani",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Silvestre Varela",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Aleksandr Kokorin",
+      "pais": "Rússia",
+      "gols": 1
+    },
+    {
+      "jogador": "Aleksandr Kerjakov",
+      "pais": "Rússia",
+      "gols": 1
+    },
+    {
+      "jogador": "Admir Mehmedi",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Blerim Džemaili",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Granit Xhaka",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Haris Seferović",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Diego Godín",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Edinson Cavani",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Jermaine Jones",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "John Brooks",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Julian Green",
+      "pais": "Estados Unidos",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 2014, artilharia: o artilheiro (maior goleador) da Copa foi James Rodríguez (Colômbia), com 6 gols.",
+    "Copa do Mundo de 2014, artilharia, jogadores com 6 gols: James Rodríguez (Colômbia).",
+    "Copa do Mundo de 2014, artilharia, jogadores com 5 gols: Thomas Müller (Alemanha).",
+    "Copa do Mundo de 2014, artilharia, jogadores com 4 gols: Lionel Messi (Argentina); Neymar (Brasil); Robin van Persie (Países Baixos).",
+    "Copa do Mundo de 2014, artilharia, jogadores com 3 gols: Enner Valencia (Equador); Karim Benzema (França); André Schürrle (Alemanha); Arjen Robben (Países Baixos); Xherdan Shaqiri (Suíça).",
+    "Copa do Mundo de 2014, artilharia, jogadores com 2 gols: Abdelmoumene Djabou (Argélia); Islam Slimani (Argélia); Tim Cahill (Austrália); David Luiz (Brasil); Oscar (Brasil); Alexis Sánchez (Chile); Jackson Martínez (Colômbia); Gervinho (Costa do Marfim); Wilfried Bony (Costa do Marfim); Bryan Ruiz (Costa Rica); Ivan Perišić (Croácia); Mario Mandžukić (Croácia); Mario Götze (Alemanha); Mats Hummels (Alemanha); Miroslav Klose (Alemanha); Toni Kroos (Alemanha); André Ayew (Gana); Asamoah Gyan (Gana); Memphis Depay (Países Baixos); Ahmed Musa (Nigéria); Luis Suárez (Uruguai); Clint Dempsey (Estados Unidos).",
+    "Copa do Mundo de 2014, artilharia, jogadores com 1 gol: Rafik Halliche (Argélia); Sofiane Feghouli (Argélia); Yacine Brahimi (Argélia); Ángel Di María (Argentina); Gonzalo Higuaín (Argentina); Marcos Rojo (Argentina); Mile Jedinak (Austrália); Divock Origi (Bélgica); Dries Mertens (Bélgica); Jan Vertonghen (Bélgica); Kevin De Bruyne (Bélgica); Marouane Fellaini (Bélgica); Romelu Lukaku (Bélgica); Avdija Vršajević (Bósnia e Herzegovina); Edin Džeko (Bósnia e Herzegovina); Miralem Pjanić (Bósnia e Herzegovina); Vedad Ibišević (Bósnia e Herzegovina); Fernandinho (Brasil); Fred (Brasil); Thiago Silva (Brasil); Charles Aránguiz (Chile); Eduardo Vargas (Chile); Jean Beausejour (Chile); Jorge Valdivia (Chile); Joël Matip (Camarões); Juan Cuadrado (Colômbia); Juan Quintero (Colômbia); Pablo Armero (Colômbia); Teófilo Gutiérrez (Colômbia); Joel Campbell (Costa Rica); Marco Ureña (Costa Rica); Óscar Duarte (Costa Rica); Ivica Olić (Croácia); Daniel Sturridge (Inglaterra); Wayne Rooney (Inglaterra); David Villa (Espanha); Fernando Torres (Espanha); Juan Mata (Espanha); Xabi Alonso (Espanha).",
+    "Copa do Mundo de 2014, artilharia, jogadores com 1 gol: Blaise Matuidi (França); Mathieu Valbuena (França); Moussa Sissoko (França); Olivier Giroud (França); Paul Pogba (França); Mesut Özil (Alemanha); Sami Khedira (Alemanha); Andreas Samaris (Grécia); Georgios Samaras (Grécia); Sokratis Papastathopoulos (Grécia); Carlo Costly (Honduras); Reza Ghoochannejhad (Irã); Claudio Marchisio (Itália); Mario Balotelli (Itália); Keisuke Honda (Japão); Shinji Okazaki (Japão); Koo Ja-cheol (Coreia do Sul); Lee Keun-ho (Coreia do Sul); Son Heung-min (Coreia do Sul); Andrés Guardado (México); Giovani dos Santos (México); Javier Hernández (México); Oribe Peralta (México); Rafael Márquez (México); Daley Blind (Países Baixos); Georginio Wijnaldum (Países Baixos); Klaas-Jan Huntelaar (Países Baixos); Leroy Fer (Países Baixos); Stefan de Vrij (Países Baixos); Wesley Sneijder (Países Baixos); Peter Odemwingie (Nigéria); Cristiano Ronaldo (Portugal); Nani (Portugal); Silvestre Varela (Portugal); Aleksandr Kokorin (Rússia); Aleksandr Kerjakov (Rússia); Admir Mehmedi (Suíça); Blerim Džemaili (Suíça).",
+    "Copa do Mundo de 2014, artilharia, jogadores com 1 gol: Granit Xhaka (Suíça); Haris Seferović (Suíça); Diego Godín (Uruguai); Edinson Cavani (Uruguai); Jermaine Jones (Estados Unidos); John Brooks (Estados Unidos); Julian Green (Estados Unidos)."
+  ]
+}

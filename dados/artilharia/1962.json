@@ -1,0 +1,287 @@
+{
+  "ano": 1962,
+  "titulo": "Copa do Mundo FIFA de 1962",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73343992",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Dražan Jerković",
+      "pais": "República Socialista Federativa da Iugoslávia",
+      "gols": 5
+    },
+    {
+      "jogador": "Garrincha",
+      "pais": "Brasil",
+      "gols": 4
+    },
+    {
+      "jogador": "Vavá",
+      "pais": "Brasil",
+      "gols": 4
+    },
+    {
+      "jogador": "Leonel Sánchez",
+      "pais": "Chile",
+      "gols": 4
+    },
+    {
+      "jogador": "Flórián Albert",
+      "pais": "Hungria",
+      "gols": 4
+    },
+    {
+      "jogador": "Valentin Ivanov",
+      "pais": "União Soviética",
+      "gols": 4
+    },
+    {
+      "jogador": "Amarildo",
+      "pais": "Brasil",
+      "gols": 3
+    },
+    {
+      "jogador": "Adolf Scherer",
+      "pais": "Checoslováquia",
+      "gols": 3
+    },
+    {
+      "jogador": "Lajos Tichy",
+      "pais": "Hungria",
+      "gols": 3
+    },
+    {
+      "jogador": "Milan Galić",
+      "pais": "República Socialista Federativa da Iugoslávia",
+      "gols": 3
+    },
+    {
+      "jogador": "Jaime Ramírez",
+      "pais": "Chile",
+      "gols": 2
+    },
+    {
+      "jogador": "Eladio Rojas",
+      "pais": "Chile",
+      "gols": 2
+    },
+    {
+      "jogador": "Jorge Toro",
+      "pais": "Chile",
+      "gols": 2
+    },
+    {
+      "jogador": "Ron Flowers",
+      "pais": "Inglaterra",
+      "gols": 2
+    },
+    {
+      "jogador": "Giacomo Bulgarelli",
+      "pais": "Itália",
+      "gols": 2
+    },
+    {
+      "jogador": "Igor Chislenko",
+      "pais": "União Soviética",
+      "gols": 2
+    },
+    {
+      "jogador": "Viktor Ponedelnik",
+      "pais": "União Soviética",
+      "gols": 2
+    },
+    {
+      "jogador": "José Sasía",
+      "pais": "Uruguai",
+      "gols": 2
+    },
+    {
+      "jogador": "Uwe Seeler",
+      "pais": "Alemanha Ocidental",
+      "gols": 2
+    },
+    {
+      "jogador": "Héctor Facundo",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "José Sanfilippo",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Pelé",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Mário Zagallo",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Zito",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Georgi Asparuhov",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "Germán Aceros",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Marco Coll",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Marino Klinger",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Antonio Rada",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Francisco Zuluaga",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Josef Kadraba",
+      "pais": "Checoslováquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Václav Mašek",
+      "pais": "Checoslováquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Josef Masopust",
+      "pais": "Checoslováquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Jozef Štibrányi",
+      "pais": "Checoslováquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Bobby Charlton",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Jimmy Greaves",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Gerry Hitchens",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Ernő Solymosi",
+      "pais": "Hungria",
+      "gols": 1
+    },
+    {
+      "jogador": "Bruno Mora",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Alfredo del Águila",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Isidoro Díaz",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Héctor Hernández",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Aleksey Mamykin",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Adelardo",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Joaquín Peiró",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Heinz Schneiter",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Rolf Wüthrich",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Ángel Cabrera",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Luis Cubilla",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Albert Brülls",
+      "pais": "Alemanha Ocidental",
+      "gols": 1
+    },
+    {
+      "jogador": "Horst Szymaniak",
+      "pais": "Alemanha Ocidental",
+      "gols": 1
+    },
+    {
+      "jogador": "Vojislav Melić",
+      "pais": "República Socialista Federativa da Iugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Petar Radaković",
+      "pais": "República Socialista Federativa da Iugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Josip Skoblar",
+      "pais": "República Socialista Federativa da Iugoslávia",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 1962, artilharia: o artilheiro (maior goleador) da Copa foi Dražan Jerković (República Socialista Federativa da Iugoslávia), com 5 gols.",
+    "Copa do Mundo de 1962, artilharia, jogadores com 5 gols: Dražan Jerković (República Socialista Federativa da Iugoslávia).",
+    "Copa do Mundo de 1962, artilharia, jogadores com 4 gols: Garrincha (Brasil); Vavá (Brasil); Leonel Sánchez (Chile); Flórián Albert (Hungria); Valentin Ivanov (União Soviética).",
+    "Copa do Mundo de 1962, artilharia, jogadores com 3 gols: Amarildo (Brasil); Adolf Scherer (Checoslováquia); Lajos Tichy (Hungria); Milan Galić (República Socialista Federativa da Iugoslávia).",
+    "Copa do Mundo de 1962, artilharia, jogadores com 2 gols: Jaime Ramírez (Chile); Eladio Rojas (Chile); Jorge Toro (Chile); Ron Flowers (Inglaterra); Giacomo Bulgarelli (Itália); Igor Chislenko (União Soviética); Viktor Ponedelnik (União Soviética); José Sasía (Uruguai); Uwe Seeler (Alemanha Ocidental).",
+    "Copa do Mundo de 1962, artilharia, jogadores com 1 gol: Héctor Facundo (Argentina); José Sanfilippo (Argentina); Pelé (Brasil); Mário Zagallo (Brasil); Zito (Brasil); Georgi Asparuhov (Bulgária); Germán Aceros (Colômbia); Marco Coll (Colômbia); Marino Klinger (Colômbia); Antonio Rada (Colômbia); Francisco Zuluaga (Colômbia); Josef Kadraba (Checoslováquia); Václav Mašek (Checoslováquia); Josef Masopust (Checoslováquia); Jozef Štibrányi (Checoslováquia); Bobby Charlton (Inglaterra); Jimmy Greaves (Inglaterra); Gerry Hitchens (Inglaterra); Ernő Solymosi (Hungria); Bruno Mora (Itália); Alfredo del Águila (México); Isidoro Díaz (México); Héctor Hernández (México); Aleksey Mamykin (União Soviética); Adelardo (Espanha); Joaquín Peiró (Espanha); Heinz Schneiter (Suíça); Rolf Wüthrich (Suíça); Ángel Cabrera (Uruguai); Luis Cubilla (Uruguai); Albert Brülls (Alemanha Ocidental); Horst Szymaniak (Alemanha Ocidental); Vojislav Melić (República Socialista Federativa da Iugoslávia); Petar Radaković (República Socialista Federativa da Iugoslávia).",
+    "Copa do Mundo de 1962, artilharia, jogadores com 1 gol: Josip Skoblar (República Socialista Federativa da Iugoslávia)."
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "ano": 2010,
+  "titulo": "Copa do Mundo FIFA de 2010",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73449798",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Thomas Müller",
+      "pais": "Alemanha",
+      "gols": 5
+    },
+    {
+      "jogador": "David Villa",
+      "pais": "Espanha",
+      "gols": 5
+    },
+    {
+      "jogador": "Wesley Sneijder",
+      "pais": "Países Baixos",
+      "gols": 5
+    },
+    {
+      "jogador": "Diego Forlán",
+      "pais": "Uruguai",
+      "gols": 5
+    },
+    {
+      "jogador": "Miroslav Klose",
+      "pais": "Alemanha",
+      "gols": 4
+    },
+    {
+      "jogador": "Gonzalo Higuaín",
+      "pais": "Argentina",
+      "gols": 4
+    },
+    {
+      "jogador": "Róbert Vittek",
+      "pais": "Eslováquia",
+      "gols": 4
+    },
+    {
+      "jogador": "Luís Fabiano",
+      "pais": "Brasil",
+      "gols": 3
+    },
+    {
+      "jogador": "Landon Donovan",
+      "pais": "Estados Unidos",
+      "gols": 3
+    },
+    {
+      "jogador": "Asamoah Gyan",
+      "pais": "Gana",
+      "gols": 3
+    },
+    {
+      "jogador": "Luis Alberto Suárez",
+      "pais": "Uruguai",
+      "gols": 3
+    },
+    {
+      "jogador": "Lukas Podolski",
+      "pais": "Alemanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Carlos Tévez",
+      "pais": "Argentina",
+      "gols": 2
+    },
+    {
+      "jogador": "Brett Holman",
+      "pais": "Austrália",
+      "gols": 2
+    },
+    {
+      "jogador": "Elano",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Robinho",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Samuel Eto'o",
+      "pais": "Camarões",
+      "gols": 2
+    },
+    {
+      "jogador": "Lee Chung-yong",
+      "pais": "Coreia do Sul",
+      "gols": 2
+    },
+    {
+      "jogador": "Lee Jung-soo",
+      "pais": "Coreia do Sul",
+      "gols": 2
+    },
+    {
+      "jogador": "Andrés Iniesta",
+      "pais": "Espanha",
+      "gols": 2
+    },
+    {
+      "jogador": "Keisuke Honda",
+      "pais": "Japão",
+      "gols": 2
+    },
+    {
+      "jogador": "Javier Hernández",
+      "pais": "México",
+      "gols": 2
+    },
+    {
+      "jogador": "Kalu Uche",
+      "pais": "Nigéria",
+      "gols": 2
+    },
+    {
+      "jogador": "Arjen Robben",
+      "pais": "Países Baixos",
+      "gols": 2
+    },
+    {
+      "jogador": "Tiago",
+      "pais": "Portugal",
+      "gols": 2
+    },
+    {
+      "jogador": "Bongani Khumalo",
+      "pais": "África do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Katlego Mphela",
+      "pais": "África do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Siphiwe Tshabalala",
+      "pais": "África do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Cacau",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Arne Friedrich",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Marcell Jansen",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Sami Khedira",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Mesut Özil",
+      "pais": "Alemanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Martín Demichelis",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Gabriel Heinze",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Martín Palermo",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Tim Cahill",
+      "pais": "Austrália",
+      "gols": 1
+    },
+    {
+      "jogador": "Juan",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Maicon",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Jean Beausejour",
+      "pais": "Chile",
+      "gols": 1
+    },
+    {
+      "jogador": "Mark González",
+      "pais": "Chile",
+      "gols": 1
+    },
+    {
+      "jogador": "Rodrigo Millar",
+      "pais": "Chile",
+      "gols": 1
+    },
+    {
+      "jogador": "Ji Yun-nam",
+      "pais": "Coreia do Norte",
+      "gols": 1
+    },
+    {
+      "jogador": "Park Chu-young",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Park Ji-sung",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Didier Drogba",
+      "pais": "Costa do Marfim",
+      "gols": 1
+    },
+    {
+      "jogador": "Salomon Kalou",
+      "pais": "Costa do Marfim",
+      "gols": 1
+    },
+    {
+      "jogador": "Romaric",
+      "pais": "Costa do Marfim",
+      "gols": 1
+    },
+    {
+      "jogador": "Yaya Touré",
+      "pais": "Costa do Marfim",
+      "gols": 1
+    },
+    {
+      "jogador": "Nicklas Bendtner",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Dennis Rommedahl",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Jon Dahl Tomasson",
+      "pais": "Dinamarca",
+      "gols": 1
+    },
+    {
+      "jogador": "Kamil Kopúnek",
+      "pais": "Eslováquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Valter Birsa",
+      "pais": "Eslovênia",
+      "gols": 1
+    },
+    {
+      "jogador": "Robert Koren",
+      "pais": "Eslovênia",
+      "gols": 1
+    },
+    {
+      "jogador": "Zlatan Ljubijankič",
+      "pais": "Eslovênia",
+      "gols": 1
+    },
+    {
+      "jogador": "Carles Puyol",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Michael Bradley",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Clint Dempsey",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Florent Malouda",
+      "pais": "França",
+      "gols": 1
+    },
+    {
+      "jogador": "Kevin-Prince Boateng",
+      "pais": "Gana",
+      "gols": 1
+    },
+    {
+      "jogador": "Dimitris Salpigidis",
+      "pais": "Grécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Vasilis Torosidis",
+      "pais": "Grécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Jermain Defoe",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Steven Gerrard",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Matthew Upson",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Daniele De Rossi",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Antonio Di Natale",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Vincenzo Iaquinta",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Fabio Quagliarella",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Yasuhito Endō",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Shinji Okazaki",
+      "pais": "Japão",
+      "gols": 1
+    },
+    {
+      "jogador": "Cuauhtémoc Blanco",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Rafael Márquez",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Yakubu Aiyegbeni",
+      "pais": "Nigéria",
+      "gols": 1
+    },
+    {
+      "jogador": "Winston Reid",
+      "pais": "Nova Zelândia",
+      "gols": 1
+    },
+    {
+      "jogador": "Shane Smeltz",
+      "pais": "Nova Zelândia",
+      "gols": 1
+    },
+    {
+      "jogador": "Klaas-Jan Huntelaar",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Dirk Kuyt",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Giovanni van Bronckhorst",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Robin van Persie",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Antolín Alcaraz",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Cristian Riveros",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Enrique Vera",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Cristiano Ronaldo",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Hugo Almeida",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Liédson",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Raul Meireles",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Simão Sabrosa",
+      "pais": "Portugal",
+      "gols": 1
+    },
+    {
+      "jogador": "Milan Jovanović",
+      "pais": "Sérvia",
+      "gols": 1
+    },
+    {
+      "jogador": "Marko Pantelić",
+      "pais": "Sérvia",
+      "gols": 1
+    },
+    {
+      "jogador": "Gelson Fernandes",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Edinson Cavani",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Álvaro Pereira",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Maxi Pereira",
+      "pais": "Uruguai",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 2010, artilharia: o artilheiro (maior goleador) da Copa foi Thomas Müller (Alemanha) e David Villa (Espanha) e Wesley Sneijder (Países Baixos) e Diego Forlán (Uruguai), com 5 gols.",
+    "Copa do Mundo de 2010, artilharia, jogadores com 5 gols: Thomas Müller (Alemanha); David Villa (Espanha); Wesley Sneijder (Países Baixos); Diego Forlán (Uruguai).",
+    "Copa do Mundo de 2010, artilharia, jogadores com 4 gols: Miroslav Klose (Alemanha); Gonzalo Higuaín (Argentina); Róbert Vittek (Eslováquia).",
+    "Copa do Mundo de 2010, artilharia, jogadores com 3 gols: Luís Fabiano (Brasil); Landon Donovan (Estados Unidos); Asamoah Gyan (Gana); Luis Alberto Suárez (Uruguai).",
+    "Copa do Mundo de 2010, artilharia, jogadores com 2 gols: Lukas Podolski (Alemanha); Carlos Tévez (Argentina); Brett Holman (Austrália); Elano (Brasil); Robinho (Brasil); Samuel Eto'o (Camarões); Lee Chung-yong (Coreia do Sul); Lee Jung-soo (Coreia do Sul); Andrés Iniesta (Espanha); Keisuke Honda (Japão); Javier Hernández (México); Kalu Uche (Nigéria); Arjen Robben (Países Baixos); Tiago (Portugal).",
+    "Copa do Mundo de 2010, artilharia, jogadores com 1 gol: Bongani Khumalo (África do Sul); Katlego Mphela (África do Sul); Siphiwe Tshabalala (África do Sul); Cacau (Alemanha); Arne Friedrich (Alemanha); Marcell Jansen (Alemanha); Sami Khedira (Alemanha); Mesut Özil (Alemanha); Martín Demichelis (Argentina); Gabriel Heinze (Argentina); Martín Palermo (Argentina); Tim Cahill (Austrália); Juan (Brasil); Maicon (Brasil); Jean Beausejour (Chile); Mark González (Chile); Rodrigo Millar (Chile); Ji Yun-nam (Coreia do Norte); Park Chu-young (Coreia do Sul); Park Ji-sung (Coreia do Sul); Didier Drogba (Costa do Marfim); Salomon Kalou (Costa do Marfim); Romaric (Costa do Marfim); Yaya Touré (Costa do Marfim); Nicklas Bendtner (Dinamarca); Dennis Rommedahl (Dinamarca); Jon Dahl Tomasson (Dinamarca); Kamil Kopúnek (Eslováquia); Valter Birsa (Eslovênia); Robert Koren (Eslovênia); Zlatan Ljubijankič (Eslovênia); Carles Puyol (Espanha); Michael Bradley (Estados Unidos); Clint Dempsey (Estados Unidos); Florent Malouda (França); Kevin-Prince Boateng (Gana); Dimitris Salpigidis (Grécia).",
+    "Copa do Mundo de 2010, artilharia, jogadores com 1 gol: Vasilis Torosidis (Grécia); Jermain Defoe (Inglaterra); Steven Gerrard (Inglaterra); Matthew Upson (Inglaterra); Daniele De Rossi (Itália); Antonio Di Natale (Itália); Vincenzo Iaquinta (Itália); Fabio Quagliarella (Itália); Yasuhito Endō (Japão); Shinji Okazaki (Japão); Cuauhtémoc Blanco (México); Rafael Márquez (México); Yakubu Aiyegbeni (Nigéria); Winston Reid (Nova Zelândia); Shane Smeltz (Nova Zelândia); Klaas-Jan Huntelaar (Países Baixos); Dirk Kuyt (Países Baixos); Giovanni van Bronckhorst (Países Baixos); Robin van Persie (Países Baixos); Antolín Alcaraz (Paraguai); Cristian Riveros (Paraguai); Enrique Vera (Paraguai); Cristiano Ronaldo (Portugal); Hugo Almeida (Portugal); Liédson (Portugal); Raul Meireles (Portugal); Simão Sabrosa (Portugal); Milan Jovanović (Sérvia); Marko Pantelić (Sérvia); Gelson Fernandes (Suíça); Edinson Cavani (Uruguai); Álvaro Pereira (Uruguai); Maxi Pereira (Uruguai)."
+  ]
+}

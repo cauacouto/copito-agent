@@ -1,0 +1,76 @@
+{
+  "ano": 1982,
+  "titulo": "Copa do Mundo FIFA de 1982",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73513990",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Paolo Rossi",
+      "pais": "Itália",
+      "gols": 6
+    },
+    {
+      "jogador": "Karl-Heinz Rummenigge",
+      "pais": "Alemanha Ocidental",
+      "gols": 5
+    },
+    {
+      "jogador": "Zico",
+      "pais": "Brasil",
+      "gols": 4
+    },
+    {
+      "jogador": "Zbigniew Boniek",
+      "pais": "Polonia",
+      "gols": 4
+    },
+    {
+      "jogador": "Falcão",
+      "pais": "Brasil",
+      "gols": 3
+    },
+    {
+      "jogador": "Alain Giresse",
+      "pais": "França",
+      "gols": 3
+    },
+    {
+      "jogador": "Gerry Armstrong",
+      "pais": "Irlanda do Norte",
+      "gols": 3
+    },
+    {
+      "jogador": "László Kiss",
+      "pais": "Hungria",
+      "gols": 3
+    },
+    {
+      "jogador": "Diego Maradona",
+      "pais": "Argentina",
+      "gols": 2
+    },
+    {
+      "jogador": "Sócrates",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Eder",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Michel Platini",
+      "pais": "França",
+      "gols": 2
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 1982, artilharia: o artilheiro (maior goleador) da Copa foi Paolo Rossi (Itália), com 6 gols.",
+    "Copa do Mundo de 1982, artilharia, jogadores com 6 gols: Paolo Rossi (Itália).",
+    "Copa do Mundo de 1982, artilharia, jogadores com 5 gols: Karl-Heinz Rummenigge (Alemanha Ocidental).",
+    "Copa do Mundo de 1982, artilharia, jogadores com 4 gols: Zico (Brasil); Zbigniew Boniek (Polonia).",
+    "Copa do Mundo de 1982, artilharia, jogadores com 3 gols: Falcão (Brasil); Alain Giresse (França); Gerry Armstrong (Irlanda do Norte); László Kiss (Hungria).",
+    "Copa do Mundo de 1982, artilharia, jogadores com 2 gols: Diego Maradona (Argentina); Sócrates (Brasil); Eder (Brasil); Michel Platini (França)."
+  ]
+}

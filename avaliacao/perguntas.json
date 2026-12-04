@@ -14,7 +14,7 @@
   {"id": 13, "pergunta": "Em que estádio foi disputada a final da Copa de 2014?", "resposta_esperada": "No Maracanã, no Rio de Janeiro", "fatos": [["maracana"], ["final"]]},
   {"id": 14, "pergunta": "Quem venceu a final de 1954 e contra quem?", "resposta_esperada": "Alemanha Ocidental 3 x 2 Hungria", "fatos": [["alemanha ocidental"], ["hungria"], ["3 x 2", "2 x 3"]]},
   {"id": 15, "pergunta": "Qual foi o placar da disputa do terceiro lugar da Copa de 2026?", "resposta_esperada": "Inglaterra 6 x 4 França", "fatos": [["6 x 4", "4 x 6"]]},
-  {"id": 16, "pergunta": "Quantos gols Gerd Müller marcou na Copa de 1970?", "resposta_esperada": "10 gols", "fatos": [["muller"], ["10 gols"]]},
+  {"id": 16, "pergunta": "Quantos gols Gerd Müller marcou na Copa de 1970?", "resposta_esperada": "10 gols", "fatos": [["muller"], ["10 gols", "dez gols"]]},
   {"id": 17, "pergunta": "Quem apitou a final da Copa de 2002?", "resposta_esperada": "Pierluigi Collina", "fatos": [["collina"]]},
   {"id": 18, "pergunta": "Quais países sediaram a Copa de 2002?", "resposta_esperada": "Coreia do Sul e Japão", "fatos": [["coreia do sul"], ["japao"]]},
   {"id": 19, "pergunta": "Qual era o salário do técnico da seleção brasileira em 2026?", "resposta_esperada": "Sem resposta na base", "fatos": []},
@@ -32,5 +32,13 @@
   {"id": 31, "pergunta": "Que tecnologia de arbitragem estreou na Copa de 2018?", "resposta_esperada": "O árbitro assistente de vídeo (VAR)", "fatos": [["assistente de video", "arbitro de video"]], "origem": "artigo"},
   {"id": 32, "pergunta": "Quais países vão sediar a Copa de 2030?", "resposta_esperada": "Espanha, Marrocos e Portugal, com os três primeiros jogos na Argentina, no Paraguai e no Uruguai", "fatos": [["espanha"], ["marrocos"], ["portugal"]], "origem": "artigo"},
   {"id": 33, "pergunta": "Quantas seleções disputaram a primeira Copa do Mundo, em 1930?", "resposta_esperada": "Treze seleções", "fatos": [["treze", "13 equipes", "13 selecoes"]], "origem": "artigo"},
-  {"id": 34, "pergunta": "Quais motivos são citados para a Índia não ter disputado a Copa de 1950?", "resposta_esperada": "Despesas da viagem, falta de preparação, prioridade às Olimpíadas e a proibição de jogar descalço (depois admitida como desculpa)", "fatos": [["india"], ["despesas", "olimpiad", "descal"]], "origem": "artigo"}
+  {"id": 34, "pergunta": "Quais motivos são citados para a Índia não ter disputado a Copa de 1950?", "resposta_esperada": "Despesas da viagem, falta de preparação, prioridade às Olimpíadas e a proibição de jogar descalço (depois admitida como desculpa)", "fatos": [["india"], ["despesas", "olimpiad", "descal"]], "origem": "artigo"},
+  {"id": 35, "pergunta": "Quem foi o artilheiro da Copa de 1990 e quantos gols fez?", "resposta_esperada": "Salvatore Schillaci (Itália), 6 gols", "fatos": [["schillaci"], ["6 gols", "seis gols"]], "origem": "artilharia"},
+  {"id": 36, "pergunta": "Quantos gols Lionel Messi marcou na Copa de 2022?", "resposta_esperada": "7 gols", "fatos": [["messi"], ["7 gols", "sete gols"]], "origem": "artilharia"},
+  {"id": 37, "pergunta": "Quem foi o artilheiro da Copa de 1954?", "resposta_esperada": "Sándor Kocsis (Hungria), com 11 gols", "fatos": [["kocsis"]], "origem": "artilharia"},
+  {"id": 38, "pergunta": "Quem foi o artilheiro da Copa de 1934 e quantos gols marcou?", "resposta_esperada": "Oldřich Nejedlý (Tchecoslováquia), 5 gols", "fatos": [["nejedl"], ["5 gols", "cinco gols"]], "origem": "artilharia"},
+  {"id": 39, "pergunta": "Quem foi o artilheiro da Copa de 2026?", "resposta_esperada": "Kylian Mbappé (França), com 10 gols", "fatos": [["mbappe"], ["10 gols", "dez gols"]], "origem": "artilharia"},
+  {"id": 40, "pergunta": "Quantos gols Ronaldo marcou na Copa de 2002?", "resposta_esperada": "8 gols (artilheiro)", "fatos": [["ronaldo"], ["8 gols", "oito gols"]], "origem": "artilharia"},
+  {"id": 41, "pergunta": "Quem foram os artilheiros da Copa de 1994?", "resposta_esperada": "Hristo Stoichkov (Bulgária) e Oleg Salenko (Rússia), com 6 gols cada", "fatos": [["stoichkov"], ["salenko"]], "origem": "artilharia"},
+  {"id": 42, "pergunta": "Quantos gols Eusébio marcou na Copa de 1966?", "resposta_esperada": "9 gols (artilheiro)", "fatos": [["eusebio"], ["9 gols", "nove gols"]], "origem": "artilharia"}
 ]

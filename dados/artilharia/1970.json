@@ -1,0 +1,288 @@
+{
+  "ano": 1970,
+  "titulo": "Copa do Mundo FIFA de 1970",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73343242",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Gerd Müller",
+      "pais": "Alemanha Ocidental",
+      "gols": 10
+    },
+    {
+      "jogador": "Jairzinho",
+      "pais": "Brasil",
+      "gols": 7
+    },
+    {
+      "jogador": "Teófilo Cubillas",
+      "pais": "Peru",
+      "gols": 5
+    },
+    {
+      "jogador": "Pelé",
+      "pais": "Brasil",
+      "gols": 4
+    },
+    {
+      "jogador": "Anatoly Byshovets",
+      "pais": "União Soviética",
+      "gols": 4
+    },
+    {
+      "jogador": "Roberto Rivellino",
+      "pais": "Brasil",
+      "gols": 3
+    },
+    {
+      "jogador": "Luigi Riva",
+      "pais": "Itália",
+      "gols": 3
+    },
+    {
+      "jogador": "Uwe Seeler",
+      "pais": "Alemanha Ocidental",
+      "gols": 3
+    },
+    {
+      "jogador": "Raoul Lambert",
+      "pais": "Bélgica",
+      "gols": 2
+    },
+    {
+      "jogador": "Wilfried Van Moer",
+      "pais": "Bélgica",
+      "gols": 2
+    },
+    {
+      "jogador": "Tostão",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Ladislav Petráš",
+      "pais": "Checoslováquia",
+      "gols": 2
+    },
+    {
+      "jogador": "Roberto Boninsegna",
+      "pais": "Itália",
+      "gols": 2
+    },
+    {
+      "jogador": "Gianni Rivera",
+      "pais": "Itália",
+      "gols": 2
+    },
+    {
+      "jogador": "Javier Valdivia",
+      "pais": "México",
+      "gols": 2
+    },
+    {
+      "jogador": "Alberto Gallardo",
+      "pais": "Peru",
+      "gols": 2
+    },
+    {
+      "jogador": "Florea Dumitrache",
+      "pais": "Romênia",
+      "gols": 2
+    },
+    {
+      "jogador": "Carlos Alberto",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Clodoaldo",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Gérson",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Hristo Bonev",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "Dinko Dermendzhiev",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "Todor Kolev",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "Asparuh Nikodimov",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "Dobromir Zhechev",
+      "pais": "Bulgária",
+      "gols": 1
+    },
+    {
+      "jogador": "Allan Clarke",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Geoff Hurst",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Alan Mullery",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Martin Peters",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Mordechai Spiegler",
+      "pais": "Israel",
+      "gols": 1
+    },
+    {
+      "jogador": "Tarcisio Burgnich",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Angelo Domenghini",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Maouhoub Ghazouani",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Houmane Jarir",
+      "pais": "Marrocos",
+      "gols": 1
+    },
+    {
+      "jogador": "Juan Ignacio Basaguren",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Javier Fragoso",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "José Luis González",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Gustavo Peña",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Roberto Challe",
+      "pais": "Peru",
+      "gols": 1
+    },
+    {
+      "jogador": "Héctor Chumpitaz",
+      "pais": "Peru",
+      "gols": 1
+    },
+    {
+      "jogador": "Emerich Dembrovschi",
+      "pais": "Romênia",
+      "gols": 1
+    },
+    {
+      "jogador": "Alexandru Neagu",
+      "pais": "Romênia",
+      "gols": 1
+    },
+    {
+      "jogador": "Kakhi Asatiani",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Vitaliy Khmelnitsky",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Ove Grahn",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Tom Turesson",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Luis Cubilla",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Víctor Espárrago",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Ildo Maneiro",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Juan Mujica",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Franz Beckenbauer",
+      "pais": "Alemanha Ocidental",
+      "gols": 1
+    },
+    {
+      "jogador": "Reinhard Libuda",
+      "pais": "Alemanha Ocidental",
+      "gols": 1
+    },
+    {
+      "jogador": "Wolfgang Overath",
+      "pais": "Alemanha Ocidental",
+      "gols": 1
+    },
+    {
+      "jogador": "Karl-Heinz Schnellinger",
+      "pais": "Alemanha Ocidental",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 1970, artilharia: o artilheiro (maior goleador) da Copa foi Gerd Müller (Alemanha Ocidental), com 10 gols.",
+    "Copa do Mundo de 1970, artilharia, jogadores com 10 gols: Gerd Müller (Alemanha Ocidental).",
+    "Copa do Mundo de 1970, artilharia, jogadores com 7 gols: Jairzinho (Brasil).",
+    "Copa do Mundo de 1970, artilharia, jogadores com 5 gols: Teófilo Cubillas (Peru).",
+    "Copa do Mundo de 1970, artilharia, jogadores com 4 gols: Pelé (Brasil); Anatoly Byshovets (União Soviética).",
+    "Copa do Mundo de 1970, artilharia, jogadores com 3 gols: Roberto Rivellino (Brasil); Luigi Riva (Itália); Uwe Seeler (Alemanha Ocidental).",
+    "Copa do Mundo de 1970, artilharia, jogadores com 2 gols: Raoul Lambert (Bélgica); Wilfried Van Moer (Bélgica); Tostão (Brasil); Ladislav Petráš (Checoslováquia); Roberto Boninsegna (Itália); Gianni Rivera (Itália); Javier Valdivia (México); Alberto Gallardo (Peru); Florea Dumitrache (Romênia).",
+    "Copa do Mundo de 1970, artilharia, jogadores com 1 gol: Carlos Alberto (Brasil); Clodoaldo (Brasil); Gérson (Brasil); Hristo Bonev (Bulgária); Dinko Dermendzhiev (Bulgária); Todor Kolev (Bulgária); Asparuh Nikodimov (Bulgária); Dobromir Zhechev (Bulgária); Allan Clarke (Inglaterra); Geoff Hurst (Inglaterra); Alan Mullery (Inglaterra); Martin Peters (Inglaterra); Mordechai Spiegler (Israel); Tarcisio Burgnich (Itália); Angelo Domenghini (Itália); Maouhoub Ghazouani (Marrocos); Houmane Jarir (Marrocos); Juan Ignacio Basaguren (México); Javier Fragoso (México); José Luis González (México); Gustavo Peña (México); Roberto Challe (Peru); Héctor Chumpitaz (Peru); Emerich Dembrovschi (Romênia); Alexandru Neagu (Romênia); Kakhi Asatiani (União Soviética); Vitaliy Khmelnitsky (União Soviética); Ove Grahn (Suécia); Tom Turesson (Suécia); Luis Cubilla (Uruguai); Víctor Espárrago (Uruguai); Ildo Maneiro (Uruguai); Juan Mujica (Uruguai); Franz Beckenbauer (Alemanha Ocidental); Reinhard Libuda (Alemanha Ocidental); Wolfgang Overath (Alemanha Ocidental); Karl-Heinz Schnellinger (Alemanha Ocidental)."
+  ]
+}

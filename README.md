@@ -95,3 +95,9 @@ Respostas com Gemma direto: chunks de 800 = 15 certas, 1 parcial, 2 erradas; chu
 
 Busca (hibrida+ano): 1200/200 = 29/30 (96%); 800/150 = 28/30; 800/0 = 28/30; 800/150 frase = 27/30; 400/75 = 26/30.
 Respostas, Gemma direto com 1200/200 (revisao manual): 27 certas, 2 parciais, 1 errada; 3 de 4 recusas certas; 29 s por resposta.
+
+## Artilharia
+
+`src\extrair_artilheiros.py` le a lista de artilheiros do HTML de cada Copa (no texto puro os nomes se perdem) e grava frases em `dados/artilharia/`. Os gols dos artilheiros mais os gols contra fecham com os gols das partidas em 17 de 23 Copas; nas demais, a propria pagina esta incompleta (1954, 1978, 1982) ou difere em 1 gol.
+
+Com as 178 frases de artilharia no indice (42 perguntas, 38 com resposta): busca hibrida+ano de 35/38 para 37/38; respostas do Gemma direto: 33 certas, 2 parciais, 3 erradas; as 8 perguntas de artilharia, todas certas.

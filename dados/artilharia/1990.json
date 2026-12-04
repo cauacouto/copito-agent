@@ -1,0 +1,393 @@
+{
+  "ano": 1990,
+  "titulo": "Copa do Mundo FIFA de 1990",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=72748341",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Salvatore Schillaci",
+      "pais": "Itália",
+      "gols": 6
+    },
+    {
+      "jogador": "Tomas Skuhravy",
+      "pais": "Checoslováquia",
+      "gols": 5
+    },
+    {
+      "jogador": "Lothar Matthäus",
+      "pais": "Alemanha",
+      "gols": 4
+    },
+    {
+      "jogador": "Roger Milla",
+      "pais": "Camarões",
+      "gols": 4
+    },
+    {
+      "jogador": "Míchel",
+      "pais": "Espanha",
+      "gols": 4
+    },
+    {
+      "jogador": "Gary Lineker",
+      "pais": "Inglaterra",
+      "gols": 4
+    },
+    {
+      "jogador": "Andreas Brehme",
+      "pais": "Alemanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Rudi Völler",
+      "pais": "Alemanha",
+      "gols": 3
+    },
+    {
+      "jogador": "Jürgen Klinsmann",
+      "pais": "Alemanha",
+      "gols": 3
+    },
+    {
+      "jogador": "David Platt",
+      "pais": "Inglaterra",
+      "gols": 3
+    },
+    {
+      "jogador": "Claudio Caniggia",
+      "pais": "Argentina",
+      "gols": 2
+    },
+    {
+      "jogador": "Careca",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Müller",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Bernardo Redín",
+      "pais": "Colômbia",
+      "gols": 2
+    },
+    {
+      "jogador": "Michal Bílek",
+      "pais": "Checoslováquia",
+      "gols": 2
+    },
+    {
+      "jogador": "Roberto Baggio",
+      "pais": "Itália",
+      "gols": 2
+    },
+    {
+      "jogador": "Gavril Balint",
+      "pais": "Romênia",
+      "gols": 2
+    },
+    {
+      "jogador": "Marius Lăcătuș",
+      "pais": "Romênia",
+      "gols": 2
+    },
+    {
+      "jogador": "Davor Jozić",
+      "pais": "Iugoslávia",
+      "gols": 2
+    },
+    {
+      "jogador": "Darko Pančev",
+      "pais": "Iugoslávia",
+      "gols": 2
+    },
+    {
+      "jogador": "Dragan Stojković",
+      "pais": "Iugoslávia",
+      "gols": 2
+    },
+    {
+      "jogador": "Andreas Ogris",
+      "pais": "Áustria",
+      "gols": 1
+    },
+    {
+      "jogador": "Gerhard Rodax",
+      "pais": "Áustria",
+      "gols": 1
+    },
+    {
+      "jogador": "Jorge Burruchaga",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Pedro Monzón",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Pedro Troglio",
+      "pais": "Argentina",
+      "gols": 1
+    },
+    {
+      "jogador": "Jan Ceulemans",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Lei Clijsters",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Michel De Wolf",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Marc Degryse",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Enzo Scifo",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Patrick Vervoort",
+      "pais": "Bélgica",
+      "gols": 1
+    },
+    {
+      "jogador": "Eugène Ekéké",
+      "pais": "Camarões",
+      "gols": 1
+    },
+    {
+      "jogador": "Emmanuel Kundé",
+      "pais": "Camarões",
+      "gols": 1
+    },
+    {
+      "jogador": "François Omam-Biyik",
+      "pais": "Camarões",
+      "gols": 1
+    },
+    {
+      "jogador": "Freddy Rincón",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Carlos Valderrama",
+      "pais": "Colômbia",
+      "gols": 1
+    },
+    {
+      "jogador": "Juan Cayasso",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Róger Flores",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Rónald González",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Hernán Medford",
+      "pais": "Costa Rica",
+      "gols": 1
+    },
+    {
+      "jogador": "Ivan Hašek",
+      "pais": "Checoslováquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Luboš Kubík",
+      "pais": "Checoslováquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Milan Luhový",
+      "pais": "Checoslováquia",
+      "gols": 1
+    },
+    {
+      "jogador": "Magdi Abdelghani",
+      "pais": "Egito",
+      "gols": 1
+    },
+    {
+      "jogador": "Mark Wright",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Giuseppe Giannini",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Aldo Serena",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Ruud Gullit",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Wim Kieft",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Ronald Koeman",
+      "pais": "Países Baixos",
+      "gols": 1
+    },
+    {
+      "jogador": "Niall Quinn",
+      "pais": "Irlanda",
+      "gols": 1
+    },
+    {
+      "jogador": "Kevin Sheedy",
+      "pais": "Irlanda",
+      "gols": 1
+    },
+    {
+      "jogador": "Mo Johnston",
+      "pais": "Escócia",
+      "gols": 1
+    },
+    {
+      "jogador": "Stuart McCall",
+      "pais": "Escócia",
+      "gols": 1
+    },
+    {
+      "jogador": "Hwangbo Kwan",
+      "pais": "Coreia do Sul",
+      "gols": 1
+    },
+    {
+      "jogador": "Igor Dobrovolski",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Oleg Protasov",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Aleksandr Zavarov",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Andrey Zygmantovich",
+      "pais": "União Soviética",
+      "gols": 1
+    },
+    {
+      "jogador": "Alberto Górriz",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Julio Salinas",
+      "pais": "Espanha",
+      "gols": 1
+    },
+    {
+      "jogador": "Tomas Brolin",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Johnny Ekström",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Glenn Strömberg",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Khalid Ismaïl",
+      "pais": "Emirados Árabes Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Ali Thani",
+      "pais": "Emirados Árabes Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Paul Caligiuri",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Bruce Murray",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Pablo Bengoechea",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Daniel Fonseca",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Uwe Bein",
+      "pais": "Alemanha Ocidental",
+      "gols": 1
+    },
+    {
+      "jogador": "Pierre Littbarski",
+      "pais": "Alemanha Ocidental",
+      "gols": 1
+    },
+    {
+      "jogador": "Robert Prosinečki",
+      "pais": "Iugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Safet Sušić",
+      "pais": "Iugoslávia",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 1990, artilharia: o artilheiro (maior goleador) da Copa foi Salvatore Schillaci (Itália), com 6 gols.",
+    "Copa do Mundo de 1990, artilharia, jogadores com 6 gols: Salvatore Schillaci (Itália).",
+    "Copa do Mundo de 1990, artilharia, jogadores com 5 gols: Tomas Skuhravy (Checoslováquia).",
+    "Copa do Mundo de 1990, artilharia, jogadores com 4 gols: Lothar Matthäus (Alemanha); Roger Milla (Camarões); Míchel (Espanha); Gary Lineker (Inglaterra).",
+    "Copa do Mundo de 1990, artilharia, jogadores com 3 gols: Andreas Brehme (Alemanha); Rudi Völler (Alemanha); Jürgen Klinsmann (Alemanha); David Platt (Inglaterra).",
+    "Copa do Mundo de 1990, artilharia, jogadores com 2 gols: Claudio Caniggia (Argentina); Careca (Brasil); Müller (Brasil); Bernardo Redín (Colômbia); Michal Bílek (Checoslováquia); Roberto Baggio (Itália); Gavril Balint (Romênia); Marius Lăcătuș (Romênia); Davor Jozić (Iugoslávia); Darko Pančev (Iugoslávia); Dragan Stojković (Iugoslávia).",
+    "Copa do Mundo de 1990, artilharia, jogadores com 1 gol: Andreas Ogris (Áustria); Gerhard Rodax (Áustria); Jorge Burruchaga (Argentina); Pedro Monzón (Argentina); Pedro Troglio (Argentina); Jan Ceulemans (Bélgica); Lei Clijsters (Bélgica); Michel De Wolf (Bélgica); Marc Degryse (Bélgica); Enzo Scifo (Bélgica); Patrick Vervoort (Bélgica); Eugène Ekéké (Camarões); Emmanuel Kundé (Camarões); François Omam-Biyik (Camarões); Freddy Rincón (Colômbia); Carlos Valderrama (Colômbia); Juan Cayasso (Costa Rica); Róger Flores (Costa Rica); Rónald González (Costa Rica); Hernán Medford (Costa Rica); Ivan Hašek (Checoslováquia); Luboš Kubík (Checoslováquia); Milan Luhový (Checoslováquia); Magdi Abdelghani (Egito); Mark Wright (Inglaterra); Giuseppe Giannini (Itália); Aldo Serena (Itália); Ruud Gullit (Países Baixos); Wim Kieft (Países Baixos); Ronald Koeman (Países Baixos); Niall Quinn (Irlanda); Kevin Sheedy (Irlanda); Mo Johnston (Escócia); Stuart McCall (Escócia); Hwangbo Kwan (Coreia do Sul); Igor Dobrovolski (União Soviética); Oleg Protasov (União Soviética); Aleksandr Zavarov (União Soviética).",
+    "Copa do Mundo de 1990, artilharia, jogadores com 1 gol: Andrey Zygmantovich (União Soviética); Alberto Górriz (Espanha); Julio Salinas (Espanha); Tomas Brolin (Suécia); Johnny Ekström (Suécia); Glenn Strömberg (Suécia); Khalid Ismaïl (Emirados Árabes Unidos); Ali Thani (Emirados Árabes Unidos); Paul Caligiuri (Estados Unidos); Bruce Murray (Estados Unidos); Pablo Bengoechea (Uruguai); Daniel Fonseca (Uruguai); Uwe Bein (Alemanha Ocidental); Pierre Littbarski (Alemanha Ocidental); Robert Prosinečki (Iugoslávia); Safet Sušić (Iugoslávia)."
+  ]
+}

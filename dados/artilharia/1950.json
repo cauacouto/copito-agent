@@ -1,0 +1,247 @@
+{
+  "ano": 1950,
+  "titulo": "Copa do Mundo FIFA de 1950",
+  "url": "https://pt.wikipedia.org/w/index.php?oldid=73595474",
+  "licenca": "CC BY-SA 4.0",
+  "artilheiros": [
+    {
+      "jogador": "Ademir de Menezes",
+      "pais": "Brasil",
+      "gols": 9
+    },
+    {
+      "jogador": "Estanislao Basora",
+      "pais": "Espanha Franquista",
+      "gols": 5
+    },
+    {
+      "jogador": "Omar Oscar Míguez",
+      "pais": "Uruguai",
+      "gols": 5
+    },
+    {
+      "jogador": "Chico",
+      "pais": "Brasil",
+      "gols": 4
+    },
+    {
+      "jogador": "Telmo Zarra",
+      "pais": "Espanha Franquista",
+      "gols": 4
+    },
+    {
+      "jogador": "Alcides Ghiggia",
+      "pais": "Uruguai",
+      "gols": 4
+    },
+    {
+      "jogador": "Karl-Erik Palmer",
+      "pais": "Suécia",
+      "gols": 3
+    },
+    {
+      "jogador": "Stig Sundqvist",
+      "pais": "Suécia",
+      "gols": 3
+    },
+    {
+      "jogador": "Juan Alberto Schiaffino",
+      "pais": "Uruguai",
+      "gols": 3
+    },
+    {
+      "jogador": "Baltazar",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Jair",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Zizinho",
+      "pais": "Brasil",
+      "gols": 2
+    },
+    {
+      "jogador": "Atilio Cremaschi",
+      "pais": "Chile",
+      "gols": 2
+    },
+    {
+      "jogador": "John Souza",
+      "pais": "Estados Unidos",
+      "gols": 2
+    },
+    {
+      "jogador": "Riccardo Carapellese",
+      "pais": "Itália",
+      "gols": 2
+    },
+    {
+      "jogador": "Željko Čajkovski",
+      "pais": "Jugoslávia",
+      "gols": 2
+    },
+    {
+      "jogador": "Kosta Tomašević",
+      "pais": "Jugoslávia",
+      "gols": 2
+    },
+    {
+      "jogador": "Sune Andersson",
+      "pais": "Suécia",
+      "gols": 2
+    },
+    {
+      "jogador": "Hasse Jeppson",
+      "pais": "Suécia",
+      "gols": 2
+    },
+    {
+      "jogador": "Jacques Fatton",
+      "pais": "Suíça",
+      "gols": 2
+    },
+    {
+      "jogador": "Alfredo",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Friaça",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Maneca",
+      "pais": "Brasil",
+      "gols": 1
+    },
+    {
+      "jogador": "Andrés Prieto",
+      "pais": "Chile",
+      "gols": 1
+    },
+    {
+      "jogador": "Fernando Riera",
+      "pais": "Chile",
+      "gols": 1
+    },
+    {
+      "jogador": "Jorge Robledo",
+      "pais": "Chile",
+      "gols": 1
+    },
+    {
+      "jogador": "Silvestre Igoa",
+      "pais": "Espanha Franquista",
+      "gols": 1
+    },
+    {
+      "jogador": "Frank Wallace",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Gaetjens",
+      "pais": "Estados Unidos",
+      "gols": 1
+    },
+    {
+      "jogador": "Stan Mortensen",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Wilf Mannion",
+      "pais": "Inglaterra",
+      "gols": 1
+    },
+    {
+      "jogador": "Ermes Muccinelli",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Egisto Pandolfini",
+      "pais": "Itália",
+      "gols": 1
+    },
+    {
+      "jogador": "Stjepan Bobek",
+      "pais": "Jugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Rajko Mitić",
+      "pais": "Jugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Tihomir Ognjanov",
+      "pais": "Jugoslávia",
+      "gols": 1
+    },
+    {
+      "jogador": "Horacio Casarín",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Héctor Ortiz",
+      "pais": "México",
+      "gols": 1
+    },
+    {
+      "jogador": "Atilio López",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "César López Fretes",
+      "pais": "Paraguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Bror Mellberg",
+      "pais": "Suécia",
+      "gols": 1
+    },
+    {
+      "jogador": "Charles Antenen",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "René Bader",
+      "pais": "Suíça",
+      "gols": 1
+    },
+    {
+      "jogador": "Ernesto Vidal",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Julio Pérez",
+      "pais": "Uruguai",
+      "gols": 1
+    },
+    {
+      "jogador": "Obdulio Varela",
+      "pais": "Uruguai",
+      "gols": 1
+    }
+  ],
+  "frases": [
+    "Copa do Mundo de 1950, artilharia: o artilheiro (maior goleador) da Copa foi Ademir de Menezes (Brasil), com 9 gols.",
+    "Copa do Mundo de 1950, artilharia, jogadores com 9 gols: Ademir de Menezes (Brasil).",
+    "Copa do Mundo de 1950, artilharia, jogadores com 5 gols: Estanislao Basora (Espanha Franquista); Omar Oscar Míguez (Uruguai).",
+    "Copa do Mundo de 1950, artilharia, jogadores com 4 gols: Chico (Brasil); Telmo Zarra (Espanha Franquista); Alcides Ghiggia (Uruguai).",
+    "Copa do Mundo de 1950, artilharia, jogadores com 3 gols: Karl-Erik Palmer (Suécia); Stig Sundqvist (Suécia); Juan Alberto Schiaffino (Uruguai).",
+    "Copa do Mundo de 1950, artilharia, jogadores com 2 gols: Baltazar (Brasil); Jair (Brasil); Zizinho (Brasil); Atilio Cremaschi (Chile); John Souza (Estados Unidos); Riccardo Carapellese (Itália); Željko Čajkovski (Jugoslávia); Kosta Tomašević (Jugoslávia); Sune Andersson (Suécia); Hasse Jeppson (Suécia); Jacques Fatton (Suíça).",
+    "Copa do Mundo de 1950, artilharia, jogadores com 1 gol: Alfredo (Brasil); Friaça (Brasil); Maneca (Brasil); Andrés Prieto (Chile); Fernando Riera (Chile); Jorge Robledo (Chile); Silvestre Igoa (Espanha Franquista); Frank Wallace (Estados Unidos); Gaetjens (Estados Unidos); Stan Mortensen (Inglaterra); Wilf Mannion (Inglaterra); Ermes Muccinelli (Itália); Egisto Pandolfini (Itália); Stjepan Bobek (Jugoslávia); Rajko Mitić (Jugoslávia); Tihomir Ognjanov (Jugoslávia); Horacio Casarín (México); Héctor Ortiz (México); Atilio López (Paraguai); César López Fretes (Paraguai); Bror Mellberg (Suécia); Charles Antenen (Suíça); René Bader (Suíça); Ernesto Vidal (Uruguai); Julio Pérez (Uruguai); Obdulio Varela (Uruguai)."
+  ]
+}

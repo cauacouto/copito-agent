@@ -1,7 +1,7 @@
 {
   "colecao": "wiki_c1200_o200",
   "k": 4,
-  "perguntas": 30,
+  "perguntas": 38,
   "na_base": {
     "1": "inteira",
     "2": "inteira",
@@ -32,15 +32,23 @@
     "31": "inteira",
     "32": "inteira",
     "33": "inteira",
-    "34": "inteira"
+    "34": "inteira",
+    "35": "inteira",
+    "36": "inteira",
+    "37": "inteira",
+    "38": "inteira",
+    "39": "inteira",
+    "40": "inteira",
+    "41": "inteira",
+    "42": "inteira"
   },
   "totais": {
-    "vetorial": 28,
-    "bm25": 23,
-    "hibrida": 29,
-    "vetorial+ano": 28,
-    "bm25+ano": 28,
-    "hibrida+ano": 29
+    "vetorial": 36,
+    "bm25": 31,
+    "hibrida": 37,
+    "vetorial+ano": 36,
+    "bm25+ano": 35,
+    "hibrida+ano": 37
   },
   "acertos": {
     "vetorial": {
@@ -73,7 +81,15 @@
       "31": true,
       "32": true,
       "33": true,
-      "34": true
+      "34": true,
+      "35": true,
+      "36": true,
+      "37": true,
+      "38": true,
+      "39": true,
+      "40": true,
+      "41": true,
+      "42": true
     },
     "bm25": {
       "1": true,
@@ -105,7 +121,15 @@
       "31": true,
       "32": true,
       "33": false,
-      "34": false
+      "34": false,
+      "35": true,
+      "36": true,
+      "37": true,
+      "38": true,
+      "39": true,
+      "40": true,
+      "41": true,
+      "42": true
     },
     "hibrida": {
       "1": false,
@@ -137,7 +161,15 @@
       "31": true,
       "32": true,
       "33": true,
-      "34": true
+      "34": true,
+      "35": true,
+      "36": true,
+      "37": true,
+      "38": true,
+      "39": true,
+      "40": true,
+      "41": true,
+      "42": true
     },
     "vetorial+ano": {
       "1": false,
@@ -169,7 +201,15 @@
       "31": true,
       "32": true,
       "33": true,
-      "34": true
+      "34": true,
+      "35": true,
+      "36": true,
+      "37": true,
+      "38": true,
+      "39": true,
+      "40": true,
+      "41": true,
+      "42": true
     },
     "bm25+ano": {
       "1": true,
@@ -200,8 +240,16 @@
       "30": true,
       "31": true,
       "32": true,
-      "33": true,
-      "34": false
+      "33": false,
+      "34": false,
+      "35": true,
+      "36": true,
+      "37": true,
+      "38": true,
+      "39": true,
+      "40": true,
+      "41": true,
+      "42": true
     },
     "hibrida+ano": {
       "1": false,
@@ -233,7 +281,15 @@
       "31": true,
       "32": true,
       "33": true,
-      "34": true
+      "34": true,
+      "35": true,
+      "36": true,
+      "37": true,
+      "38": true,
+      "39": true,
+      "40": true,
+      "41": true,
+      "42": true
     }
   }
 }
