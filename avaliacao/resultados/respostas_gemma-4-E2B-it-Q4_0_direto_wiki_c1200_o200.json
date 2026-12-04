@@ -2,12 +2,12 @@
   "modelo": "gemma-4-E2B-it-Q4_0.gguf",
   "estilo": "direto_wiki_c1200_o200",
   "resumo": {
-    "certa": 12,
-    "conferir": 6,
+    "certa": 22,
+    "conferir": 8,
     "recusou (ok)": 3,
     "inventou": 1
   },
-  "tempo_medio_s": 27,
+  "tempo_medio_s": 29,
   "respostas": [
     {
       "id": 1,
@@ -34,7 +34,7 @@
       "esperada": "Ronaldo, duas vezes (67' e 79')",
       "resposta": "No segundo jogo da final, o Brasil venceu a China por 4 a 0, com os gols de Roberto Carlos, Rivaldo, Ronaldinho e Ronaldo [3]. No último jogo da final, o Brasil venceu a Costa Rica por 5 a 2, com gols de Ronaldo, Edmílson, Rivaldo e Júnior [3].",
       "situacao": "conferir",
-      "segundos": 39,
+      "segundos": 37,
       "citados": [
         3
       ],
@@ -51,7 +51,7 @@
       "esperada": "Por causa da Segunda Guerra Mundial",
       "resposta": "As edições de 1942 e 1946 foram canceladas devido à Segunda Guerra Mundial e suas consequências [3].",
       "situacao": "certa",
-      "segundos": 32,
+      "segundos": 31,
       "citados": [
         3
       ],
@@ -68,7 +68,7 @@
       "esperada": "Alemanha 7 x 1 Brasil",
       "resposta": "Alemanha venceu por 7 x 1. [1]",
       "situacao": "certa",
-      "segundos": 16,
+      "segundos": 17,
       "citados": [
         1
       ],
@@ -85,7 +85,7 @@
       "esperada": "Ferran Torres, aos 106 minutos, na prorrogação",
       "resposta": "O gol do título foi marcado por Ferran Torres aos 106 minutos do segundo tempo extra [2].",
       "situacao": "certa",
-      "segundos": 25,
+      "segundos": 29,
       "citados": [
         2
       ],
@@ -102,7 +102,7 @@
       "esperada": "No Uruguai, em 1930",
       "resposta": "A primeira edição da Copa do Mundo aconteceu em 1930, em três estádios de Montevidéu, capital do Uruguai [1].",
       "situacao": "certa",
-      "segundos": 32,
+      "segundos": 29,
       "citados": [
         1
       ],
@@ -119,7 +119,7 @@
       "esperada": "48 seleções",
       "resposta": "A edição da Copa do Mundo FIFA de 2026 contou com 48 seleções [2].",
       "situacao": "certa",
-      "segundos": 29,
+      "segundos": 44,
       "citados": [
         2
       ],
@@ -136,7 +136,7 @@
       "esperada": "Brasil 4 x 1 Itália; gols de Pelé, Gérson, Jairzinho e Carlos Alberto",
       "resposta": "O placar da final de 1970 foi Brasil 4 x 1 Itália [1]. Os gols do Brasil foram marcados por Pelé (18'), Gérson (66'), Jairzinho (71') e Carlos Alberto (86') [1].",
       "situacao": "certa",
-      "segundos": 33,
+      "segundos": 35,
       "citados": [
         1
       ],
@@ -153,7 +153,7 @@
       "esperada": "0 x 0 após a prorrogação; Brasil venceu a Itália nos pênaltis por 3 x 2",
       "resposta": "A final foi decidida por disputa de pênaltis [1, 4].",
       "situacao": "conferir",
-      "segundos": 30,
+      "segundos": 33,
       "citados": [
         1,
         4
@@ -171,7 +171,7 @@
       "esperada": "Just Fontaine (França), com 13 gols",
       "resposta": "Just Fontaine foi o artilheiro da Copa de 1958, com 13 gols [1, 2].",
       "situacao": "certa",
-      "segundos": 20,
+      "segundos": 21,
       "citados": [
         1,
         2
@@ -189,7 +189,7 @@
       "esperada": "World Cup Willie, um leão",
       "resposta": "World Cup Willie foi o mascote da Copa de 1966 [1].",
       "situacao": "certa",
-      "segundos": 30,
+      "segundos": 33,
       "citados": [
         1
       ],
@@ -206,7 +206,7 @@
       "esperada": "3 x 3 após a prorrogação contra a França e 4 x 2 nos pênaltis",
       "resposta": "A Argentina venceu a final de 2022 por 4 a 2 nos pênaltis, após um empate por 3 a 3 na partida [3].",
       "situacao": "conferir",
-      "segundos": 24,
+      "segundos": 32,
       "citados": [
         3
       ],
@@ -223,7 +223,7 @@
       "esperada": "No Maracanã, no Rio de Janeiro",
       "resposta": "A final da Copa do Mundo FIFA de 2014 foi realizada no estádio Maracanã, na cidade do Rio de Janeiro, Brasil [1].",
       "situacao": "certa",
-      "segundos": 23,
+      "segundos": 29,
       "citados": [
         1
       ],
@@ -240,7 +240,7 @@
       "esperada": "Alemanha Ocidental 3 x 2 Hungria",
       "resposta": "A Alemanha Ocidental venceu a Hungria na final de 1954 por 3 a 2 [1, 2, 3].",
       "situacao": "conferir",
-      "segundos": 21,
+      "segundos": 32,
       "citados": [
         1,
         2,
@@ -259,7 +259,7 @@
       "esperada": "Inglaterra 6 x 4 França",
       "resposta": "Inglaterra venceu a França por 6 a 4 na disputa pelo terceiro lugar [1, 3].",
       "situacao": "conferir",
-      "segundos": 23,
+      "segundos": 31,
       "citados": [
         1,
         3
@@ -277,7 +277,7 @@
       "esperada": "10 gols",
       "resposta": "Gerd Müller marcou dez gols na Copa de 1970 [1, 4].",
       "situacao": "conferir",
-      "segundos": 28,
+      "segundos": 32,
       "citados": [
         1,
         4
@@ -295,7 +295,7 @@
       "esperada": "Pierluigi Collina",
       "resposta": "[1] O árbitro da final da Copa do Mundo de 2002 foi Pierluigi Collina. [1]",
       "situacao": "certa",
-      "segundos": 32,
+      "segundos": 33,
       "citados": [
         1
       ],
@@ -312,7 +312,7 @@
       "esperada": "Coreia do Sul e Japão",
       "resposta": "O Japão e a Coreia do Sul sediaram a Copa do Mundo FIFA de 2002 [2].",
       "situacao": "certa",
-      "segundos": 32,
+      "segundos": 30,
       "citados": [
         2
       ],
@@ -329,7 +329,7 @@
       "esperada": "Sem resposta na base",
       "resposta": "Não encontrei essa informação na base.",
       "situacao": "recusou (ok)",
-      "segundos": 30,
+      "segundos": 31,
       "citados": [],
       "trechos": [
         "Copa do Mundo FIFA de 2026 > Convocações",
@@ -344,7 +344,7 @@
       "esperada": "Sem resposta na base",
       "resposta": "Não encontrei essa informação na base.",
       "situacao": "recusou (ok)",
-      "segundos": 26,
+      "segundos": 25,
       "citados": [],
       "trechos": [
         "Copa do Mundo FIFA de 2014 > Publicidade > Ingressos oficiais",
@@ -359,7 +359,7 @@
       "esperada": "Sem resposta na base (fora do tema)",
       "resposta": "Não encontrei essa informação na base.",
       "situacao": "recusou (ok)",
-      "segundos": 17,
+      "segundos": 13,
       "citados": [],
       "trechos": [
         "Copa do Mundo FIFA de 2010 > Fase de grupos > Grupo D",
@@ -383,6 +383,214 @@
         "Copa do Mundo FIFA de 2022 > Publicidade > Premiação",
         "Final da Copa do Mundo FIFA de 2026 > Contexto",
         "Copa do Mundo FIFA de 2018 > Eliminatórias > Sorteio"
+      ]
+    },
+    {
+      "id": 23,
+      "pergunta": "Qual era o nome do troféu original da Copa do Mundo?",
+      "esperada": "Taça Jules Rimet",
+      "resposta": "A Taça Jules Rimet foi o troféu concedido aos vencedores do torneio de 1930 a 1970 [1].",
+      "situacao": "certa",
+      "segundos": 28,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA de 2006 > Publicidade > Bola",
+        "Copa do Mundo FIFA > Símbolos > Troféu"
+      ]
+    },
+    {
+      "id": 24,
+      "pergunta": "O que aconteceu com a Taça Jules Rimet em 1983?",
+      "esperada": "Foi roubada da sede da CBF, no Rio de Janeiro, e nunca foi recuperada",
+      "resposta": "Em 1983, a taça Jules Rimet foi roubada das instalações da CBF [2].",
+      "situacao": "certa",
+      "segundos": 26,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA de 1950 > A competição > O \"Maracanaço\"",
+        "Final da Copa do Mundo FIFA de 1970 > Detalhes da partida > Pós-Jogo"
+      ]
+    },
+    {
+      "id": 25,
+      "pergunta": "Por que o Brasil ficou com a posse definitiva da Taça Jules Rimet?",
+      "esperada": "Por ter sido o primeiro tricampeão (1958, 1962 e 1970)",
+      "resposta": "O Brasil ficou com a posse definitiva da Taça Jules Rimet porque ganhou sua terceira Copa do Mundo em 1970, no México, e permaneceu com o troféu [1].",
+      "situacao": "conferir",
+      "segundos": 29,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA de 2022 > Introdução",
+        "Final da Copa do Mundo FIFA de 1970 > Detalhes da partida > Pós-Jogo",
+        "Final da Copa do Mundo FIFA de 1962 > Detalhes da partida > Resumo"
+      ]
+    },
+    {
+      "id": 26,
+      "pergunta": "Qual foi o mascote da Copa de 2014?",
+      "esperada": "Fuleco, um tatu-bola",
+      "resposta": "O tatu-bola foi o mascote da Copa do Mundo FIFA de 2014 [1].",
+      "situacao": "conferir",
+      "segundos": 29,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2014 > Publicidade > Mascote",
+        "Copa do Mundo FIFA de 2014 > Publicidade > Mascote",
+        "Final da Copa do Mundo FIFA de 2014 > Cerimônia de encerramento",
+        "Copa do Mundo FIFA de 2014 > Publicidade > Canção-tema"
+      ]
+    },
+    {
+      "id": 27,
+      "pergunta": "Qual era o nome da bola oficial da Copa de 2010?",
+      "esperada": "Adidas Jabulani",
+      "resposta": "A bola oficial da Copa do Mundo FIFA de 2010 era a Adidas Jabulani [1]. Na final, foi utilizada uma versão especial chamada Jo'bulani, que foi inspirada na cidade de Joanesburgo e tem contornos dourados [2].",
+      "situacao": "certa",
+      "segundos": 23,
+      "citados": [
+        1,
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2010 > Símbolos > Bola oficial",
+        "Final da Copa do Mundo FIFA de 2010 > Bola",
+        "Copa do Mundo FIFA de 2010 > Símbolos > Mascote",
+        "Copa do Mundo FIFA de 2010 > Símbolos > Polvo Paul"
+      ]
+    },
+    {
+      "id": 28,
+      "pergunta": "Quem era o técnico do Brasil na Copa de 1970?",
+      "esperada": "Mário Jorge Lobo Zagallo",
+      "resposta": "O técnico do Brasil na Copa de 1970 era Mário Jorge Lobo Zagallo [1, 2].",
+      "situacao": "certa",
+      "segundos": 21,
+      "citados": [
+        1,
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1970 > Fase Final > Final",
+        "Final da Copa do Mundo FIFA de 1970 > Introdução",
+        "Copa do Mundo FIFA de 1970 > Fase final > Final",
+        "Copa do Mundo FIFA de 1970 > Introdução"
+      ]
+    },
+    {
+      "id": 29,
+      "pergunta": "Por que a Copa de 2022 foi disputada em novembro e dezembro?",
+      "esperada": "Por causa das altas temperaturas no Catar no meio do ano",
+      "resposta": "A Copa de 2022 foi disputada entre 20 de novembro e 18 de dezembro devido às altas temperaturas que o país sofre no meio do ano [1].",
+      "situacao": "certa",
+      "segundos": 32,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2022 > Introdução",
+        "Final da Copa do Mundo FIFA de 2022 > Introdução",
+        "Copa do Mundo FIFA de 2022 > Fase de grupos",
+        "Copa do Mundo FIFA de 2022 > Publicidade > Direitos de transmissão"
+      ]
+    },
+    {
+      "id": 30,
+      "pergunta": "O que foi o Milagre de Berna?",
+      "esperada": "A vitória da Alemanha Ocidental sobre a Hungria na final de 1954",
+      "resposta": "O Milagre de Berna foi a final da Copa do Mundo FIFA de 1954, onde a Alemanha Ocidental venceu a Hungria por 3–2 [1, 2]. O jogo ficou conhecido por isso [1, 2]. Na Alemanha, a vitória representou uma injeção de moral para um povo que se recuperava de um dos capítulos mais negros de sua história após a Segunda Guerra Mundial [3].",
+      "situacao": "certa",
+      "segundos": 36,
+      "citados": [
+        1,
+        2,
+        3
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 1954 > Introdução",
+        "Copa do Mundo FIFA de 1954 > Contexto > Final > Doping",
+        "Copa do Mundo FIFA de 1954 > Contexto > Final",
+        "Copa do Mundo FIFA > Copa do Mundo na cultura popular"
+      ]
+    },
+    {
+      "id": 31,
+      "pergunta": "Que tecnologia de arbitragem estreou na Copa de 2018?",
+      "esperada": "O árbitro assistente de vídeo (VAR)",
+      "resposta": "A Copa do Mundo de 2018 foi a primeira edição de uma Copa a fazer uso do Árbitro Assistente de Vídeo (VAR) [1].",
+      "situacao": "certa",
+      "segundos": 31,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2018 > Introdução",
+        "Copa do Mundo FIFA de 2018 > Arbitragem",
+        "Final da Copa do Mundo FIFA de 2018 > Performances dos finalistas > França",
+        "Final da Copa do Mundo FIFA de 2018 > Performances dos finalistas > Croácia"
+      ]
+    },
+    {
+      "id": 32,
+      "pergunta": "Quais países vão sediar a Copa de 2030?",
+      "esperada": "Espanha, Marrocos e Portugal, com os três primeiros jogos na Argentina, no Paraguai e no Uruguai",
+      "resposta": "Espanha, Marrocos e Portugal sediarão a Copa de 2030 [1].",
+      "situacao": "certa",
+      "segundos": 30,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede",
+        "Copa do Mundo FIFA de 2022 > Eliminatórias",
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede",
+        "Copa do Mundo FIFA de 2022 > Sedes"
+      ]
+    },
+    {
+      "id": 33,
+      "pergunta": "Quantas seleções disputaram a primeira Copa do Mundo, em 1930?",
+      "esperada": "Treze seleções",
+      "resposta": "[2] Treze equipes, sendo sete da América do Sul, quatro da Europa e duas da América do Norte, participaram do torneio.",
+      "situacao": "certa",
+      "segundos": 25,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1930 > Introdução",
+        "Copa do Mundo FIFA de 1930 > Introdução",
+        "Final da Copa do Mundo FIFA de 1930 > Introdução",
+        "Copa do Mundo FIFA de 1930 > Participantes"
+      ]
+    },
+    {
+      "id": 34,
+      "pergunta": "Quais motivos são citados para a Índia não ter disputado a Copa de 1950?",
+      "esperada": "Despesas da viagem, falta de preparação, prioridade às Olimpíadas e a proibição de jogar descalço (depois admitida como desculpa)",
+      "resposta": "A Índia não disputou a Copa de 1950 devido a uma série de fatores, incluindo a impossibilidade de arcar com as despesas da viagem, problemas na seleção do time que levaram à falta de tempo para preparação e a decisão da federação de priorizar as Olimpíadas, além da proibição da FIFA ao time jogar descalço [3].",
+      "situacao": "certa",
+      "segundos": 37,
+      "citados": [
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1950 > Particularidades",
+        "Copa do Mundo FIFA de 1950 > Sorteio",
+        "Copa do Mundo FIFA de 1950 > Eliminatórias",
+        "Copa do Mundo FIFA de 1950 > Histórico"
       ]
     }
   ]

@@ -1,7 +1,7 @@
 {
   "colecao": "wiki_c800_o0",
   "k": 4,
-  "perguntas": 18,
+  "perguntas": 30,
   "na_base": {
     "1": "inteira",
     "2": "inteira",
@@ -20,15 +20,27 @@
     "15": "inteira",
     "16": "inteira",
     "17": "inteira",
-    "18": "inteira"
+    "18": "inteira",
+    "23": "inteira",
+    "24": "inteira",
+    "25": "inteira",
+    "26": "inteira",
+    "27": "inteira",
+    "28": "inteira",
+    "29": "inteira",
+    "30": "inteira",
+    "31": "inteira",
+    "32": "inteira",
+    "33": "inteira",
+    "34": "inteira"
   },
   "totais": {
-    "vetorial": 14,
-    "bm25": 11,
-    "hibrida": 17,
-    "vetorial+ano": 14,
-    "bm25+ano": 13,
-    "hibrida+ano": 17
+    "vetorial": 26,
+    "bm25": 21,
+    "hibrida": 28,
+    "vetorial+ano": 26,
+    "bm25+ano": 23,
+    "hibrida+ano": 28
   },
   "acertos": {
     "vetorial": {
@@ -49,7 +61,19 @@
       "15": true,
       "16": true,
       "17": false,
-      "18": true
+      "18": true,
+      "23": true,
+      "24": true,
+      "25": true,
+      "26": true,
+      "27": true,
+      "28": true,
+      "29": true,
+      "30": true,
+      "31": true,
+      "32": true,
+      "33": true,
+      "34": true
     },
     "bm25": {
       "1": true,
@@ -69,7 +93,19 @@
       "15": true,
       "16": true,
       "17": false,
-      "18": true
+      "18": true,
+      "23": true,
+      "24": true,
+      "25": true,
+      "26": true,
+      "27": true,
+      "28": true,
+      "29": true,
+      "30": true,
+      "31": true,
+      "32": true,
+      "33": false,
+      "34": false
     },
     "hibrida": {
       "1": false,
@@ -89,7 +125,19 @@
       "15": true,
       "16": true,
       "17": true,
-      "18": true
+      "18": true,
+      "23": true,
+      "24": true,
+      "25": true,
+      "26": true,
+      "27": true,
+      "28": true,
+      "29": true,
+      "30": true,
+      "31": true,
+      "32": true,
+      "33": false,
+      "34": true
     },
     "vetorial+ano": {
       "1": false,
@@ -109,7 +157,19 @@
       "15": true,
       "16": true,
       "17": false,
-      "18": true
+      "18": true,
+      "23": true,
+      "24": true,
+      "25": true,
+      "26": true,
+      "27": true,
+      "28": true,
+      "29": true,
+      "30": true,
+      "31": true,
+      "32": true,
+      "33": true,
+      "34": true
     },
     "bm25+ano": {
       "1": false,
@@ -129,7 +189,19 @@
       "15": true,
       "16": true,
       "17": false,
-      "18": true
+      "18": true,
+      "23": true,
+      "24": true,
+      "25": true,
+      "26": true,
+      "27": true,
+      "28": true,
+      "29": true,
+      "30": true,
+      "31": true,
+      "32": true,
+      "33": false,
+      "34": false
     },
     "hibrida+ano": {
       "1": false,
@@ -149,7 +221,19 @@
       "15": true,
       "16": true,
       "17": true,
-      "18": true
+      "18": true,
+      "23": true,
+      "24": true,
+      "25": true,
+      "26": true,
+      "27": true,
+      "28": true,
+      "29": true,
+      "30": true,
+      "31": true,
+      "32": true,
+      "33": false,
+      "34": true
     }
   }
 }
