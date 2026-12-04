@@ -37,15 +37,21 @@ class Recuperador(BaseRetriever):
     filtrar_ano: bool = True
     k: int = 4
     candidatos: int = 20  # quantos de cada lista entram na fusao
+    reranker: Any = None  # CrossEncoder opcional que reordena os candidatos da busca hibrida
+    candidatos_rerank: int = 12  # quantos candidatos o reranker le antes de escolher os k
 
     @classmethod
-    def criar(cls, colecao=COLECAO_PADRAO, **opcoes):
+    def criar(cls, colecao=COLECAO_PADRAO, modelo_reranker=None, **opcoes):
         indice = abrir_indice(colecao, criar_embeddings())
         base = indice.get(include=["documents", "metadatas"])
         documentos = [Document(page_content=t, metadata=m, id=i)
                       for i, t, m in zip(base["ids"], base["documents"], base["metadatas"])]
         bm25 = BM25Okapi([tokens(d.page_content) for d in documentos])
-        return cls(indice=indice, documentos=documentos, bm25=bm25, **opcoes)
+        reranker = None
+        if modelo_reranker:
+            from sentence_transformers import CrossEncoder
+            reranker = CrossEncoder(modelo_reranker, max_length=512)
+        return cls(indice=indice, documentos=documentos, bm25=bm25, reranker=reranker, **opcoes)
 
     def _vetorial(self, pergunta, anos):
         filtro = {"ano": {"$in": sorted(anos)}} if anos else None
@@ -70,5 +76,12 @@ class Recuperador(BaseRetriever):
             for posicao, doc in enumerate(lista, 1):
                 notas[doc.page_content] = notas.get(doc.page_content, 0) + 1 / (RRF_K + posicao)
                 por_texto[doc.page_content] = doc
-        melhores = sorted(notas, key=lambda t: -notas[t])[:self.k]
-        return [por_texto[t] for t in melhores]
+        ordem = sorted(notas, key=lambda t: -notas[t])
+        if self.reranker is None:
+            return [por_texto[t] for t in ordem[:self.k]]
+        # Reranker: le cada par (pergunta, trecho) junto e da uma nota de relevancia.
+        # E mais preciso que comparar vetores, mas caro: por isso so nos melhores candidatos.
+        candidatos = ordem[:self.candidatos_rerank]
+        relevancia = self.reranker.predict([(query, t) for t in candidatos])
+        reordenados = sorted(zip(candidatos, relevancia), key=lambda par: -par[1])
+        return [por_texto[t] for t, _ in reordenados[:self.k]]

@@ -75,12 +75,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mostrar-trechos", action="store_true")
     parser.add_argument("--pensar", action="store_true", help="liga o modo de pensamento do modelo")
+    parser.add_argument("--reranker", help="modelo CrossEncoder do Hugging Face")
+    parser.add_argument("-k", type=int, default=4, help="quantos trechos vao para o modelo")
     parser.add_argument("--modelo", default=MODELO.name, help="arquivo .gguf dentro de modelos/")
     args = parser.parse_args()
 
     print("Carregando a busca e o modelo...")
     with servidor_llm(MODELO.parent / args.modelo, pensar=args.pensar) as url:
-        agente = Agente(url, pensar=args.pensar)
+        recuperador = Recuperador.criar(modelo_reranker=args.reranker, k=args.k)
+        agente = Agente(url, recuperador=recuperador, pensar=args.pensar)
         print("Pronto. Texto da Wikipédia (CC BY-SA 4.0). Enter vazio para sair.")
         while True:
             pergunta = input("\nPergunta: ").strip()

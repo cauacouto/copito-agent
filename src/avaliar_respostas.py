@@ -3,7 +3,7 @@
 Conferencia automatica (rigida; "conferir" pede leitura humana):
   com resposta: "certa" se a resposta contem os fatos; "recusou" se disse que nao encontrou.
   sem resposta: "recusou (ok)" se disse que nao encontrou; senao "inventou".
-Uso: python src/avaliar_respostas.py [--ids 1 2 3] [--modelo arquivo.gguf] [--pensar] [--colecao wiki_c1200_o200]
+Uso: python src/avaliar_respostas.py [--ids 1 2 3] [--modelo arquivo.gguf] [--pensar] [--colecao wiki_c1200_o200] [--reranker modelo] [-k 4]
 """
 import argparse
 import json
@@ -32,9 +32,13 @@ def main():
     parser.add_argument("--modelo", default=MODELO.name, help="arquivo .gguf dentro de modelos/")
     parser.add_argument("--pensar", action="store_true", help="liga o modo de pensamento do modelo")
     parser.add_argument("--colecao", default=COLECAO_PADRAO)
+    parser.add_argument("--reranker", help="modelo CrossEncoder do Hugging Face")
+    parser.add_argument("-k", type=int, default=4, help="quantos trechos vao para o modelo")
     args = parser.parse_args()
     modelo = MODELO.parent / args.modelo
-    nome = ("pensando" if args.pensar else "direto") + f"_{args.colecao}"
+    nome = ("pensando" if args.pensar else "direto") + f"_{args.colecao}_k{args.k}"
+    if args.reranker:
+        nome += f"_rerank-{args.reranker.split('/')[-1]}"
     print(f"modelo: {modelo.name}, estilo: {nome}", flush=True)
 
     perguntas = json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
@@ -42,7 +46,8 @@ def main():
         perguntas = [p for p in perguntas if p["id"] in args.ids]
     resultados = []
     with servidor_llm(modelo, pensar=args.pensar) as url:
-        agente = Agente(url, recuperador=Recuperador.criar(args.colecao), pensar=args.pensar)
+        recuperador = Recuperador.criar(args.colecao, modelo_reranker=args.reranker, k=args.k)
+        agente = Agente(url, recuperador=recuperador, pensar=args.pensar)
         for p in perguntas:
             inicio = time.time()
             r = agente.responder(p["pergunta"])

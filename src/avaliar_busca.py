@@ -5,9 +5,10 @@ aparecer juntos (basta uma alternativa de cada grupo). O script responde:
   1. Na base inteira, a resposta esta INTEIRA em um chunk, QUEBRADA entre dois
      chunks vizinhos, ou AUSENTE/espalhada?
   2. Para cada modo de busca, algum dos k chunks recuperados tem a resposta inteira?
-Uso: python src/avaliar_busca.py [--colecao wiki_c1200_o200] [-k 4]
+Uso: python src/avaliar_busca.py [--colecao wiki_c1200_o200] [-k 4] [--reranker modelo]
 """
 import argparse
+import time
 import json
 import re
 import unicodedata
@@ -44,11 +45,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--colecao", default=COLECAO_PADRAO)
     parser.add_argument("-k", type=int, default=4)
+    parser.add_argument("--reranker", help="modelo CrossEncoder do Hugging Face")
     args = parser.parse_args()
 
     perguntas = [p for p in json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
                  if p["fatos"]]
-    recuperador = Recuperador.criar(args.colecao, k=args.k)
+    recuperador = Recuperador.criar(args.colecao, modelo_reranker=args.reranker, k=args.k)
+    reranker, recuperador.reranker = recuperador.reranker, None
+    configuracoes = CONFIGURACOES + ([("hibrida", True, "rerank")] if reranker else [])
 
     docs = sorted(recuperador.documentos, key=lambda d: int(d.id))
     textos = [normalizar(d.page_content) for d in docs]
@@ -57,14 +61,20 @@ def main():
                 == (docs[i + 1].metadata["fonte"], docs[i + 1].metadata["secao"])]
     na_base = {p["id"]: situacao_na_base(textos, vizinhos, p["fatos"]) for p in perguntas}
 
-    nomes = [f"{m}{'+ano' if f else ''}" for m, f in CONFIGURACOES]
-    acertos = {}
-    for (modo, filtrar), nome in zip(CONFIGURACOES, nomes):
-        recuperador.modo, recuperador.filtrar_ano = modo, filtrar
-        acertos[nome] = {}
+    nomes = [f"{c[0]}{'+ano' if c[1] else ''}{'+rerank' if len(c) > 2 else ''}" for c in configuracoes]
+    acertos, posicoes, tempos = {}, {}, {}
+    for config, nome in zip(configuracoes, nomes):
+        recuperador.modo, recuperador.filtrar_ano = config[0], config[1]
+        recuperador.reranker = reranker if len(config) > 2 else None
+        acertos[nome], posicoes[nome] = {}, []
+        inicio = time.time()
         for p in perguntas:
             achados = [normalizar(d.page_content) for d in recuperador.invoke(p["pergunta"])]
-            acertos[nome][p["id"]] = any(contem(t, p["fatos"]) for t in achados)
+            certos = [i for i, t in enumerate(achados, 1) if contem(t, p["fatos"])]
+            acertos[nome][p["id"]] = bool(certos)
+            if certos:
+                posicoes[nome].append(certos[0])
+        tempos[nome] = (time.time() - inicio) / len(perguntas)
 
     print(f"colecao {args.colecao}, k={args.k}  (x = resposta inteira entre os {args.k} primeiros)\n")
     print(f"{'id':>3} {'na base':8} " + " ".join(f"{n:>13}" for n in nomes))
@@ -74,11 +84,16 @@ def main():
     totais = {n: sum(acertos[n].values()) for n in nomes}
     print(f"{'total':12} " + " ".join(f"{f'{t}/{len(perguntas)}':>13}" for t in totais.values()))
     print(f"{'%':12} " + " ".join(f"{f'{100 * t // len(perguntas)}%':>13}" for t in totais.values()))
+    # Posicao media do primeiro trecho certo (1 = sempre no topo) e tempo de busca por pergunta.
+    print(f"{'posicao':12} " + " ".join(f"{sum(p) / max(len(p), 1):>13.2f}" for p in posicoes.values()))
+    print(f"{'s/pergunta':12} " + " ".join(f"{t:>13.2f}" for t in tempos.values()))
 
-    saida = PASTA_AVALIACAO / "resultados" / f"{args.colecao}_k{args.k}.json"
+    sufixo = f"_rerank-{args.reranker.split('/')[-1]}" if args.reranker else ""
+    saida = PASTA_AVALIACAO / "resultados" / f"{args.colecao}_k{args.k}{sufixo}.json"
     saida.parent.mkdir(exist_ok=True)
     saida.write_text(json.dumps({"colecao": args.colecao, "k": args.k, "perguntas": len(perguntas),
-                                 "na_base": na_base, "totais": totais, "acertos": acertos},
+                                 "na_base": na_base, "totais": totais, "acertos": acertos,
+                                 "posicao_media": {n: sum(p) / max(len(p), 1) for n, p in posicoes.items()}},
                                 ensure_ascii=False, indent=2), encoding="utf-8")
 
 
