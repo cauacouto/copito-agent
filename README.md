@@ -40,3 +40,12 @@ O texto puro nao traz tabelas nem quadros de partida. Por isso:
 Jogos completados por tabela resumida (1930 e parte de 2014) nao tem autores dos gols.
 
 Alguns quadros da propria Wikipedia listam menos gols que o placar (casos em 1970, 2006 e 2026).
+
+## Indice e busca
+
+```powershell
+.\.venv\Scripts\python.exe src\indexar.py --tamanho 800 --overlap 150   # cria a colecao wiki_c800_o150 em indice/
+.\.venv\Scripts\python.exe src\buscar.py "Quem venceu a Copa de 1950?"    # mostra os 4 chunks mais proximos
+```
+
+Primeira indexacao: 1361 chunks de artigos e 1068 de partidas, em 546 s.

@@ -4,3 +4,4 @@ ferramentas/
 __pycache__/
 *.log
 dados/html/
+indice/

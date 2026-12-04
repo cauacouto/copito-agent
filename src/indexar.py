@@ -1,0 +1,122 @@
+"""Corta os textos em chunks, gera os embeddings e grava tudo no Chroma.
+
+Uso: python src/indexar.py [--tamanho 800] [--overlap 150]
+Cada combinacao de tamanho e overlap vira uma colecao separada, para comparar.
+"""
+import argparse
+import json
+import re
+import time
+
+from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+from comum import PASTA_DADOS, abrir_indice, criar_embeddings, nome_colecao
+
+TITULO_SECAO = re.compile(r"^(={2,6})\s*(.*?)\s*\1\s*$", re.M)
+IGNORAR = re.compile(r"^(Refer[eê]ncias|Notas|Notas e refer[eê]ncias|Liga[cç][oõ]es externas|"
+                     r"Ver tamb[eé]m|Bibliografia|Leitura adicional)$", re.I)
+MINIMO_CARACTERES = 40
+
+
+def secoes(texto):
+    """Gera (caminho, corpo) de cada secao. A introducao tem caminho vazio."""
+    partes = TITULO_SECAO.split(texto)
+    yield [], partes[0]
+    caminho = []
+    for marca, titulo, corpo in zip(partes[1::3], partes[2::3], partes[3::3]):
+        nivel = len(marca) - 2  # "==" e nivel 0, "===" e nivel 1...
+        caminho = caminho[:nivel] + [titulo]
+        yield caminho, corpo
+
+
+def ano_de(chave):
+    achado = re.search(r"\d{4}", chave)
+    return int(achado[0]) if achado else 0
+
+
+def documentos_dos_artigos(divisor):
+    documentos = []
+    for arquivo in sorted((PASTA_DADOS / "artigos").glob("*.json")):
+        artigo = json.loads(arquivo.read_text(encoding="utf-8"))
+        for caminho, corpo in secoes(artigo["texto"]):
+            corpo = corpo.strip()
+            if any(IGNORAR.match(t) for t in caminho) or len(corpo) < MINIMO_CARACTERES:
+                continue
+            secao = " > ".join(caminho) or "Introdução"
+            # O cabecalho vai junto do texto: um chunk solto ("Pele cabeceou...")
+            # nao diz de que Copa esta falando.
+            cabecalho = f"{artigo['titulo']} > {secao}"
+            for pedaco in divisor.split_text(corpo):
+                documentos.append(Document(
+                    page_content=f"{cabecalho}\n{pedaco}",
+                    metadata={"tipo": "artigo", "fonte": artigo["titulo"], "secao": secao,
+                              "ano": ano_de(artigo["chave"]), "url": artigo["url"]},
+                ))
+    return documentos
+
+
+def documentos_das_partidas():
+    """Cada jogo ja e uma frase curta e completa: vira um chunk sozinho."""
+    documentos = []
+    for arquivo in sorted((PASTA_DADOS / "partidas").glob("*.json")):
+        copa = json.loads(arquivo.read_text(encoding="utf-8"))
+        for partida in copa["partidas"]:
+            documentos.append(Document(
+                page_content=partida["frase"],
+                metadata={"tipo": "partida", "fonte": copa["titulo"], "secao": partida["fase"],
+                          "ano": copa["ano"], "url": copa["url"]},
+            ))
+    return documentos
+
+
+def mostrar_overlap(documentos):
+    """Exibe dois chunks seguidos da mesma secao para ver a parte repetida."""
+    for anterior, atual in zip(documentos, documentos[1:]):
+        if anterior.metadata["secao"] == atual.metadata["secao"] and anterior.metadata["fonte"] == atual.metadata["fonte"]:
+            fim = anterior.page_content.split("\n", 1)[1]
+            inicio = atual.page_content.split("\n", 1)[1]
+            comum = next((fim[i:] for i in range(len(fim)) if inicio.startswith(fim[i:]) and len(fim) - i > 20), "")
+            print(f"\nExemplo de overlap ({anterior.metadata['fonte']} > {anterior.metadata['secao']}):")
+            print(f"  fim do chunk 1:    ...{fim[-200:]}")
+            print(f"  inicio do chunk 2: {inicio[:200]}...")
+            print(f"  trecho repetido: {len(comum)} caracteres")
+            return
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tamanho", type=int, default=800)
+    parser.add_argument("--overlap", type=int, default=150)
+    args = parser.parse_args()
+
+    divisor = RecursiveCharacterTextSplitter(
+        chunk_size=args.tamanho,
+        chunk_overlap=args.overlap,
+        # Tenta cortar primeiro entre paragrafos, depois entre linhas, depois entre frases.
+        separators=["\n\n", "\n", ". ", " ", ""],
+        keep_separator="end",
+    )
+    artigos = documentos_dos_artigos(divisor)
+    partidas = documentos_das_partidas()
+    documentos = artigos + partidas
+
+    tamanhos = sorted(len(d.page_content) for d in artigos)
+    print(f"chunks de artigos: {len(artigos)} (tamanho medio {sum(tamanhos) // len(tamanhos)}, "
+          f"menor {tamanhos[0]}, maior {tamanhos[-1]} caracteres, com cabecalho)")
+    print(f"chunks de partidas: {len(partidas)}")
+    mostrar_overlap(artigos)
+
+    colecao = nome_colecao(args.tamanho, args.overlap)
+    print(f"\ngerando embeddings para a colecao {colecao}...")
+    inicio = time.time()
+    embeddings = criar_embeddings(mostrar_progresso=True)
+    indice = abrir_indice(colecao, embeddings)
+    indice.delete_collection()  # recomeca do zero ao reindexar
+    indice = abrir_indice(colecao, embeddings)
+    indice.add_documents(documentos, ids=[str(i) for i in range(len(documentos))])
+    print(f"{len(documentos)} chunks indexados em {time.time() - inicio:.0f} s")
+
+
+if __name__ == "__main__":
+    main()
