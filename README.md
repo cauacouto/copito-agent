@@ -55,3 +55,5 @@ Primeira indexacao: 1361 chunks de artigos e 1068 de partidas, em 546 s.
 `avaliacao/perguntas.json` tem 22 perguntas (18 com resposta e 4 sem). `src\avaliar_busca.py` mede se a resposta inteira aparece entre os k chunks recuperados e se ela esta quebrada entre chunks vizinhos. Resultados em `avaliacao/resultados/`.
 
 Primeira medicao (wiki_c800_o150, k=4): 14 de 18 (77%); nenhuma resposta quebrada entre chunks.
+
+Comparacao de modos (wiki_c800_o150, k=4): vetorial 77%, BM25 66%, hibrida 94%; com filtro por ano: 77%, 83% e 94%. Padrao adotado em `src\recuperar.py`: hibrida com filtro por ano.

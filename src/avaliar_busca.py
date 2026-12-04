@@ -4,7 +4,7 @@ Para cada pergunta com resposta, os "fatos" sao grupos de trechos que precisam
 aparecer juntos (basta uma alternativa de cada grupo). O script responde:
   1. Na base inteira, a resposta esta INTEIRA em um chunk, QUEBRADA entre dois
      chunks vizinhos, ou AUSENTE/espalhada?
-  2. Entre os k chunks recuperados, algum tem a resposta inteira?
+  2. Para cada modo de busca, algum dos k chunks recuperados tem a resposta inteira?
 Uso: python src/avaliar_busca.py [--colecao wiki_c800_o150] [-k 4]
 """
 import argparse
@@ -12,9 +12,12 @@ import json
 import re
 import unicodedata
 
-from comum import RAIZ, abrir_indice, criar_embeddings, nome_colecao
+from comum import RAIZ, nome_colecao
+from recuperar import Recuperador
 
 PASTA_AVALIACAO = RAIZ / "avaliacao"
+CONFIGURACOES = [("vetorial", False), ("bm25", False), ("hibrida", False),
+                 ("vetorial", True), ("bm25", True), ("hibrida", True)]
 
 
 def normalizar(texto):
@@ -37,67 +40,45 @@ def situacao_na_base(textos, vizinhos, fatos):
     return "ausente"
 
 
-def cortes_no_meio(documentos, metadados):
-    """Chunks de artigo cujo texto termina sem pontuacao final (frase cortada)."""
-    corpos = [d.split("\n", 1)[-1].rstrip() for d, m in zip(documentos, metadados) if m["tipo"] == "artigo"]
-    cortados = [c for c in corpos if c and c[-1] not in '.!?:;)"»”']
-    return len(cortados), len(corpos), cortados[:2]
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--colecao", default=nome_colecao(800, 150))
     parser.add_argument("-k", type=int, default=4)
     args = parser.parse_args()
 
-    perguntas = json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
-    indice = abrir_indice(args.colecao, criar_embeddings())
-    base = indice.get(include=["documents", "metadatas"])
-    ordem = sorted(range(len(base["ids"])), key=lambda i: int(base["ids"][i]))
-    documentos = [base["documents"][i] for i in ordem]
-    metadados = [base["metadatas"][i] for i in ordem]
-    textos = [normalizar(d) for d in documentos]
-    vizinhos = [(i, i + 1) for i in range(len(textos) - 1)
-                if metadados[i]["tipo"] == "artigo"
-                and (metadados[i]["fonte"], metadados[i]["secao"]) == (metadados[i + 1]["fonte"], metadados[i + 1]["secao"])]
+    perguntas = [p for p in json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
+                 if p["fatos"]]
+    recuperador = Recuperador.criar(args.colecao, k=args.k)
 
-    resultados = []
-    print(f"colecao {args.colecao}, k={args.k}\n")
-    print(f"{'id':>3}  {'na base':9} {'busca':10} pergunta")
+    docs = sorted(recuperador.documentos, key=lambda d: int(d.id))
+    textos = [normalizar(d.page_content) for d in docs]
+    vizinhos = [(i, i + 1) for i in range(len(docs) - 1) if docs[i].metadata["tipo"] == "artigo"
+                and (docs[i].metadata["fonte"], docs[i].metadata["secao"])
+                == (docs[i + 1].metadata["fonte"], docs[i + 1].metadata["secao"])]
+    na_base = {p["id"]: situacao_na_base(textos, vizinhos, p["fatos"]) for p in perguntas}
+
+    nomes = [f"{m}{'+ano' if f else ''}" for m, f in CONFIGURACOES]
+    acertos = {}
+    for (modo, filtrar), nome in zip(CONFIGURACOES, nomes):
+        recuperador.modo, recuperador.filtrar_ano = modo, filtrar
+        acertos[nome] = {}
+        for p in perguntas:
+            achados = [normalizar(d.page_content) for d in recuperador.invoke(p["pergunta"])]
+            acertos[nome][p["id"]] = any(contem(t, p["fatos"]) for t in achados)
+
+    print(f"colecao {args.colecao}, k={args.k}  (x = resposta inteira entre os {args.k} primeiros)\n")
+    print(f"{'id':>3} {'na base':8} " + " ".join(f"{n:>13}" for n in nomes))
     for p in perguntas:
-        achados = indice.similarity_search(p["pergunta"], k=args.k)
-        recuperados = [normalizar(d.page_content) for d in achados]
-        linha = {"id": p["id"], "pergunta": p["pergunta"],
-                 "recuperados": [f"{d.metadata['fonte']} > {d.metadata['secao']}" for d in achados]}
-        if p["fatos"]:
-            linha["na_base"] = situacao_na_base(textos, vizinhos, p["fatos"])
-            if any(contem(t, p["fatos"]) for t in recuperados):
-                linha["busca"] = "acertou"
-            elif contem(" ".join(recuperados), p["fatos"]):
-                linha["busca"] = "em partes"  # os k chunks juntos cobrem a resposta
-            else:
-                linha["busca"] = "errou"
-        else:
-            linha["na_base"], linha["busca"] = "-", "sem resposta"
-        resultados.append(linha)
-        print(f"{p['id']:>3}  {linha['na_base']:9} {linha['busca']:10} {p['pergunta']}")
-
-    com_resposta = [r for r in resultados if r["na_base"] != "-"]
-    acertos = sum(r["busca"] == "acertou" for r in com_resposta)
-    contagem = {s: sum(r["na_base"] == s for r in com_resposta) for s in ("inteira", "quebrada", "ausente")}
-    cortados, total, exemplos = cortes_no_meio(documentos, metadados)
-    print(f"\nbusca: resposta inteira entre os {args.k} primeiros em {acertos} de {len(com_resposta)} "
-          f"({100 * acertos // len(com_resposta)}%)")
-    print(f"na base: {contagem}")
-    print(f"chunks de artigo que terminam no meio de uma frase: {cortados} de {total} ({100 * cortados // total}%)")
-    for e in exemplos:
-        print(f"  ex.: ...{e[-120:]}")
+        marcas = " ".join(f"{'x' if acertos[n][p['id']] else '.':>13}" for n in nomes)
+        print(f"{p['id']:>3} {na_base[p['id']]:8} {marcas}")
+    totais = {n: sum(acertos[n].values()) for n in nomes}
+    print(f"{'total':12} " + " ".join(f"{f'{t}/{len(perguntas)}':>13}" for t in totais.values()))
+    print(f"{'%':12} " + " ".join(f"{f'{100 * t // len(perguntas)}%':>13}" for t in totais.values()))
 
     saida = PASTA_AVALIACAO / "resultados" / f"{args.colecao}_k{args.k}.json"
     saida.parent.mkdir(exist_ok=True)
-    saida.write_text(json.dumps({"colecao": args.colecao, "k": args.k, "acertos": acertos,
-                                 "com_resposta": len(com_resposta), "na_base": contagem,
-                                 "chunks_cortados": [cortados, total], "perguntas": resultados},
+    saida.write_text(json.dumps({"colecao": args.colecao, "k": args.k, "perguntas": len(perguntas),
+                                 "na_base": na_base, "totais": totais, "acertos": acertos},
                                 ensure_ascii=False, indent=2), encoding="utf-8")
 
 
