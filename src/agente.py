@@ -12,6 +12,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
 from recuperar import Recuperador
+from calculos import FONTE as FONTE_CALCULO
 from roteador import criar_roteador, executar
 from servidor_llm import MODELO, servidor_llm
 
@@ -38,6 +39,17 @@ PROMPT = ChatPromptTemplate.from_messages([
 ])
 # Tokens que o modelo pode gerar. Pensando, o raciocinio tambem conta nesse limite.
 MAX_TOKENS = {False: 250, True: 700}
+
+
+def _numeros(texto):
+    """Numeros do texto, sem as citacoes [1] e com virgula decimal igual a ponto."""
+    texto = re.sub(r"\[\s*\d+(?:\s*,\s*\d+)*\s*\]", " ", texto)
+    return {n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", texto)}
+
+
+def numeros_estranhos(resposta, fonte):
+    """Numeros que o modelo escreveu e que nao existem no resultado do calculo."""
+    return sorted(_numeros(resposta) - _numeros(fonte), key=float)
 
 
 def montar_contexto(trechos):
@@ -72,11 +84,17 @@ class Agente:
             trechos = self.recuperador.invoke(pergunta)
         texto = self.cadeia.invoke({"contexto": montar_contexto(trechos), "pergunta": pergunta})
         texto = re.sub(r"<think>.*?</think>", "", texto, flags=re.S).strip() or "[sem resposta final]"
+        verificacao = None
+        if calculo:
+            estranhos = numeros_estranhos(texto, calculo)
+            verificacao = f"falhou: {', '.join(estranhos)}" if estranhos else "ok"
+            if estranhos:  # o modelo copiou errado: mostra o calculo como ele e
+                texto = calculo.replace(FONTE_CALCULO, "").strip() + " [1]"
         numeros = re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", texto)
         citados = sorted({int(n) for grupo in numeros for n in grupo.split(",")
                           if 1 <= int(n) <= len(trechos)})
         return {"resposta": texto, "trechos": trechos, "citados": citados,
-                "rota": rota.model_dump(exclude_none=True) if rota else None}
+                "rota": rota.model_dump(exclude_none=True) if rota else None, "verificacao": verificacao}
 
 
 def mostrar_fontes(resultado):

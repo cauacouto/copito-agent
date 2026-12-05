@@ -57,11 +57,14 @@ def main():
             segundos = round(time.time() - inicio)
             situacao = classificar(p, r["resposta"])
             resultados.append({"id": p["id"], "pergunta": p["pergunta"], "esperada": p["resposta_esperada"],
-                               "resposta": r["resposta"], "rota": r["rota"], "situacao": situacao, "segundos": segundos,
+                               "resposta": r["resposta"], "rota": r["rota"], "verificacao": r["verificacao"],
+                               "situacao": situacao, "segundos": segundos,
                                "citados": r["citados"],
                                "trechos": [f"{d.metadata['fonte']} > {d.metadata['secao']}" for d in r["trechos"]]})
             print(f"\n[{p['id']}] {situacao.upper()} ({segundos} s) {p['pergunta']}\n"
                   f"  esperada: {p['resposta_esperada']}\n  resposta: {r['resposta']}", flush=True)
+            if r["verificacao"]:
+                print(f"  verificacao de numeros: {r['verificacao']}", flush=True)
 
     contagem = {}
     for r in resultados:

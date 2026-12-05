@@ -117,3 +117,5 @@ Uso: `--reranker cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 -k 2` em `src\agente
 54 perguntas, revisao manual: roteador classificou 54/54. Calculo: v1 4/12 certas (5 recusas, 3 erradas); v2 11/12 (1 errada: Messi '41' em vez de 21, o modelo copiou errado o numero). Texto: sem mudanca em relacao a v1. Tempo mediano: 51 s (v1: 23 s), por causa da chamada extra de classificacao.
 
 Uso: `.\.venv\Scripts\python.exe src\agente.py --v2`
+
+Verificacao de numeros: nas respostas de calculo, todo numero escrito pelo modelo precisa existir no resultado da funcao; se nao existir, o agente mostra o texto do calculo. Com ela, calculo 12/12 (o '41' de Messi foi pego e trocado pelo calculo com 21).
