@@ -25,7 +25,9 @@ def main():
     parser.add_argument("--sem-filtro", action="store_true")
     args = parser.parse_args()
 
-    perguntas = json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
+    # Perguntas de varios passos nao tem uma rota unica: ficam para o modo agente.
+    perguntas = [p for p in json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
+                 if p.get("origem") != "varios_passos"]
     tempos, erros_tipo, erros_funcao, filtradas = [], [], [], 0
     with servidor_llm() as url:
         llm = ChatOpenAI(base_url=url, api_key="local", model="local", temperature=0, max_tokens=120,

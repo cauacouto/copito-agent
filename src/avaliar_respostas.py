@@ -3,13 +3,14 @@
 Conferencia automatica (rigida; "conferir" pede leitura humana):
   com resposta: "certa" se a resposta contem os fatos; "recusou" se disse que nao encontrou.
   sem resposta: "recusou (ok)" se disse que nao encontrou; senao "inventou".
-Uso: python src/avaliar_respostas.py [--ids 1 2 3] [--modelo arquivo.gguf] [--pensar] [--colecao wiki_c1200_o200] [--reranker modelo] [-k 4] [--v2]
+Uso: python src/avaliar_respostas.py [--ids 1 2 3] [--modelo arquivo.gguf] [--pensar] [--colecao wiki_c1200_o200] [--reranker modelo] [-k 4] [--v2 | --agente]
 """
 import argparse
 import json
 import time
 
 from agente import Agente
+from modo_agente import AgenteFerramentas
 from comum import COLECAO_PADRAO
 from recuperar import Recuperador
 from avaliar_busca import PASTA_AVALIACAO, contem, normalizar
@@ -34,6 +35,7 @@ def main():
     parser.add_argument("--colecao", default=COLECAO_PADRAO)
     parser.add_argument("--reranker", help="modelo CrossEncoder do Hugging Face")
     parser.add_argument("--v2", action="store_true", help="liga o roteador de calculos")
+    parser.add_argument("--agente", action="store_true", help="modo agente: o modelo encadeia ferramentas")
     parser.add_argument("--vagas", type=int, default=1, help="vagas do llama-server (2 nao ganhou tempo)")
     parser.add_argument("-k", type=int, default=4, help="quantos trechos vao para o modelo")
     args = parser.parse_args()
@@ -43,6 +45,8 @@ def main():
         nome += f"_rerank-{args.reranker.split('/')[-1]}"
     if args.v2:
         nome += "_v2"
+    if args.agente:
+        nome += "_agente"
     print(f"modelo: {modelo.name}, estilo: {nome}", flush=True)
 
     perguntas = json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
@@ -51,7 +55,10 @@ def main():
     resultados = []
     with servidor_llm(modelo, pensar=args.pensar, vagas=args.vagas) as url:
         recuperador = Recuperador.criar(args.colecao, modelo_reranker=args.reranker, k=args.k)
-        agente = Agente(url, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
+        if args.agente:
+            agente = AgenteFerramentas(url, recuperador=recuperador)
+        else:
+            agente = Agente(url, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
         for p in perguntas:
             inicio = time.time()
             r = agente.responder(p["pergunta"])
@@ -64,6 +71,9 @@ def main():
                                "trechos": [f"{d.metadata['fonte']} > {d.metadata['secao']}" for d in r["trechos"]]})
             print(f"\n[{p['id']}] {situacao.upper()} ({segundos} s) {p['pergunta']}\n"
                   f"  esperada: {p['resposta_esperada']}\n  resposta: {r['resposta']}", flush=True)
+            if args.agente:
+                for passo in r["rota"]["passos"]:
+                    print(f"  passo: {passo}", flush=True)
             if r["verificacao"]:
                 print(f"  verificacao de numeros: {r['verificacao']}", flush=True)
 

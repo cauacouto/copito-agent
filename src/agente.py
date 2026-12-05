@@ -1,6 +1,6 @@
 """Agente das Copas: busca hibrida + modelo local respondendo com base nos trechos.
 
-Uso: python src/agente.py [--mostrar-trechos] [--pensar] [--modelo arquivo.gguf]
+Uso: python src/agente.py [--mostrar-trechos] [--pensar] [--v2 | --agente] [--modelo arquivo.gguf]
 """
 import argparse
 import re
@@ -115,6 +115,7 @@ def main():
     parser.add_argument("--mostrar-trechos", action="store_true")
     parser.add_argument("--pensar", action="store_true", help="liga o modo de pensamento do modelo")
     parser.add_argument("--v2", action="store_true", help="liga o roteador de calculos (somas e rankings)")
+    parser.add_argument("--agente", action="store_true", help="modo agente: o modelo encadeia ferramentas")
     parser.add_argument("--reranker", help="modelo CrossEncoder do Hugging Face")
     parser.add_argument("-k", type=int, default=4, help="quantos trechos vao para o modelo")
     parser.add_argument("--modelo", default=MODELO.name, help="arquivo .gguf dentro de modelos/")
@@ -123,7 +124,11 @@ def main():
     print("Carregando a busca e o modelo...")
     with servidor_llm(MODELO.parent / args.modelo, pensar=args.pensar) as url:
         recuperador = Recuperador.criar(modelo_reranker=args.reranker, k=args.k)
-        agente = Agente(url, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
+        if args.agente:
+            from modo_agente import AgenteFerramentas  # importa daqui: modo_agente usa este modulo
+            agente = AgenteFerramentas(url, recuperador=recuperador)
+        else:
+            agente = Agente(url, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
         print("Pronto. Texto da Wikipédia (CC BY-SA 4.0). Enter vazio para sair.")
         while True:
             pergunta = input("\nPergunta: ").strip()
@@ -134,6 +139,9 @@ def main():
             if args.mostrar_trechos:
                 for i, doc in enumerate(resultado["trechos"], 1):
                     print(f"  [{i}] {doc.page_content[:200]}...")
+            if args.agente:
+                for passo in resultado["rota"]["passos"]:
+                    print(f"  passo: {passo}")
             print(f"\n{resultado['resposta']}\n")
             if NAO_ENCONTREI not in resultado["resposta"]:
                 mostrar_fontes(resultado)

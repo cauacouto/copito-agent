@@ -1,0 +1,188 @@
+"""Modo agente (--agente): o modelo conduz um ciclo de ferramentas (tool calling).
+
+Diferenca para a v2: la o modelo escolhe UMA rota e o codigo executa. Aqui ele
+recebe a lista de ferramentas e decide, passo a passo, qual chamar; ve cada
+resultado antes do passo seguinte e pode encadear chamadas (buscar quem foi o
+artilheiro de 2026, depois somar os gols dele). Quando nao pede mais nenhuma
+ferramenta, o texto que ele escreveu e a resposta final.
+
+O ciclo e escrito a mao, sem o agente pronto do LangChain, para cada passo
+ficar visivel:
+  mensagens = [regras, pergunta]
+  repete ate MAX_PASSOS: modelo -> pediu ferramentas? executa e devolve o resultado : fim
+"""
+import re
+
+from langchain_core.documents import Document
+from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
+from langchain_openai import ChatOpenAI
+from openai import BadRequestError
+
+from agente import NAO_ENCONTREI, numeros_estranhos
+from calculos import FONTE as FONTE_CALCULO
+from calculos import FUNCOES, achar_jogador, achar_selecao
+from recuperar import Recuperador
+from roteador import AGREGADO
+
+MAX_PASSOS = 4  # rodadas de ferramentas por pergunta; depois disso o modelo tem de responder
+MAX_TOKENS = 250
+
+
+def _ferramenta(nome, descricao, **parametros):
+    """Descricao no formato da OpenAI, que o llama.cpp (--jinja) poe no prompt do Gemma.
+    parametros: nome=(tipo, descricao); os que comecam com "opcional" nao sao obrigatorios."""
+    return {"type": "function", "function": {
+        "name": nome, "description": descricao,
+        "parameters": {"type": "object",
+                       "properties": {p: {"type": t, "description": d} for p, (t, d) in parametros.items()},
+                       "required": [p for p, (_, d) in parametros.items() if not d.startswith("opcional")]}}}
+
+
+FERRAMENTAS = [
+    _ferramenta("buscar", "Busca trechos dos artigos da Wikipédia: fatos de UMA Copa ou de um jogo "
+                "(campeão, final, placar, artilheiro de uma Copa, mascote, sede, história).",
+                consulta=("string", "o que procurar, em português"),
+                ano=("integer", "opcional: ano da Copa, se a pergunta citar um")),
+    _ferramenta("gols_de", "Total de gols de um jogador somando TODAS as Copas.",
+                jogador=("string", "nome do jogador (se a pergunta não diz o nome, descubra antes com buscar)")),
+    _ferramenta("estatisticas_de", "Participações, jogos, vitórias, empates, derrotas, gols e títulos de uma "
+                "seleção somando TODAS as Copas.",
+                selecao=("string", "nome da seleção em português (se a pergunta não diz, descubra antes com buscar)")),
+    _ferramenta("confronto", "Histórico de jogos entre duas seleções em Copas.",
+                selecao1=("string", "primeira seleção"), selecao2=("string", "segunda seleção")),
+    _ferramenta("ranking_titulos", "Quantos títulos cada seleção tem."),
+    _ferramenta("artilheiros_historicos", "Maiores artilheiros da história, somando todas as Copas."),
+    _ferramenta("recordes_em_uma_copa", "Jogadores que fizeram mais gols numa única Copa."),
+    _ferramenta("gols_por_copa", "Copas com mais gols no total e com maior média de gols por jogo."),
+    _ferramenta("maiores_goleadas", "Maiores goleadas da história das Copas."),
+    _ferramenta("penaltis", "Quantos jogos foram decididos nos pênaltis e quem mais venceu disputas."),
+]
+CALCULOS = {nome: funcao for nome, (funcao, _) in FUNCOES.items()}
+
+REGRAS = (
+    "Você responde perguntas sobre as Copas do Mundo de futebol masculino (1930 a 2026) usando ferramentas.\n"
+    "Regras:\n"
+    "1. Sempre chame uma ferramenta antes de responder. Não use conhecimento próprio, nem em perguntas fáceis.\n"
+    "2. Use buscar para fatos de uma Copa ou de um jogo. Use as outras ferramentas para somas e "
+    "comparações entre várias Copas.\n"
+    "3. Se a pergunta depende de um nome que ela não diz (por exemplo \"o artilheiro de 2026\" ou "
+    "\"a campeã de 2010\"), descubra o nome com buscar e só depois chame a ferramenta de cálculo.\n"
+    "4. A resposta final usa só o que as ferramentas mostraram e indica o número do trecho entre "
+    "colchetes, por exemplo [2].\n"
+    f"5. Se as ferramentas não trazem a resposta, responda exatamente: \"{NAO_ENCONTREI}\"\n"
+    "6. Responda em português, de forma curta e direta (até 3 frases)."
+)
+# Vai junto de cada resultado: modelos pequenos esquecem regras distantes e a propria
+# pergunta (sem repeti-la, paravam no 1o passo: achavam o artilheiro e nao somavam os gols).
+LEMBRETE = ("Pergunta: {pergunta}\nSe os resultados já respondem TUDO o que a pergunta pede, escreva a "
+            "resposta final citando os números dos trechos. Se falta alguma parte (por exemplo uma soma de "
+            "todas as Copas), chame outra ferramenta.")
+# Rede de seguranca no codigo: o modelo as vezes para depois de buscar ("o artilheiro foi
+# Mbappe, com 10 gols") sem fazer a soma pedida. Regra no prompt nao resolveu (piorou outras
+# respostas); aqui, se a pergunta tem palavra de soma e nenhum calculo foi feito, o ciclo
+# devolve um aviso e da mais uma rodada. Uma vez so por pergunta.
+PEDE_CALCULO = re.compile(AGREGADO.pattern + r"|\bt[ií]tulos\b", re.I)
+AVISO_CALCULO = ("Atenção: a pergunta pede um total ou uma comparação entre Copas, e você ainda não usou "
+                 "nenhuma ferramenta de cálculo. Chame a ferramenta adequada (por exemplo gols_de, "
+                 "estatisticas_de, confronto ou ranking_titulos), usando os nomes que você já encontrou.")
+ULTIMO_PASSO = ("Não chame mais ferramentas. Responda agora só com o que as ferramentas mostraram, citando os "
+                f"números dos trechos; se não for suficiente, escreva apenas: {NAO_ENCONTREI}")
+
+
+class AgenteFerramentas:
+    def __init__(self, url_llm, recuperador=None):
+        self.recuperador = recuperador or Recuperador.criar()
+        llm = ChatOpenAI(base_url=url_llm, api_key="local", model="local",
+                         temperature=0, max_tokens=MAX_TOKENS, timeout=900)
+        self.llm = llm.bind_tools(FERRAMENTAS)
+        # Ultimo passo: as mesmas ferramentas no prompt (o inicio fica igual e o cache do
+        # llama.cpp e reaproveitado), mas proibidas na resposta.
+        self.llm_final = llm.bind_tools(FERRAMENTAS, tool_choice="none")
+
+    def _executar(self, nome, argumentos, trechos):
+        """Roda uma ferramenta e devolve o texto que o modelo vai ler.
+        Os trechos recebem numeros unicos na pergunta inteira, para as citacoes [n] valerem."""
+        if nome == "buscar":
+            consulta = str(argumentos.get("consulta") or "").strip()
+            ano = argumentos.get("ano")
+            if ano and str(ano) not in consulta:  # o filtro por ano le o ano no texto da consulta
+                consulta = f"{consulta} {ano}"
+            documentos = self.recuperador.invoke(consulta)
+        elif nome in CALCULOS:
+            # Mesma rede de seguranca do roteador: "gols do Brasil" vindo como gols_de(jogador="Brasil").
+            if (nome == "gols_de" and not achar_jogador(str(argumentos.get("jogador", "")))
+                    and achar_selecao(str(argumentos.get("jogador", "")))):
+                nome, argumentos = "estatisticas_de", {"selecao": argumentos["jogador"]}
+            try:
+                texto = CALCULOS[nome](**argumentos)
+            except Exception as erro:  # argumento errado ou faltando: o modelo le o erro e tenta de novo
+                return f"Erro ao chamar {nome}({argumentos}): {erro}"
+            if not texto:
+                return (f"{nome} não encontrou {argumentos} na base. Confira o nome; se a pergunta não diz "
+                        "o nome, descubra com buscar.")
+            documentos = [Document(page_content=texto, metadata={
+                "tipo": "calculo", "fonte": "Cálculo sobre a base", "secao": nome, "url": "dados/"})]
+        else:
+            return f"A ferramenta {nome} não existe."
+        if not documentos:
+            return "Nenhum trecho encontrado."
+        linhas = []
+        for doc in documentos:
+            ja_visto = next((i for i, t in enumerate(trechos, 1) if t.page_content == doc.page_content), None)
+            if ja_visto:  # nao repete o texto: economiza o contexto de 4096 tokens
+                linhas.append(f"[{ja_visto}] (já mostrado acima)")
+            else:
+                trechos.append(doc)
+                linhas.append(f"[{len(trechos)}] {doc.page_content}")
+        return "\n\n".join(linhas)
+
+    def responder(self, pergunta):
+        mensagens = [SystemMessage(REGRAS), HumanMessage(pergunta)]
+        trechos, passos, erro, avisou = [], [], None, False
+        try:
+            for _ in range(MAX_PASSOS):
+                resposta = self.llm.invoke(mensagens)
+                mensagens.append(resposta)
+                if not resposta.tool_calls:  # nao pediu ferramenta: o texto e a resposta final...
+                    fez_calculo = any(t.metadata.get("tipo") == "calculo" for t in trechos)
+                    if trechos and not fez_calculo and not avisou and PEDE_CALCULO.search(pergunta):
+                        # ...a menos que falte a soma pedida: avisa e da mais uma rodada
+                        avisou = True
+                        passos.append({"aviso": "falta calculo"})
+                        mensagens.append(HumanMessage(AVISO_CALCULO))
+                        continue
+                    break
+                for chamada in resposta.tool_calls:
+                    passos.append({"ferramenta": chamada["name"], "argumentos": chamada["args"]})
+                    resultado = self._executar(chamada["name"], chamada["args"], trechos)
+                    mensagens.append(ToolMessage(f"{resultado}\n\n{LEMBRETE.format(pergunta=pergunta)}", tool_call_id=chamada["id"]))
+            else:  # gastou os passos e ainda queria ferramentas
+                passos.append({"limite": MAX_PASSOS})
+                mensagens.append(HumanMessage(ULTIMO_PASSO))
+                resposta = self.llm_final.invoke(mensagens)
+            texto = resposta.content or ""
+        except BadRequestError as e:  # tipicamente: a conversa passou do contexto do servidor
+            erro, texto = str(e)[:200], ""
+        texto = re.sub(r"<think>.*?</think>", "", texto, flags=re.S).strip() or "[sem resposta final]"
+
+        if not trechos and NAO_ENCONTREI not in texto:
+            # Respondeu sem chamar nenhuma ferramenta: e conhecimento proprio, sem fonte.
+            passos.append({"respondeu_sem_ferramenta": texto})
+            texto = NAO_ENCONTREI
+
+        verificacao = None
+        calculos = [t for t in trechos if t.metadata.get("tipo") == "calculo"]
+        if calculos:  # como na v2: todo numero da resposta tem de vir de algum resultado
+            fonte = pergunta + " " + " ".join(t.page_content for t in trechos)
+            estranhos = numeros_estranhos(texto, fonte)
+            verificacao = f"falhou: {', '.join(estranhos)}" if estranhos else "ok"
+            if estranhos and len(calculos) == 1:  # copiou errado: mostra o calculo como ele e
+                n = trechos.index(calculos[0]) + 1
+                texto = calculos[0].page_content.replace(FONTE_CALCULO, "").strip() + f" [{n}]"
+
+        numeros = re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", texto)
+        citados = sorted({int(n) for grupo in numeros for n in grupo.split(",")
+                          if 1 <= int(n) <= len(trechos)})
+        return {"resposta": texto, "trechos": trechos, "citados": citados,
+                "rota": {"tipo": "agente", "passos": passos, **({"erro": erro} if erro else {})},
+                "verificacao": verificacao}

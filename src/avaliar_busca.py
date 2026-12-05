@@ -49,7 +49,7 @@ def main():
     args = parser.parse_args()
 
     perguntas = [p for p in json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
-                 if p["fatos"] and p.get("origem") != "calculo"]  # calculo nao vem de um trecho
+                 if p["fatos"] and p.get("origem") not in ("calculo", "varios_passos")]  # nao vem de um trecho so
     recuperador = Recuperador.criar(args.colecao, modelo_reranker=args.reranker, k=args.k)
     reranker, recuperador.reranker = recuperador.reranker, None
     configuracoes = CONFIGURACOES + ([("hibrida", True, "rerank")] if reranker else [])
