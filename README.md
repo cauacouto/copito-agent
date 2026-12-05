@@ -32,8 +32,8 @@ Máquina: i5-3450 (AVX, sem AVX2), 8 GB de RAM, sem GPU dedicada, Python 3.12.
 O texto puro nao traz tabelas nem quadros de partida. Por isso:
 
 ```powershell
-.\.venv\Scripts\python.exe srcaixar_artigos.py    # artigo geral e um por Copa
-.\.venv\Scripts\python.exe srcaixar_extras.py     # artigos das finais e HTML (cache local)
+.\.venv\Scripts\python.exe src\baixar_artigos.py    # artigo geral e um por Copa
+.\.venv\Scripts\python.exe src\baixar_extras.py     # artigos das finais e HTML (cache local)
 .\.venv\Scripts\python.exe src\extrair_partidas.py  # uma frase por jogo em dados/partidas/
 ```
 
@@ -122,7 +122,7 @@ Verificacao de numeros: nas respostas de calculo, todo numero escrito pelo model
 
 ### Roteador mais rapido
 
-`srcvaliar_roteador.py` mede so a classificacao (54 perguntas, sempre 54/54 certas):
+`src\avaliar_roteador.py` mede so a classificacao (54 perguntas, sempre 54/54 certas):
 
 | Mudanca | Media por pergunta |
 |---|---|
@@ -131,4 +131,15 @@ Verificacao de numeros: nas respostas de calculo, todo numero escrito pelo model
 | + cache do prompt no llama.cpp | 8,2 s |
 | + filtro previo (pergunta com ano e sem palavra de soma vai direto a busca; pulou 34) | 4,6 s |
 
-Duas vagas no servidor (`-np 2`) deixariam o prompt do roteador em cache numa e as respostas na outra. Teste em 8 perguntas (5 de calculo, 3 de texto): 1 vaga 42 s, 2 vagas 41 s, mesmas respostas. Empate: o tempo esta na resposta, nao no roteador. Padrao ficou 1 vaga (contexto inteiro de 4096 para a resposta); `--vagas 2` em `srcvaliar_respostas.py` para testar. Cuidado: dobrar o contexto junto (`-c 8192`) esgotou os 8 GB de RAM e deixou tudo 3x mais lento.
+Duas vagas no servidor (`-np 2`) deixariam o prompt do roteador em cache numa e as respostas na outra. Teste em 8 perguntas (5 de calculo, 3 de texto): 1 vaga 42 s, 2 vagas 41 s, mesmas respostas. Empate: o tempo esta na resposta, nao no roteador. Padrao ficou 1 vaga (contexto inteiro de 4096 para a resposta); `--vagas 2` em `src\avaliar_respostas.py` para testar. Cuidado: dobrar o contexto junto (`-c 8192`) esgotou os 8 GB de RAM e deixou tudo 3x mais lento.
+
+Avaliacao completa da v2 com o roteador rapido (54 perguntas, revisao manual, 2026-12-05):
+
+| | v2 antes | v2 com roteador rapido |
+|---|---|---|
+| Texto (38 com resposta) | 33 certas, 2 parciais, 3 erradas | 33 certas, 2 parciais, 3 erradas |
+| Calculo (12) | 12/12 (com verificacao de numeros) | 12/12 (Messi 21 ja na primeira resposta) |
+| Recusas (4) | 3/4 | 3/4 |
+| Tempo mediano | 51 s | 26 s |
+
+As respostas de texto sairam praticamente iguais; o ganho foi so de tempo. Erros que continuam: 1950 (o modelo mistura o placar de 7 x 1 de outro jogo), gols do Brasil na final de 2002 (lista jogos da primeira fase), 1930 (le "sete equipes sul-americanas" como total; eram 13). Parciais: final de 1994 (diz so "nos penaltis") e mascote de 2014 (tatu-bola, sem o nome Fuleco). Recusa que falha: "quem sera o campeao de 2030" responde quem sedia, sem inventar campeao.
