@@ -6,11 +6,13 @@ import argparse
 import re
 import time
 
+from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
 from recuperar import Recuperador
+from roteador import criar_roteador, executar
 from servidor_llm import MODELO, servidor_llm
 
 NAO_ENCONTREI = "Não encontrei essa informação na base."
@@ -43,7 +45,7 @@ def montar_contexto(trechos):
 
 
 class Agente:
-    def __init__(self, url_llm, recuperador=None, pensar=False):
+    def __init__(self, url_llm, recuperador=None, pensar=False, v2=False):
         self.recuperador = recuperador or Recuperador.criar()
         llm = ChatOpenAI(base_url=url_llm, api_key="local", model="local",
                          temperature=0, max_tokens=MAX_TOKENS[pensar], timeout=900)
@@ -51,15 +53,30 @@ class Agente:
         # Com o pensamento ligado, o servidor devolve o raciocinio em outro campo:
         # aqui chega so a resposta final.
         self.cadeia = PROMPT | llm | StrOutputParser()
+        # v2: antes de buscar, o roteador decide se a pergunta pede um calculo.
+        self.roteador = None
+        if v2:
+            llm_rota = ChatOpenAI(base_url=url_llm, api_key="local", model="local",
+                                  temperature=0, max_tokens=120, timeout=900)
+            self.roteador = criar_roteador(llm_rota)
 
     def responder(self, pergunta):
-        trechos = self.recuperador.invoke(pergunta)
+        rota, calculo = None, None
+        if self.roteador:
+            rota = self.roteador.invoke({"pergunta": pergunta})
+            calculo = executar(rota)
+        if calculo:  # o resultado do calculo vira o unico trecho
+            trechos = [Document(page_content=calculo, metadata={
+                "tipo": "calculo", "fonte": "Cálculo sobre a base", "secao": rota.funcao, "url": "dados/"})]
+        else:
+            trechos = self.recuperador.invoke(pergunta)
         texto = self.cadeia.invoke({"contexto": montar_contexto(trechos), "pergunta": pergunta})
         texto = re.sub(r"<think>.*?</think>", "", texto, flags=re.S).strip() or "[sem resposta final]"
         numeros = re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", texto)
         citados = sorted({int(n) for grupo in numeros for n in grupo.split(",")
                           if 1 <= int(n) <= len(trechos)})
-        return {"resposta": texto, "trechos": trechos, "citados": citados}
+        return {"resposta": texto, "trechos": trechos, "citados": citados,
+                "rota": rota.model_dump(exclude_none=True) if rota else None}
 
 
 def mostrar_fontes(resultado):
@@ -75,6 +92,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mostrar-trechos", action="store_true")
     parser.add_argument("--pensar", action="store_true", help="liga o modo de pensamento do modelo")
+    parser.add_argument("--v2", action="store_true", help="liga o roteador de calculos (somas e rankings)")
     parser.add_argument("--reranker", help="modelo CrossEncoder do Hugging Face")
     parser.add_argument("-k", type=int, default=4, help="quantos trechos vao para o modelo")
     parser.add_argument("--modelo", default=MODELO.name, help="arquivo .gguf dentro de modelos/")
@@ -83,7 +101,7 @@ def main():
     print("Carregando a busca e o modelo...")
     with servidor_llm(MODELO.parent / args.modelo, pensar=args.pensar) as url:
         recuperador = Recuperador.criar(modelo_reranker=args.reranker, k=args.k)
-        agente = Agente(url, recuperador=recuperador, pensar=args.pensar)
+        agente = Agente(url, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
         print("Pronto. Texto da Wikipédia (CC BY-SA 4.0). Enter vazio para sair.")
         while True:
             pergunta = input("\nPergunta: ").strip()

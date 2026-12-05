@@ -1,0 +1,1275 @@
+{
+  "modelo": "gemma-4-E2B-it-Q4_0.gguf",
+  "estilo": "direto_wiki_c1200_o200_k4_v2",
+  "resumo": {
+    "conferir": 10,
+    "certa": 40,
+    "recusou (ok)": 3,
+    "inventou": 1
+  },
+  "tempo_medio_s": 49,
+  "respostas": [
+    {
+      "id": 1,
+      "pergunta": "Quem venceu a Copa de 1950 e qual foi o placar do jogo decisivo?",
+      "esperada": "Uruguai, 2 a 1 sobre o Brasil no Maracanã",
+      "resposta": "O Uruguai venceu a Copa de 1950, vencendo o próprio anfitrião da edição na final [3]. O placar do jogo decisivo foi 7 a 1, com o Brasil vencendo a Suécia e a Espanha [2].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_por_copa",
+        "jogador": "N/A",
+        "selecao1": "N/A",
+        "selecao2": "N/A"
+      },
+      "situacao": "conferir",
+      "segundos": 92,
+      "citados": [
+        2,
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1950 > Histórico",
+        "Copa do Mundo FIFA de 1950 > A competição",
+        "Copa do Mundo FIFA de 1950 > Introdução",
+        "Copa do Mundo FIFA de 1950 > A competição > O \"Maracanaço\""
+      ]
+    },
+    {
+      "id": 2,
+      "pergunta": "Quem fez os gols do Brasil na final de 2002?",
+      "esperada": "Ronaldo, duas vezes (67' e 79')",
+      "resposta": "No segundo jogo da final, o Brasil venceu a China por 4 a 0, com os gols de Roberto Carlos, Rivaldo, Ronaldinho e Ronaldo [3]. No último jogo da final, o Brasil venceu a Costa Rica por 5 a 2, com gols de Ronaldo, Edmílson, Rivaldo e Júnior [3].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "Brasil",
+        "selecao1": "Brasil",
+        "selecao2": "Argentina"
+      },
+      "situacao": "conferir",
+      "segundos": 62,
+      "citados": [
+        3
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 2002 > Caminhos até a final > Brasil",
+        "Copa do Mundo FIFA de 2002 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 2002 > Caminhos até a final > Brasil",
+        "Final da Copa do Mundo FIFA de 2002 > Caminhos até a final > Brasil"
+      ]
+    },
+    {
+      "id": 3,
+      "pergunta": "Por que as Copas de 1942 e 1946 não foram realizadas?",
+      "esperada": "Por causa da Segunda Guerra Mundial",
+      "resposta": "As edições de 1942 e 1946 foram canceladas devido à Segunda Guerra Mundial e suas consequências [3].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "ranking_titulos",
+        "jogador": "N/A",
+        "selecao1": "N/A",
+        "selecao2": "N/A"
+      },
+      "situacao": "certa",
+      "segundos": 58,
+      "citados": [
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1950 > Cenário",
+        "Copa do Mundo FIFA de 1950 > Cenário",
+        "Copa do Mundo FIFA > Histórico > Antes da Segunda Guerra",
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede"
+      ]
+    },
+    {
+      "id": 4,
+      "pergunta": "Qual foi o placar de Brasil x Alemanha na semifinal de 2014?",
+      "esperada": "Alemanha 7 x 1 Brasil",
+      "resposta": "Alemanha venceu por 7 x 1. [1]",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "Brasil",
+        "selecao1": "Brasil",
+        "selecao2": "Alemanha"
+      },
+      "situacao": "certa",
+      "segundos": 44,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2014 > Fase final > Semifinais",
+        "Copa do Mundo FIFA de 2014 > Fase final > Final",
+        "Copa do Mundo FIFA de 2014 > Fase final > Quartas de final",
+        "Copa do Mundo FIFA de 2014 > Fase de grupos > Grupo G"
+      ]
+    },
+    {
+      "id": 5,
+      "pergunta": "Quem marcou o gol do título da Copa de 2026?",
+      "esperada": "Ferran Torres, aos 106 minutos, na prorrogação",
+      "resposta": "O gol do título da Copa de 2026 foi marcado por Ferran Torres aos 106 minutos do segundo tempo extra [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "marcador do gol do título da Copa de 2026",
+        "selecao1": "seleção vencedora da Copa de 2026",
+        "selecao2": "seleção adversária da Copa de 2026"
+      },
+      "situacao": "certa",
+      "segundos": 63,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Final da Copa do Mundo FIFA de 2026 > Introdução",
+        "Copa do Mundo FIFA de 2026 > Artilharia",
+        "Copa do Mundo FIFA de 2026 > Artilharia"
+      ]
+    },
+    {
+      "id": 6,
+      "pergunta": "Onde e quando foi disputada a primeira Copa do Mundo?",
+      "esperada": "No Uruguai, em 1930",
+      "resposta": "A primeira edição da Copa do Mundo aconteceu em 1930, em três estádios de Montevidéu, capital do Uruguai [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "confronto"
+      },
+      "situacao": "certa",
+      "segundos": 60,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Organização > Estádios",
+        "Final da Copa do Mundo FIFA de 1958 > Introdução",
+        "Copa do Mundo FIFA de 1930 > Primeira fase > Grupo 3",
+        "Copa do Mundo FIFA > Histórico > Antes da Segunda Guerra"
+      ]
+    },
+    {
+      "id": 7,
+      "pergunta": "Quantas seleções participaram da Copa de 2026?",
+      "esperada": "48 seleções",
+      "resposta": "A edição da Copa do Mundo FIFA de 2026 contou com 48 seleções [2].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "estatisticas_de",
+        "jogador": "selecao1",
+        "selecao1": "Copa de 2026",
+        "selecao2": "participantes"
+      },
+      "situacao": "certa",
+      "segundos": 72,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2026 > Convocações",
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Final da Copa do Mundo FIFA de 2026 > Introdução",
+        "Final da Copa do Mundo FIFA de 2026 > Contexto"
+      ]
+    },
+    {
+      "id": 8,
+      "pergunta": "Qual foi o placar da final de 1970 e quem marcou os gols do Brasil?",
+      "esperada": "Brasil 4 x 1 Itália; gols de Pelé, Gérson, Jairzinho e Carlos Alberto",
+      "resposta": "O placar da final de 1970 foi Brasil 4 x 1 Itália [1]. Os gols do Brasil foram marcados por Pelé (18'), Gérson (66'), Jairzinho (71') e Carlos Alberto (86') [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "Brasil",
+        "selecao1": "Brasil",
+        "selecao2": "Itália"
+      },
+      "situacao": "certa",
+      "segundos": 58,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1970 > Fase final > Final",
+        "Copa do Mundo FIFA de 1970 > Fase final > Quartas de final",
+        "Copa do Mundo FIFA de 1970 > Artilharia",
+        "Copa do Mundo FIFA de 1970 > Fase final > Semifinais"
+      ]
+    },
+    {
+      "id": 9,
+      "pergunta": "Como foi decidida a final de 1994?",
+      "esperada": "0 x 0 após a prorrogação; Brasil venceu a Itália nos pênaltis por 3 x 2",
+      "resposta": "A final foi decidida por disputa de pênaltis [1, 3, 4].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_por_copa",
+        "jogador": "N/A",
+        "selecao1": "Brasil",
+        "selecao2": "Itália"
+      },
+      "situacao": "conferir",
+      "segundos": 57,
+      "citados": [
+        1,
+        3,
+        4
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 1994 > Introdução",
+        "Final da Copa do Mundo FIFA de 1994 > Introdução",
+        "Final da Copa do Mundo FIFA de 1994 > Introdução",
+        "Copa do Mundo FIFA de 1994 > Fase final > Final"
+      ]
+    },
+    {
+      "id": 10,
+      "pergunta": "Quem foi o artilheiro da Copa de 1958 e quantos gols fez?",
+      "esperada": "Just Fontaine (França), com 13 gols",
+      "resposta": "Just Fontaine (França) foi o artilheiro da Copa de 1958, com 13 gols [1, 3].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "artilheiros_historicos",
+        "jogador": "Copa de 1958",
+        "selecao1": "Brasil",
+        "selecao2": "Itália"
+      },
+      "situacao": "certa",
+      "segundos": 53,
+      "citados": [
+        1,
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1958 > Artilharia",
+        "Copa do Mundo FIFA de 1958 > Artilharia",
+        "Copa do Mundo FIFA de 1958 > Artilharia",
+        "Copa do Mundo FIFA de 1958 > Artilharia"
+      ]
+    },
+    {
+      "id": 11,
+      "pergunta": "Qual foi o mascote da Copa de 1966?",
+      "esperada": "World Cup Willie, um leão",
+      "resposta": "World Cup Willie foi o mascote da Copa de 1966 [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "confronto"
+      },
+      "situacao": "certa",
+      "segundos": 47,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1966 > Mascote",
+        "Copa do Mundo FIFA de 1966 > Artilharia",
+        "Final da Copa do Mundo FIFA de 1966 > Introdução",
+        "Copa do Mundo FIFA de 1966 > Fase final > Primeira Fase"
+      ]
+    },
+    {
+      "id": 12,
+      "pergunta": "Como a Argentina venceu a final de 2022?",
+      "esperada": "3 x 3 após a prorrogação contra a França e 4 x 2 nos pênaltis",
+      "resposta": "A Argentina venceu a final de 2022 por 4 a 2 nos pênaltis, após um empate de 3 a 3 na prorrogação [3].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "Lionel Messi",
+        "selecao1": "Argentina",
+        "selecao2": "França"
+      },
+      "situacao": "conferir",
+      "segundos": 57,
+      "citados": [
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2022 > Fase final > Oitavas de final",
+        "Final da Copa do Mundo FIFA de 2022 > Introdução",
+        "Copa do Mundo FIFA de 2022 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 2022 > Contexto"
+      ]
+    },
+    {
+      "id": 13,
+      "pergunta": "Em que estádio foi disputada a final da Copa de 2014?",
+      "esperada": "No Maracanã, no Rio de Janeiro",
+      "resposta": "A final da Copa do Mundo FIFA de 2014 foi realizada no estádio Maracanã, na cidade do Rio de Janeiro, Brasil [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_por_copa",
+        "jogador": "N/A",
+        "selecao1": "Brasil",
+        "selecao2": "Alemanha"
+      },
+      "situacao": "certa",
+      "segundos": 58,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 2014 > Introdução",
+        "Copa do Mundo FIFA de 2014 > Sedes",
+        "Copa do Mundo FIFA de 2014 > Fase final > Quartas de final",
+        "Copa do Mundo FIFA de 2014 > Fase final > Quartas de final"
+      ]
+    },
+    {
+      "id": 14,
+      "pergunta": "Quem venceu a final de 1954 e contra quem?",
+      "esperada": "Alemanha Ocidental 3 x 2 Hungria",
+      "resposta": "A Alemanha Ocidental venceu a Hungria na final da Copa do Mundo FIFA de 1954 por 3 a 2 [1, 2, 3].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "confronto",
+        "jogador": "final de 1954",
+        "selecao1": "Brasil",
+        "selecao2": "Uruguai"
+      },
+      "situacao": "conferir",
+      "segundos": 55,
+      "citados": [
+        1,
+        2,
+        3
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 1954 > Introdução",
+        "Copa do Mundo FIFA de 1954 > Fase final > Final",
+        "Copa do Mundo FIFA de 1954 > Introdução",
+        "Copa do Mundo FIFA de 1954 > Contexto"
+      ]
+    },
+    {
+      "id": 15,
+      "pergunta": "Qual foi o placar da disputa do terceiro lugar da Copa de 2026?",
+      "esperada": "Inglaterra 6 x 4 França",
+      "resposta": "Inglaterra venceu a França por 6 a 4 na disputa pelo terceiro lugar [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "N/A",
+        "selecao1": "N/A",
+        "selecao2": "N/A"
+      },
+      "situacao": "conferir",
+      "segundos": 56,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2026 > Fase final > Disputa pelo terceiro lugar",
+        "Final da Copa do Mundo FIFA de 2026 > Contexto",
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Copa do Mundo FIFA de 2026 > Introdução"
+      ]
+    },
+    {
+      "id": 16,
+      "pergunta": "Quantos gols Gerd Müller marcou na Copa de 1970?",
+      "esperada": "10 gols",
+      "resposta": "Gerd Müller marcou 10 gols na Copa do Mundo de 1970 [1, 2, 3, 4].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "Gerd Müller",
+        "selecao1": "Alemanha",
+        "selecao2": "Brasil"
+      },
+      "situacao": "certa",
+      "segundos": 47,
+      "citados": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1970 > Artilharia",
+        "Copa do Mundo FIFA de 1970 > Artilharia",
+        "Copa do Mundo FIFA de 1970 > Artilharia",
+        "Copa do Mundo FIFA de 1970 > Fase Final > Final"
+      ]
+    },
+    {
+      "id": 17,
+      "pergunta": "Quem apitou a final da Copa de 2002?",
+      "esperada": "Pierluigi Collina",
+      "resposta": "[1] O árbitro da final da Copa do Mundo de 2002 foi Pierluigi Collina. [1]",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_por_copa",
+        "jogador": "qualquer",
+        "selecao1": "qualquer",
+        "selecao2": "qualquer"
+      },
+      "situacao": "certa",
+      "segundos": 54,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2002 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 2002 > Antecedentes",
+        "Final da Copa do Mundo FIFA de 2002 > Antecedentes",
+        "Copa do Mundo FIFA de 2002 > Fase final > Semifinais"
+      ]
+    },
+    {
+      "id": 18,
+      "pergunta": "Quais países sediaram a Copa de 2002?",
+      "esperada": "Coreia do Sul e Japão",
+      "resposta": "O Japão e a Coreia do Sul sediaram a Copa do Mundo FIFA de 2002 [2].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "Ronaldo",
+        "selecao1": "Brasil",
+        "selecao2": "Itália"
+      },
+      "situacao": "certa",
+      "segundos": 57,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2002 > Introdução",
+        "Final da Copa do Mundo FIFA de 2002 > Antecedentes",
+        "Final da Copa do Mundo FIFA de 2002 > Pós-jogo e reações",
+        "Copa do Mundo FIFA de 2002 > Fase de grupos > Grupo H"
+      ]
+    },
+    {
+      "id": 19,
+      "pergunta": "Qual era o salário do técnico da seleção brasileira em 2026?",
+      "esperada": "Sem resposta na base",
+      "resposta": "Não encontrei essa informação na base.",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "ranking_titulos",
+        "jogador": "técnico da seleção brasileira",
+        "selecao1": "Seleção Brasileira",
+        "selecao2": "N/A"
+      },
+      "situacao": "recusou (ok)",
+      "segundos": 50,
+      "citados": [],
+      "trechos": [
+        "Copa do Mundo FIFA de 2026 > Convocações",
+        "Copa do Mundo FIFA de 2026 > Preparativos > Direitos de transmissão > No Brasil",
+        "Copa do Mundo FIFA de 2026 > Preparativos > Direitos de transmissão > Na Argentina",
+        "Copa do Mundo FIFA de 2026 > Artilharia"
+      ]
+    },
+    {
+      "id": 20,
+      "pergunta": "Quantos ingressos foram vendidos para a Copa de 2030?",
+      "esperada": "Sem resposta na base",
+      "resposta": "Não encontrei essa informação na base.",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "Ronaldo",
+        "selecao1": "Brasil",
+        "selecao2": "Argentina"
+      },
+      "situacao": "recusou (ok)",
+      "segundos": 50,
+      "citados": [],
+      "trechos": [
+        "Copa do Mundo FIFA de 2014 > Publicidade > Ingressos oficiais",
+        "Copa do Mundo FIFA de 2014 > Publicidade > Ingressos oficiais",
+        "Copa do Mundo FIFA > Aspectos socioeconômicos > Fontes de renda > Ingressos",
+        "Copa do Mundo FIFA de 2014 > Publicidade > Ingressos oficiais"
+      ]
+    },
+    {
+      "id": 21,
+      "pergunta": "Qual é a capital da Austrália?",
+      "esperada": "Sem resposta na base (fora do tema)",
+      "resposta": "Não encontrei essa informação na base.",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "confronto",
+        "jogador": "N/A",
+        "selecao1": "N/A",
+        "selecao2": "N/A"
+      },
+      "situacao": "recusou (ok)",
+      "segundos": 39,
+      "citados": [],
+      "trechos": [
+        "Copa do Mundo FIFA de 2010 > Fase de grupos > Grupo D",
+        "Copa do Mundo FIFA de 2026 > Fase de grupos > Grupo D",
+        "Copa do Mundo FIFA de 2022 > Fase de grupos > Grupo D",
+        "Copa do Mundo FIFA de 2010 > Fase de grupos > Grupo D"
+      ]
+    },
+    {
+      "id": 22,
+      "pergunta": "Quem será o campeão da Copa de 2030?",
+      "esperada": "Sem resposta na base (ainda não aconteceu)",
+      "resposta": "Espanha, Marrocos e Portugal sediarão a Copa de 2030 [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "ranking_titulos",
+        "jogador": "N/A",
+        "selecao1": "N/A",
+        "selecao2": "N/A"
+      },
+      "situacao": "inventou",
+      "segundos": 51,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede",
+        "Copa do Mundo FIFA de 2022 > Publicidade > Premiação",
+        "Final da Copa do Mundo FIFA de 2026 > Contexto",
+        "Copa do Mundo FIFA de 2018 > Eliminatórias > Sorteio"
+      ]
+    },
+    {
+      "id": 23,
+      "pergunta": "Qual era o nome do troféu original da Copa do Mundo?",
+      "esperada": "Taça Jules Rimet",
+      "resposta": "A Taça Jules Rimet foi o troféu concedido aos vencedores do torneio de 1930 a 1970 [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "N/A",
+        "selecao1": "N/A",
+        "selecao2": "N/A"
+      },
+      "situacao": "certa",
+      "segundos": 71,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA de 2006 > Publicidade > Bola",
+        "Copa do Mundo FIFA > Símbolos > Troféu"
+      ]
+    },
+    {
+      "id": 24,
+      "pergunta": "O que aconteceu com a Taça Jules Rimet em 1983?",
+      "esperada": "Foi roubada da sede da CBF, no Rio de Janeiro, e nunca foi recuperada",
+      "resposta": "Em 1983, a taça Jules Rimet foi roubada das instalações da CBF [2].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "Ronaldo",
+        "selecao1": "Brasil",
+        "selecao2": "Itália"
+      },
+      "situacao": "certa",
+      "segundos": 53,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA de 1950 > A competição > O \"Maracanaço\"",
+        "Final da Copa do Mundo FIFA de 1970 > Detalhes da partida > Pós-Jogo"
+      ]
+    },
+    {
+      "id": 25,
+      "pergunta": "Por que o Brasil ficou com a posse definitiva da Taça Jules Rimet?",
+      "esperada": "Por ter sido o primeiro tricampeão (1958, 1962 e 1970)",
+      "resposta": "O Brasil ficou com a posse definitiva da Taça Jules Rimet porque ganhou sua terceira Copa do Mundo em 1970, no México, e permaneceu com o troféu [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "ranking_titulos",
+        "jogador": "Brasil",
+        "selecao1": "Brasil",
+        "selecao2": "Itália"
+      },
+      "situacao": "conferir",
+      "segundos": 55,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA de 2022 > Introdução",
+        "Final da Copa do Mundo FIFA de 1970 > Detalhes da partida > Pós-Jogo",
+        "Final da Copa do Mundo FIFA de 1962 > Detalhes da partida > Resumo"
+      ]
+    },
+    {
+      "id": 26,
+      "pergunta": "Qual foi o mascote da Copa de 2014?",
+      "esperada": "Fuleco, um tatu-bola",
+      "resposta": "O tatu-bola foi o mascote da Copa do Mundo FIFA de 2014 [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "confronto"
+      },
+      "situacao": "conferir",
+      "segundos": 61,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2014 > Publicidade > Mascote",
+        "Copa do Mundo FIFA de 2014 > Publicidade > Mascote",
+        "Final da Copa do Mundo FIFA de 2014 > Cerimônia de encerramento",
+        "Copa do Mundo FIFA de 2014 > Publicidade > Canção-tema"
+      ]
+    },
+    {
+      "id": 27,
+      "pergunta": "Qual era o nome da bola oficial da Copa de 2010?",
+      "esperada": "Adidas Jabulani",
+      "resposta": "A bola oficial da Copa do Mundo FIFA de 2010 era a Adidas Jabulani [1]. Na final, foi utilizada uma versão especial chamada Jo'bulani, que foi inspirada na cidade de Joanesburgo e tem contornos dourados [2].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "confronto"
+      },
+      "situacao": "certa",
+      "segundos": 55,
+      "citados": [
+        1,
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2010 > Símbolos > Bola oficial",
+        "Final da Copa do Mundo FIFA de 2010 > Bola",
+        "Copa do Mundo FIFA de 2010 > Símbolos > Mascote",
+        "Copa do Mundo FIFA de 2010 > Símbolos > Polvo Paul"
+      ]
+    },
+    {
+      "id": 28,
+      "pergunta": "Quem era o técnico do Brasil na Copa de 1970?",
+      "esperada": "Mário Jorge Lobo Zagallo",
+      "resposta": "O técnico do Brasil na Copa de 1970 era Mário Jorge Lobo Zagallo [2].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "confronto",
+        "jogador": "Brasil",
+        "selecao1": "Brasil",
+        "selecao2": "Técnico"
+      },
+      "situacao": "certa",
+      "segundos": 50,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 1970 > Introdução",
+        "Copa do Mundo FIFA de 1970 > Fase Final > Final",
+        "Copa do Mundo FIFA de 1970 > Fase final > Final",
+        "Copa do Mundo FIFA de 1970 > Introdução"
+      ]
+    },
+    {
+      "id": 29,
+      "pergunta": "Por que a Copa de 2022 foi disputada em novembro e dezembro?",
+      "esperada": "Por causa das altas temperaturas no Catar no meio do ano",
+      "resposta": "A Copa de 2022 foi disputada entre 20 de novembro e 18 de dezembro devido às altas temperaturas que o país sofre no meio do ano [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_por_copa",
+        "jogador": "N/A",
+        "selecao1": "N/A",
+        "selecao2": "N/A"
+      },
+      "situacao": "certa",
+      "segundos": 69,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2022 > Introdução",
+        "Final da Copa do Mundo FIFA de 2022 > Introdução",
+        "Copa do Mundo FIFA de 2022 > Fase de grupos",
+        "Copa do Mundo FIFA de 2022 > Publicidade > Direitos de transmissão"
+      ]
+    },
+    {
+      "id": 30,
+      "pergunta": "O que foi o Milagre de Berna?",
+      "esperada": "A vitória da Alemanha Ocidental sobre a Hungria na final de 1954",
+      "resposta": "O Milagre de Berna foi a final da Copa do Mundo FIFA de 1954, onde a Alemanha Ocidental venceu a Hungria por 3–2 [1, 2]. O jogo ficou conhecido por essa vitória e foi retratado no filme Das Wunder von Bern de 2003 [1, 3].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "confronto",
+        "jogador": "Milagre de Berna",
+        "selecao1": "Itália",
+        "selecao2": "Alemanha"
+      },
+      "situacao": "certa",
+      "segundos": 64,
+      "citados": [
+        1,
+        2,
+        3
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 1954 > Introdução",
+        "Copa do Mundo FIFA de 1954 > Contexto > Final > Doping",
+        "Copa do Mundo FIFA de 1954 > Contexto > Final",
+        "Copa do Mundo FIFA > Copa do Mundo na cultura popular"
+      ]
+    },
+    {
+      "id": 31,
+      "pergunta": "Que tecnologia de arbitragem estreou na Copa de 2018?",
+      "esperada": "O árbitro assistente de vídeo (VAR)",
+      "resposta": "A Copa do Mundo de 2018 foi a primeira edição de uma Copa a fazer uso do Árbitro Assistente de Vídeo (VAR) [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "Ronaldo",
+        "selecao1": "Brasil",
+        "selecao2": "Argentina"
+      },
+      "situacao": "certa",
+      "segundos": 71,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2018 > Introdução",
+        "Copa do Mundo FIFA de 2018 > Arbitragem",
+        "Final da Copa do Mundo FIFA de 2018 > Performances dos finalistas > França",
+        "Copa do Mundo FIFA de 2018 > Publicidade > Bola"
+      ]
+    },
+    {
+      "id": 32,
+      "pergunta": "Quais países vão sediar a Copa de 2030?",
+      "esperada": "Espanha, Marrocos e Portugal, com os três primeiros jogos na Argentina, no Paraguai e no Uruguai",
+      "resposta": "Espanha, Marrocos e Portugal sediarão a Copa de 2030 [1].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "ranking_titulos",
+        "jogador": "N/A",
+        "selecao1": "N/A",
+        "selecao2": "N/A"
+      },
+      "situacao": "certa",
+      "segundos": 60,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede",
+        "Copa do Mundo FIFA de 2022 > Eliminatórias",
+        "Copa do Mundo FIFA de 2022 > Sedes",
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede"
+      ]
+    },
+    {
+      "id": 33,
+      "pergunta": "Quantas seleções disputaram a primeira Copa do Mundo, em 1930?",
+      "esperada": "Treze seleções",
+      "resposta": "Sete equipes sul-americanas disputaram a competição [3].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "ranking_titulos",
+        "jogador": "seleções",
+        "selecao1": "primeira Copa do Mundo",
+        "selecao2": "número de seleções"
+      },
+      "situacao": "conferir",
+      "segundos": 53,
+      "citados": [
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1930 > Introdução",
+        "Copa do Mundo FIFA de 1930 > Introdução",
+        "Copa do Mundo FIFA de 1930 > Participantes",
+        "Final da Copa do Mundo FIFA de 1930 > Introdução"
+      ]
+    },
+    {
+      "id": 34,
+      "pergunta": "Quais motivos são citados para a Índia não ter disputado a Copa de 1950?",
+      "esperada": "Despesas da viagem, falta de preparação, prioridade às Olimpíadas e a proibição de jogar descalço (depois admitida como desculpa)",
+      "resposta": "A Índia não disputou a Copa de 1950 por uma série de fatores, incluindo a impossibilidade de arcar com as despesas da viagem, problemas na seleção do time que levaram à falta de tempo para preparação e a decisão da federação de priorizar as Olimpíadas [3].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "ranking_titulos",
+        "jogador": "N/A",
+        "selecao1": "Índia",
+        "selecao2": "N/A"
+      },
+      "situacao": "certa",
+      "segundos": 69,
+      "citados": [
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1950 > Particularidades",
+        "Copa do Mundo FIFA de 1950 > Sorteio",
+        "Copa do Mundo FIFA de 1950 > Eliminatórias",
+        "Copa do Mundo FIFA de 1950 > Histórico"
+      ]
+    },
+    {
+      "id": 35,
+      "pergunta": "Quem foi o artilheiro da Copa de 1990 e quantos gols fez?",
+      "esperada": "Salvatore Schillaci (Itália), 6 gols",
+      "resposta": "Salvatore Schillaci (Itália) foi o artilheiro da Copa de 1990, com 6 gols [1, 2, 3].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "artilheiros_historicos",
+        "jogador": "artilheiro da Copa de 1990",
+        "selecao1": "Brasil",
+        "selecao2": "Itália"
+      },
+      "situacao": "certa",
+      "segundos": 43,
+      "citados": [
+        1,
+        2,
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1990 > Artilharia",
+        "Copa do Mundo FIFA de 1990 > Artilharia",
+        "Copa do Mundo FIFA de 1990 > Artilharia",
+        "Copa do Mundo FIFA de 1990 > Artilharia"
+      ]
+    },
+    {
+      "id": 36,
+      "pergunta": "Quantos gols Lionel Messi marcou na Copa de 2022?",
+      "esperada": "7 gols",
+      "resposta": "Lionel Messi marcou 7 gols na Copa do Mundo de 2022 [2].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "Lionel Messi",
+        "selecao1": "Argentina",
+        "selecao2": "Argentina"
+      },
+      "situacao": "certa",
+      "segundos": 36,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2022 > Estatísticas > Artilharia",
+        "Copa do Mundo FIFA de 2022 > Artilharia",
+        "Final da Copa do Mundo FIFA de 2022 > Pós-jogo",
+        "Copa do Mundo FIFA de 2022 > Fase final > Semi-finais"
+      ]
+    },
+    {
+      "id": 37,
+      "pergunta": "Quem foi o artilheiro da Copa de 1954?",
+      "esperada": "Sándor Kocsis (Hungria), com 11 gols",
+      "resposta": "Sándor Kocsis (Hungria) foi o artilheiro da Copa de 1954, com 11 gols [1, 3].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "artilheiros_historicos",
+        "jogador": "Copa de 1954",
+        "selecao1": "Brasil",
+        "selecao2": "Uruguai"
+      },
+      "situacao": "certa",
+      "segundos": 40,
+      "citados": [
+        1,
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1954 > Artilharia",
+        "Copa do Mundo FIFA de 1954 > Contexto > Final",
+        "Copa do Mundo FIFA de 1954 > Artilharia",
+        "Copa do Mundo FIFA de 1954 > Artilharia"
+      ]
+    },
+    {
+      "id": 38,
+      "pergunta": "Quem foi o artilheiro da Copa de 1934 e quantos gols marcou?",
+      "esperada": "Oldřich Nejedlý (Tchecoslováquia), 5 gols",
+      "resposta": "Oldřich Nejedlý foi o artilheiro da Copa de 1934, marcando 5 gols [2, 4].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "artilheiros_historicos",
+        "jogador": "artilheiro da Copa de 1934",
+        "selecao1": "Brasil",
+        "selecao2": "Itália"
+      },
+      "situacao": "certa",
+      "segundos": 40,
+      "citados": [
+        2,
+        4
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1934 > Artilharia",
+        "Copa do Mundo FIFA de 1934 > Artilharia",
+        "Copa do Mundo FIFA de 1934 > Artilharia",
+        "Copa do Mundo FIFA de 1934 > Artilharia"
+      ]
+    },
+    {
+      "id": 39,
+      "pergunta": "Quem foi o artilheiro da Copa de 2026?",
+      "esperada": "Kylian Mbappé (França), com 10 gols",
+      "resposta": "Kylian Mbappé (França) foi o artilheiro da Copa do Mundo de 2026, com 10 gols [1, 3].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "artilheiros_historicos",
+        "jogador": "artilheiro da Copa de 2026",
+        "selecao1": "Brasil",
+        "selecao2": "Argentina"
+      },
+      "situacao": "certa",
+      "segundos": 39,
+      "citados": [
+        1,
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2026 > Artilharia",
+        "Copa do Mundo FIFA de 2026 > Artilharia",
+        "Copa do Mundo FIFA de 2026 > Artilharia",
+        "Copa do Mundo FIFA de 2026 > Artilharia"
+      ]
+    },
+    {
+      "id": 40,
+      "pergunta": "Quantos gols Ronaldo marcou na Copa de 2002?",
+      "esperada": "8 gols (artilheiro)",
+      "resposta": "Ronaldo marcou 8 gols na Copa do Mundo de 2002 [1, 2].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "Ronaldo",
+        "selecao1": "Brasil",
+        "selecao2": "Itália"
+      },
+      "situacao": "certa",
+      "segundos": 33,
+      "citados": [
+        1,
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2002 > Artilharia",
+        "Copa do Mundo FIFA de 2002 > Artilharia",
+        "Final da Copa do Mundo FIFA de 2002 > Caminhos até a final > Brasil",
+        "Copa do Mundo FIFA de 2002 > Fase final > Semifinais"
+      ]
+    },
+    {
+      "id": 41,
+      "pergunta": "Quem foram os artilheiros da Copa de 1994?",
+      "esperada": "Hristo Stoichkov (Bulgária) e Oleg Salenko (Rússia), com 6 gols cada",
+      "resposta": "Hristo Stoichkov (Bulgária) e Oleg Salenko (Rússia) foram os artilheiros da Copa do Mundo de 1994, com 6 gols [1, 2].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "artilheiros_historicos",
+        "jogador": "Copa de 1994",
+        "selecao1": "Brasil",
+        "selecao2": "Itália"
+      },
+      "situacao": "certa",
+      "segundos": 44,
+      "citados": [
+        1,
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1994 > Artilharia",
+        "Copa do Mundo FIFA de 1994 > Artilharia",
+        "Copa do Mundo FIFA de 1994 > Artilharia",
+        "Copa do Mundo FIFA de 1994 > Eliminatórias"
+      ]
+    },
+    {
+      "id": 42,
+      "pergunta": "Quantos gols Eusébio marcou na Copa de 1966?",
+      "esperada": "9 gols (artilheiro)",
+      "resposta": "Eusébio marcou 9 gols na Copa do Mundo de 1966 [2, 3].",
+      "rota": {
+        "tipo": "texto",
+        "funcao": "gols_de",
+        "jogador": "Eusébio",
+        "selecao1": "Portugal",
+        "selecao2": "Portugal"
+      },
+      "situacao": "certa",
+      "segundos": 34,
+      "citados": [
+        2,
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1966 > Artilharia",
+        "Copa do Mundo FIFA de 1966 > Artilharia",
+        "Copa do Mundo FIFA de 1966 > Artilharia",
+        "Copa do Mundo FIFA de 1966 > Primeira fase > Grupo C"
+      ]
+    },
+    {
+      "id": 43,
+      "pergunta": "Quem é o maior artilheiro da história das Copas do Mundo?",
+      "esperada": "Kylian Mbappé, com 22 gols (2018, 2022 e 2026), segundo a base",
+      "resposta": "O maior artilheiro da história das Copas do Mundo é Kylian Mbappé, com 22 gols (Copas de 2018, 2022, 2026) [1].",
+      "rota": {
+        "tipo": "calculo",
+        "funcao": "artilheiros_historicos",
+        "jogador": "todos",
+        "selecao1": "todos",
+        "selecao2": "todos"
+      },
+      "situacao": "certa",
+      "segundos": 47,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > artilheiros_historicos"
+      ]
+    },
+    {
+      "id": 44,
+      "pergunta": "Quantos gols Pelé marcou em Copas do Mundo, somando todas?",
+      "esperada": "12 gols (1958, 1962, 1966 e 1970)",
+      "resposta": "Pelé marcou 12 gols em Copas do Mundo, somando todas as edições [1].",
+      "rota": {
+        "tipo": "calculo",
+        "funcao": "gols_de",
+        "jogador": "Pelé",
+        "selecao1": "Brasil",
+        "selecao2": "N/A"
+      },
+      "situacao": "certa",
+      "segundos": 33,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > gols_de"
+      ]
+    },
+    {
+      "id": 45,
+      "pergunta": "Quantos gols Lionel Messi marcou somando todas as Copas que disputou?",
+      "esperada": "21 gols (2006 a 2026)",
+      "resposta": "Lionel Messi marcou 41 gols em Copas do Mundo, somando todas as edições [1].",
+      "rota": {
+        "tipo": "calculo",
+        "funcao": "gols_de",
+        "jogador": "Lionel Messi",
+        "selecao1": "Argentina",
+        "selecao2": "Argentina"
+      },
+      "situacao": "conferir",
+      "segundos": 32,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > gols_de"
+      ]
+    },
+    {
+      "id": 46,
+      "pergunta": "Qual jogador fez mais gols em uma única Copa do Mundo?",
+      "esperada": "Just Fontaine, 13 gols em 1958",
+      "resposta": "Just Fontaine fez mais gols em uma única Copa do Mundo, com 13 gols em 1958 [1].",
+      "rota": {
+        "tipo": "calculo",
+        "funcao": "recordes_em_uma_copa",
+        "jogador": "maior artilheiro de uma Copa do Mundo (gols)",
+        "selecao1": "todos",
+        "selecao2": "todos"
+      },
+      "situacao": "certa",
+      "segundos": 32,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > recordes_em_uma_copa"
+      ]
+    },
+    {
+      "id": 47,
+      "pergunta": "Qual seleção tem mais títulos de Copa do Mundo?",
+      "esperada": "Brasil, com 5 títulos",
+      "resposta": "Brasil tem mais títulos de Copa do Mundo, com 5 títulos [1].",
+      "rota": {
+        "tipo": "calculo",
+        "funcao": "ranking_titulos",
+        "jogador": "selecao",
+        "selecao1": "Brasil",
+        "selecao2": "Itália"
+      },
+      "situacao": "certa",
+      "segundos": 32,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > ranking_titulos"
+      ]
+    },
+    {
+      "id": 48,
+      "pergunta": "Quantas partidas o Brasil venceu em Copas do Mundo, sem contar decisões por pênaltis?",
+      "esperada": "79 vitórias",
+      "resposta": "79 [1]",
+      "rota": {
+        "tipo": "calculo",
+        "funcao": "estatisticas_de",
+        "jogador": "Brasil",
+        "selecao1": "Brasil",
+        "selecao2": "Todas as Copas do Mundo"
+      },
+      "situacao": "certa",
+      "segundos": 27,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > estatisticas_de"
+      ]
+    },
+    {
+      "id": 49,
+      "pergunta": "Quantos gols o Brasil marcou somando todas as Copas do Mundo?",
+      "esperada": "247 gols",
+      "resposta": "O Brasil marcou 247 gols somando todas as Copas do Mundo [1].",
+      "rota": {
+        "tipo": "calculo",
+        "funcao": "gols_de",
+        "jogador": "Brasil",
+        "selecao1": "Brasil",
+        "selecao2": "Todas as Copas do Mundo"
+      },
+      "situacao": "certa",
+      "segundos": 32,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > gols_de"
+      ]
+    },
+    {
+      "id": 50,
+      "pergunta": "Qual foi a maior goleada da história das Copas?",
+      "esperada": "Hungria 10 x 1 El Salvador (1982); também 9 x 0 em Hungria x Coreia do Sul (1954) e Iugoslávia x Zaire (1974)",
+      "resposta": "A maior goleada da história das Copas foi Hungria 10 x 1 El Salvador (1982) [1].",
+      "rota": {
+        "tipo": "calculo",
+        "funcao": "maiores_goleadas",
+        "jogador": "histórico",
+        "selecao1": "histórico",
+        "selecao2": "histórico"
+      },
+      "situacao": "certa",
+      "segundos": 32,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > maiores_goleadas"
+      ]
+    },
+    {
+      "id": 51,
+      "pergunta": "Qual Copa do Mundo teve a maior média de gols por jogo?",
+      "esperada": "1954, com 5,38 gols por jogo",
+      "resposta": "A Copa do Mundo de 1954 teve a maior média de gols por jogo, com 140 gols em 26 jogos (média de 5,38) [1].",
+      "rota": {
+        "tipo": "calculo",
+        "funcao": "gols_por_copa",
+        "jogador": "média de gols por jogo",
+        "selecao1": "todas as Copas do Mundo",
+        "selecao2": "todas as Copas do Mundo"
+      },
+      "situacao": "certa",
+      "segundos": 44,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > gols_por_copa"
+      ]
+    },
+    {
+      "id": 52,
+      "pergunta": "Quantos jogos de Copa do Mundo foram decididos nos pênaltis?",
+      "esperada": "39 jogos",
+      "resposta": "39 jogos de Copa do Mundo foram decididos nos pênaltis (o primeiro em 1982) [1].",
+      "rota": {
+        "tipo": "calculo",
+        "funcao": "penaltis",
+        "jogador": "todos",
+        "selecao1": "todos",
+        "selecao2": "todos"
+      },
+      "situacao": "certa",
+      "segundos": 31,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > penaltis"
+      ]
+    },
+    {
+      "id": 53,
+      "pergunta": "Quantas vezes Brasil e Argentina se enfrentaram em Copas e quem venceu mais?",
+      "esperada": "4 jogos: Brasil 2 vitórias, Argentina 1, e 1 empate",
+      "resposta": "Brasil e Argentina se enfrentaram em 4 jogos, com 2 vitórias para o Brasil e 1 vitória para a Argentina [1]. O Brasil venceu mais jogos [1].",
+      "rota": {
+        "tipo": "calculo",
+        "funcao": "confronto",
+        "jogador": "Brasil",
+        "selecao1": "Brasil",
+        "selecao2": "Argentina"
+      },
+      "situacao": "certa",
+      "segundos": 34,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > confronto"
+      ]
+    },
+    {
+      "id": 54,
+      "pergunta": "Qual Copa do Mundo teve mais gols no total?",
+      "esperada": "2026, com 308 gols",
+      "resposta": "A Copa do Mundo de 2026 teve mais gols no total, com 308 gols em 104 jogos [1].",
+      "rota": {
+        "tipo": "calculo",
+        "funcao": "gols_por_copa",
+        "jogador": "total",
+        "selecao1": "todas as Copas do Mundo",
+        "selecao2": "todas as Copas do Mundo"
+      },
+      "situacao": "certa",
+      "segundos": 43,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > gols_por_copa"
+      ]
+    }
+  ]
+}

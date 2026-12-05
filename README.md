@@ -109,3 +109,11 @@ Busca (38 perguntas): k=4 37/38 com ou sem reranker; k=3 37/38 sem e 36/38 com; 
 Respostas (Gemma direto, revisao manual): 4 trechos = 33 certas, 2 parciais, 3 erradas, 3/4 recusas; 3 trechos = igual; 2 trechos com reranker = 33 certas, 2 parciais, 2 erradas, 1 recusa indevida, 4/4 recusas, mediana de 50 s (contra 23 s).
 
 Uso: `--reranker cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 -k 2` em `src\agente.py`.
+
+## v2: roteador + funcoes de calculo (`--v2`)
+
+`src\calculos.py` tem 9 funcoes sobre os JSON de jogos e artilharia (Alemanha Ocidental somada a Alemanha; Checoslovaquia = Tchecoslovaquia). `src\roteador.py` pede ao modelo so a classificacao, com saida estruturada (JSON schema); o codigo executa a funcao e o resultado vira o trecho da resposta.
+
+54 perguntas, revisao manual: roteador classificou 54/54. Calculo: v1 4/12 certas (5 recusas, 3 erradas); v2 11/12 (1 errada: Messi '41' em vez de 21, o modelo copiou errado o numero). Texto: sem mudanca em relacao a v1. Tempo mediano: 51 s (v1: 23 s), por causa da chamada extra de classificacao.
+
+Uso: `.\.venv\Scripts\python.exe src\agente.py --v2`

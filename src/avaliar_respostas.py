@@ -3,7 +3,7 @@
 Conferencia automatica (rigida; "conferir" pede leitura humana):
   com resposta: "certa" se a resposta contem os fatos; "recusou" se disse que nao encontrou.
   sem resposta: "recusou (ok)" se disse que nao encontrou; senao "inventou".
-Uso: python src/avaliar_respostas.py [--ids 1 2 3] [--modelo arquivo.gguf] [--pensar] [--colecao wiki_c1200_o200] [--reranker modelo] [-k 4]
+Uso: python src/avaliar_respostas.py [--ids 1 2 3] [--modelo arquivo.gguf] [--pensar] [--colecao wiki_c1200_o200] [--reranker modelo] [-k 4] [--v2]
 """
 import argparse
 import json
@@ -33,12 +33,15 @@ def main():
     parser.add_argument("--pensar", action="store_true", help="liga o modo de pensamento do modelo")
     parser.add_argument("--colecao", default=COLECAO_PADRAO)
     parser.add_argument("--reranker", help="modelo CrossEncoder do Hugging Face")
+    parser.add_argument("--v2", action="store_true", help="liga o roteador de calculos")
     parser.add_argument("-k", type=int, default=4, help="quantos trechos vao para o modelo")
     args = parser.parse_args()
     modelo = MODELO.parent / args.modelo
     nome = ("pensando" if args.pensar else "direto") + f"_{args.colecao}_k{args.k}"
     if args.reranker:
         nome += f"_rerank-{args.reranker.split('/')[-1]}"
+    if args.v2:
+        nome += "_v2"
     print(f"modelo: {modelo.name}, estilo: {nome}", flush=True)
 
     perguntas = json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
@@ -47,14 +50,14 @@ def main():
     resultados = []
     with servidor_llm(modelo, pensar=args.pensar) as url:
         recuperador = Recuperador.criar(args.colecao, modelo_reranker=args.reranker, k=args.k)
-        agente = Agente(url, recuperador=recuperador, pensar=args.pensar)
+        agente = Agente(url, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
         for p in perguntas:
             inicio = time.time()
             r = agente.responder(p["pergunta"])
             segundos = round(time.time() - inicio)
             situacao = classificar(p, r["resposta"])
             resultados.append({"id": p["id"], "pergunta": p["pergunta"], "esperada": p["resposta_esperada"],
-                               "resposta": r["resposta"], "situacao": situacao, "segundos": segundos,
+                               "resposta": r["resposta"], "rota": r["rota"], "situacao": situacao, "segundos": segundos,
                                "citados": r["citados"],
                                "trechos": [f"{d.metadata['fonte']} > {d.metadata['secao']}" for d in r["trechos"]]})
             print(f"\n[{p['id']}] {situacao.upper()} ({segundos} s) {p['pergunta']}\n"
