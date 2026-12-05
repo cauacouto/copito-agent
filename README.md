@@ -119,3 +119,16 @@ Uso: `--reranker cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 -k 2` em `src\agente
 Uso: `.\.venv\Scripts\python.exe src\agente.py --v2`
 
 Verificacao de numeros: nas respostas de calculo, todo numero escrito pelo modelo precisa existir no resultado da funcao; se nao existir, o agente mostra o texto do calculo. Com ela, calculo 12/12 (o '41' de Messi foi pego e trocado pelo calculo com 21).
+
+### Roteador mais rapido
+
+`srcvaliar_roteador.py` mede so a classificacao (54 perguntas, sempre 54/54 certas):
+
+| Mudanca | Media por pergunta |
+|---|---|
+| inicial (todos os campos em todas as funcoes) | ~18 s |
+| formato enxuto (cada funcao so com seus campos) | 16,4 s |
+| + cache do prompt no llama.cpp | 8,2 s |
+| + filtro previo (pergunta com ano e sem palavra de soma vai direto a busca; pulou 34) | 4,6 s |
+
+Duas vagas no servidor (`-np 2`) deixariam o prompt do roteador em cache numa e as respostas na outra. Teste em 8 perguntas (5 de calculo, 3 de texto): 1 vaga 42 s, 2 vagas 41 s, mesmas respostas. Empate: o tempo esta na resposta, nao no roteador. Padrao ficou 1 vaga (contexto inteiro de 4096 para a resposta); `--vagas 2` em `srcvaliar_respostas.py` para testar. Cuidado: dobrar o contexto junto (`-c 8192`) esgotou os 8 GB de RAM e deixou tudo 3x mais lento.

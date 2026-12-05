@@ -34,6 +34,7 @@ def main():
     parser.add_argument("--colecao", default=COLECAO_PADRAO)
     parser.add_argument("--reranker", help="modelo CrossEncoder do Hugging Face")
     parser.add_argument("--v2", action="store_true", help="liga o roteador de calculos")
+    parser.add_argument("--vagas", type=int, default=1, help="vagas do llama-server (2 nao ganhou tempo)")
     parser.add_argument("-k", type=int, default=4, help="quantos trechos vao para o modelo")
     args = parser.parse_args()
     modelo = MODELO.parent / args.modelo
@@ -48,7 +49,7 @@ def main():
     if args.ids:
         perguntas = [p for p in perguntas if p["id"] in args.ids]
     resultados = []
-    with servidor_llm(modelo, pensar=args.pensar) as url:
+    with servidor_llm(modelo, pensar=args.pensar, vagas=args.vagas) as url:
         recuperador = Recuperador.criar(args.colecao, modelo_reranker=args.reranker, k=args.k)
         agente = Agente(url, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
         for p in perguntas:

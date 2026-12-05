@@ -13,7 +13,7 @@ from langchain_openai import ChatOpenAI
 
 from recuperar import Recuperador
 from calculos import FONTE as FONTE_CALCULO
-from roteador import criar_roteador, executar
+from roteador import criar_roteador, executar, parece_texto
 from servidor_llm import MODELO, servidor_llm
 
 NAO_ENCONTREI = "Não encontrei essa informação na base."
@@ -73,13 +73,17 @@ class Agente:
             self.roteador = criar_roteador(llm_rota)
 
     def responder(self, pergunta):
-        rota, calculo = None, None
+        rota, funcao, calculo = None, None, None
         if self.roteador:
-            rota = self.roteador.invoke({"pergunta": pergunta})
-            calculo = executar(rota)
+            if parece_texto(pergunta):
+                rota = {"tipo": "texto", "filtro_previo": True}
+            else:
+                escolha = self.roteador.invoke({"pergunta": pergunta}).escolha
+                rota = escolha.model_dump()
+                funcao, calculo = executar(escolha)
         if calculo:  # o resultado do calculo vira o unico trecho
             trechos = [Document(page_content=calculo, metadata={
-                "tipo": "calculo", "fonte": "Cálculo sobre a base", "secao": rota.funcao, "url": "dados/"})]
+                "tipo": "calculo", "fonte": "Cálculo sobre a base", "secao": funcao, "url": "dados/"})]
         else:
             trechos = self.recuperador.invoke(pergunta)
         texto = self.cadeia.invoke({"contexto": montar_contexto(trechos), "pergunta": pergunta})
@@ -94,7 +98,7 @@ class Agente:
         citados = sorted({int(n) for grupo in numeros for n in grupo.split(",")
                           if 1 <= int(n) <= len(trechos)})
         return {"resposta": texto, "trechos": trechos, "citados": citados,
-                "rota": rota.model_dump(exclude_none=True) if rota else None, "verificacao": verificacao}
+                "rota": rota, "verificacao": verificacao}
 
 
 def mostrar_fontes(resultado):

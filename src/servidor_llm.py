@@ -20,7 +20,7 @@ def _pronto(url):
 
 
 @contextmanager
-def servidor_llm(modelo=MODELO, porta=PORTA, contexto=4096, pensar=False):
+def servidor_llm(modelo=MODELO, porta=PORTA, contexto=4096, pensar=False, vagas=1):
     """Devolve o endereco da API compativel com a da OpenAI (usada pelo LangChain)."""
     url = f"http://127.0.0.1:{porta}"
     if _pronto(url):  # ja existe um servidor rodando: reaproveita
@@ -29,7 +29,10 @@ def servidor_llm(modelo=MODELO, porta=PORTA, contexto=4096, pensar=False):
     log = open(RAIZ / "llama-server.log", "w", encoding="utf-8")
     processo = subprocess.Popen(
         [str(SERVIDOR), "-m", str(modelo), "--host", "127.0.0.1", "--port", str(porta),
-         "-c", str(contexto), "-t", "4", "--jinja",
+         # Cada vaga guarda o prompt da ultima chamada: com 2, o roteador e a resposta
+         # nao apagam o cache um do outro. O contexto total fica igual e e dividido entre
+         # as vagas (2 x 2048): dobra-lo empurrou o modelo para fora da RAM de 8 GB.
+         "-c", str(contexto), "-np", str(vagas), "-t", "4", "--jinja",
          # Sem pensar: resposta direta e mais rapida. Pensando: o servidor separa o
          # raciocinio (reasoning_content) da resposta final (content).
          "--reasoning-budget", "400" if pensar else "0",
