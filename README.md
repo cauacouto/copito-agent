@@ -162,17 +162,26 @@ Ajustes, medidos nas 55-60:
 
 Resultado (revisao manual, 2026-12-05):
 
-| | v2 (roteador) | agente |
-|---|---|---|
-| Texto (38 com resposta) | 33 certas, 2 parciais, 3 erradas | 31 certas, 2 parciais, 5 erradas |
-| Calculo (12) | 12/12 | 12/12 |
-| Recusas (4) | 3/4 | 4/4 |
-| Varios passos, usadas no ajuste (6) | 0 (5 recusas, 1 parcial) | 5 |
-| Varios passos, ineditas (6) | 0 (5 recusas, 1 parcial) | 2 (1 recusa, 3 erradas) |
-| Tempo mediano (perguntas 1-54) | 26 s | 30 s |
+| | v2 (roteador) | agente | agente + busca com a pergunta |
+|---|---|---|---|
+| Texto (38 com resposta) | 33 certas, 2 parciais, 3 erradas | 31 certas, 2 parciais, 5 erradas | 36 certas, 1 parcial, 1 errada |
+| Calculo (12) | 12/12 | 12/12 | 12/12 |
+| Recusas (4) | 3/4 | 4/4 | 4/4 |
+| Varios passos, usadas no ajuste (6) | 0 (5 recusas, 1 parcial) | 5 | 5 |
+| Varios passos, ineditas (6) | 0 (5 recusas, 1 parcial) | 2 (1 recusa, 3 erradas) | 1 (1 recusa, 4 erradas) |
+| Tempo mediano (perguntas 1-54) | 26 s | 30 s | 36 s |
 
 O que se aprendeu:
 - O agente faz o que o roteador nao consegue (encadear busca e calculo) e acertou a recusa de 2030. Mas nas ineditas caiu de 5/6 para 2/6: parte do ganho nas 55-60 era ajuste feito sob medida. Nas ineditas sem palavra de soma ("quantos gols ao todo em Mundiais") o aviso nao dispara e ele para depois da busca.
-- Erro novo e mais perigoso: o agente escreve a propria consulta de busca e as vezes erra o foco. "Gol do titulo de 2026" virou busca por "artilheiro" (respondeu Mbappe); "tecnico de 1970" trouxe trechos de artilharia e ele inventou Tele Santana; "vice de 2018" virou Argentina e ele calculou certinho as vitorias da selecao errada. A v2 busca com a pergunta original e erra menos no texto.
+- Erro novo: o agente escreve a propria consulta de busca e as vezes erra o foco. "Gol do titulo de 2026" virou busca por "artilheiro" (respondeu Mbappe); "tecnico de 1970" trouxe trechos de artilharia e ele inventou Tele Santana.
 - A v2 recusa o que nao sabe fazer; o agente tenta e as vezes inventa com confianca.
-- Proximo passo possivel: a ferramenta buscar tambem usar a pergunta original (e nao so a consulta do modelo), e medir de novo nas 61-66.
+
+### Busca com a pergunta original
+
+Na primeira busca de cada pergunta, `buscar` usa a consulta do modelo e tambem a pergunta original (8 candidatos de cada), e intercala as listas (1o da pergunta, 1o da consulta, 2o da pergunta...) ate 4 trechos. Medido antes so na busca, com as consultas que o agente escreveu (38 perguntas de texto, fatos presentes nos 4 trechos): so a consulta 33/38; so a pergunta 37/38; intercalada 37/38. As 5 perdas da consulta (1, 5, 7, 12, 28) eram os erros de texto do agente.
+
+Primeira tentativa foi fundir por RRF, como a busca hibrida; nao serviu: RRF premia o que aparece nas duas listas, e com consultas tao diferentes o melhor de cada uma (o trecho com Zagallo, 1o e 2o pela pergunta) perdia para trechos medianos presentes nas duas.
+
+Resultado (66 perguntas, sem nenhum ajuste no meio): o texto foi de 31 para 36 certas, acima da v2 (33); corrigiu 5, 7, 12, 15, 28 e o nome Fuleco (26). Continua errada a 1950 (agora diz empate de 2 a 2); parcial a 4 (placar certo, mas atribui todos os gols alemaes a Muller). Na 20 o agente diz que nao ha informacao sobre ingressos, sem a frase padrao (conta como recusa certa).
+
+Nos varios passos nada melhorou: o ponto fraco e identificar a selecao da primeira busca ("quem sediou 2010" virou Coreia do Sul; "vice de 2014" virou Alemanha; "campea de 1966" virou Portugal), e a partir dai o calculo sai certo sobre a selecao errada. Na 66 chamou `estatisticas_de("Vice-campea de 2018")`, depois Franca, e esgotou os 4 passos (recusou). A 57 errou nesta rodada (disse "primeiro titulo" depois de ver o ranking com 2); oscilacao do modelo entre rodadas.

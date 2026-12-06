@@ -12,6 +12,7 @@ ficar visivel:
   repete ate MAX_PASSOS: modelo -> pediu ferramentas? executa e devolve o resultado : fim
 """
 import re
+from itertools import zip_longest
 
 from langchain_core.documents import Document
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
@@ -92,6 +93,8 @@ ULTIMO_PASSO = ("Não chame mais ferramentas. Responda agora só com o que as fe
 class AgenteFerramentas:
     def __init__(self, url_llm, recuperador=None):
         self.recuperador = recuperador or Recuperador.criar()
+        # Copia que devolve o dobro de candidatos, para a fusao das duas consultas ter o que escolher.
+        self.recuperador_amplo = self.recuperador.model_copy(update={"k": 2 * self.recuperador.k})
         llm = ChatOpenAI(base_url=url_llm, api_key="local", model="local",
                          temperature=0, max_tokens=MAX_TOKENS, timeout=900)
         self.llm = llm.bind_tools(FERRAMENTAS)
@@ -99,15 +102,32 @@ class AgenteFerramentas:
         # llama.cpp e reaproveitado), mas proibidas na resposta.
         self.llm_final = llm.bind_tools(FERRAMENTAS, tool_choice="none")
 
-    def _executar(self, nome, argumentos, trechos):
+    def _buscar(self, consulta, pergunta=None):
+        """Busca com a consulta do modelo. Na primeira busca de cada pergunta, busca tambem com a
+        pergunta original: a consulta escrita pelo modelo as vezes perde o foco ("gol do titulo de
+        2026" virou "artilheiro de 2026"). As listas sao intercaladas (1o da pergunta, 1o da
+        consulta, 2o da pergunta...). RRF nao serve aqui: ele premia o que aparece nas duas
+        listas, e com consultas tao diferentes o melhor de cada uma (o trecho com Zagallo)
+        perdia para trechos medianos presentes nas duas."""
+        if not pergunta:
+            return self.recuperador.invoke(consulta)
+        listas = (self.recuperador_amplo.invoke(pergunta), self.recuperador_amplo.invoke(consulta))
+        escolhidos = {}
+        for par in zip_longest(*listas):  # zip pararia na lista mais curta
+            for doc in filter(None, par):
+                escolhidos.setdefault(doc.page_content, doc)
+        return list(escolhidos.values())[:self.recuperador.k]
+
+    def _executar(self, nome, argumentos, trechos, pergunta=None):
         """Roda uma ferramenta e devolve o texto que o modelo vai ler.
-        Os trechos recebem numeros unicos na pergunta inteira, para as citacoes [n] valerem."""
+        Os trechos recebem numeros unicos na pergunta inteira, para as citacoes [n] valerem.
+        pergunta: a pergunta original, passada so na primeira busca (ver _buscar)."""
         if nome == "buscar":
             consulta = str(argumentos.get("consulta") or "").strip()
             ano = argumentos.get("ano")
             if ano and str(ano) not in consulta:  # o filtro por ano le o ano no texto da consulta
                 consulta = f"{consulta} {ano}"
-            documentos = self.recuperador.invoke(consulta)
+            documentos = self._buscar(consulta, pergunta)
         elif nome in CALCULOS:
             # Mesma rede de seguranca do roteador: "gols do Brasil" vindo como gols_de(jogador="Brasil").
             if (nome == "gols_de" and not achar_jogador(str(argumentos.get("jogador", "")))
@@ -153,8 +173,11 @@ class AgenteFerramentas:
                         continue
                     break
                 for chamada in resposta.tool_calls:
+                    primeira_busca = chamada["name"] == "buscar" and not any(
+                        p.get("ferramenta") == "buscar" for p in passos)
                     passos.append({"ferramenta": chamada["name"], "argumentos": chamada["args"]})
-                    resultado = self._executar(chamada["name"], chamada["args"], trechos)
+                    resultado = self._executar(chamada["name"], chamada["args"], trechos,
+                                               pergunta if primeira_busca else None)
                     mensagens.append(ToolMessage(f"{resultado}\n\n{LEMBRETE.format(pergunta=pergunta)}", tool_call_id=chamada["id"]))
             else:  # gastou os passos e ainda queria ferramentas
                 passos.append({"limite": MAX_PASSOS})
