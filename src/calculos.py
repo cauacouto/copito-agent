@@ -34,7 +34,9 @@ def _selecao(nome):
     return APELIDOS.get(nome, nome)
 
 
-JOGOS = [j | {"time1": _selecao(j["time1"]), "time2": _selecao(j["time2"])} for j in _carregar("partidas", "partidas")]
+# time1/time2 unificados para as somas; nome1/nome2 guardam o nome da epoca ("Alemanha Ocidental").
+JOGOS = [j | {"time1": _selecao(j["time1"]), "time2": _selecao(j["time2"]), "nome1": j["time1"], "nome2": j["time2"]}
+         for j in _carregar("partidas", "partidas")]
 ARTILHARIA = [a | {"pais": _selecao(a["pais"])} for a in _carregar("artilharia", "artilheiros")]
 SELECOES = sorted({t for j in JOGOS for t in (j["time1"], j["time2"])})
 
@@ -76,17 +78,54 @@ def titulos():
         final = [j for j in jogos if j["fase"].split(" > ")[-1] == "Final"]
         if final:
             campeoes[ano] = _vencedor(final[-1])
-        else:  # 1950: quadrangular final, campeao por pontos (2 por vitoria)
-            pontos = Counter()
-            for j in (j for j in jogos if "Quadrangular" in j["fase"]):
-                v = _vencedor(j)
-                if v:
-                    pontos[v] += 2
-                else:
-                    pontos[j["time1"]] += 1
-                    pontos[j["time2"]] += 1
-            campeoes[ano] = pontos.most_common(1)[0][0]
+        else:  # 1950: quadrangular final, campeao por pontos
+            campeoes[ano] = _pontos_quadrangular(jogos).most_common(1)[0][0]
     return campeoes
+
+
+def _pontos_quadrangular(jogos):
+    """1950 nao teve final: quadrangular em que todos jogam contra todos (2 pontos por vitoria)."""
+    pontos = Counter()
+    for j in (j for j in jogos if "Quadrangular" in j["fase"]):
+        v = _vencedor(j)
+        if v:
+            pontos[v] += 2
+        else:
+            pontos[j["time1"]] += 1
+            pontos[j["time2"]] += 1
+    return pontos
+
+
+def _nome(jogo, selecao):
+    """Nome da epoca de uma selecao do jogo (Alemanha Ocidental em 1954, nao Alemanha)."""
+    return jogo["nome1"] if jogo["time1"] == selecao else jogo["nome2"]
+
+
+def final_de(ano):
+    """Campeao, vice, a final e a disputa do 3o lugar de uma Copa, direto dos dados dos jogos."""
+    try:
+        ano = int(ano)
+    except (TypeError, ValueError):
+        return None
+    jogos = [j for j in JOGOS if j["ano"] == ano]
+    if not jogos:
+        return None
+    final = [j for j in jogos if j["fase"].split(" > ")[-1] == "Final"]
+    terceiro = [j for j in jogos if "terceiro" in j["fase"].lower()]
+    if final:
+        jogo = final[-1]
+        campeao = _vencedor(jogo)
+        vice = jogo["time2"] if campeao == jogo["time1"] else jogo["time1"]
+        texto = (f"{FONTE} Copa de {ano}: campeã {_nome(jogo, campeao)}, vice-campeã {_nome(jogo, vice)}. "
+                 f"Final: {jogo['frase']}")
+    else:  # 1950: o jogo decisivo foi o do quadrangular entre os dois primeiros
+        (campeao, p1), (vice, p2) = _pontos_quadrangular(jogos).most_common(2)
+        jogo = next(j for j in jogos if "Quadrangular" in j["fase"] and {j["time1"], j["time2"]} == {campeao, vice})
+        texto = (f"{FONTE} Copa de {ano}: não houve final; o título foi decidido num quadrangular final por pontos. "
+                 f"Campeã {campeao} ({p1} pontos), vice-campeã {vice} ({p2} pontos). Jogo decisivo: {jogo['frase']}")
+    if terceiro:
+        texto += f" Terceiro lugar: {terceiro[-1]['frase']}"
+    return texto
 
 
 def ranking_titulos():
@@ -194,6 +233,7 @@ FUNCOES = {
     "gols_por_copa": (gols_por_copa, []),
     "maiores_goleadas": (maiores_goleadas, []),
     "penaltis": (penaltis, []),
+    "final_de": (final_de, ["ano"]),  # so no modo agente (o roteador da v2 nao a oferece)
 }
 
 

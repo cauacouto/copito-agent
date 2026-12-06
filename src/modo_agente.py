@@ -51,6 +51,9 @@ FERRAMENTAS = [
                 selecao=("string", "nome da seleção em português (se a pergunta não diz, descubra antes com buscar)")),
     _ferramenta("confronto", "Histórico de jogos entre duas seleções em Copas.",
                 selecao1=("string", "primeira seleção"), selecao2=("string", "segunda seleção")),
+    _ferramenta("final_de", "Campeã, vice-campeã, placar e gols da final de uma Copa, e a disputa do terceiro "
+                "lugar, direto dos dados dos jogos.",
+                ano=("integer", "ano da Copa")),
     _ferramenta("ranking_titulos", "Quantos títulos cada seleção tem."),
     _ferramenta("artilheiros_historicos", "Maiores artilheiros da história, somando todas as Copas."),
     _ferramenta("recordes_em_uma_copa", "Jogadores que fizeram mais gols numa única Copa."),
@@ -67,7 +70,8 @@ REGRAS = (
     "2. Use buscar para fatos de uma Copa ou de um jogo. Use as outras ferramentas para somas e "
     "comparações entre várias Copas.\n"
     "3. Se a pergunta depende de um nome que ela não diz (por exemplo \"o artilheiro de 2026\" ou "
-    "\"a campeã de 2010\"), descubra o nome com buscar e só depois chame a ferramenta de cálculo.\n"
+    "\"a campeã de 2010\"), descubra o nome antes (com final_de para campeã, vice ou terceiro lugar; "
+    "senão com buscar) e só depois chame a ferramenta de cálculo.\n"
     "4. A resposta final usa só o que as ferramentas mostraram e indica o número do trecho entre "
     "colchetes, por exemplo [2].\n"
     f"5. Se as ferramentas não trazem a resposta, responda exatamente: \"{NAO_ENCONTREI}\"\n"
@@ -164,7 +168,9 @@ class AgenteFerramentas:
                 resposta = self.llm.invoke(mensagens)
                 mensagens.append(resposta)
                 if not resposta.tool_calls:  # nao pediu ferramenta: o texto e a resposta final...
-                    fez_calculo = any(t.metadata.get("tipo") == "calculo" for t in trechos)
+                    # final_de so identifica a selecao (1o passo): nao conta como a soma pedida
+                    fez_calculo = any(t.metadata.get("tipo") == "calculo" and t.metadata.get("secao") != "final_de"
+                                      for t in trechos)
                     if trechos and not fez_calculo and not avisou and PEDE_CALCULO.search(pergunta):
                         # ...a menos que falte a soma pedida: avisa e da mais uma rodada
                         avisou = True

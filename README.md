@@ -146,7 +146,7 @@ As respostas de texto sairam praticamente iguais; o ganho foi so de tempo. Erros
 
 ## Modo agente (`--agente`)
 
-`src\modo_agente.py`: o modelo recebe 10 ferramentas (a busca hibrida e as 9 funcoes de calculo) por tool calling do llama.cpp (`--jinja`) e conduz um ciclo de ate 4 passos: chama uma ferramenta, le o resultado, decide se chama outra ou responde. O ciclo e escrito a mao (sem o agente pronto do LangChain). Os trechos de todos os passos recebem numeros unicos, para as citacoes valerem; a verificacao de numeros da v2 continua; resposta sem nenhuma ferramenta vira "Nao encontrei".
+`src\modo_agente.py`: o modelo recebe 11 ferramentas (a busca hibrida, as 9 funcoes de calculo e `final_de`, descrita abaixo) por tool calling do llama.cpp (`--jinja`) e conduz um ciclo de ate 4 passos: chama uma ferramenta, le o resultado, decide se chama outra ou responde. O ciclo e escrito a mao (sem o agente pronto do LangChain). Os trechos de todos os passos recebem numeros unicos, para as citacoes valerem; a verificacao de numeros da v2 continua; resposta sem nenhuma ferramenta vira "Nao encontrei".
 
 Uso: `.\.venv\Scripts\python.exe src\agente.py --agente` (mostra os passos) e `src\avaliar_respostas.py --agente`.
 
@@ -162,14 +162,15 @@ Ajustes, medidos nas 55-60:
 
 Resultado (revisao manual, 2026-12-05):
 
-| | v2 (roteador) | agente | agente + busca com a pergunta |
-|---|---|---|---|
-| Texto (38 com resposta) | 33 certas, 2 parciais, 3 erradas | 31 certas, 2 parciais, 5 erradas | 36 certas, 1 parcial, 1 errada |
-| Calculo (12) | 12/12 | 12/12 | 12/12 |
-| Recusas (4) | 3/4 | 4/4 | 4/4 |
-| Varios passos, usadas no ajuste (6) | 0 (5 recusas, 1 parcial) | 5 | 5 |
-| Varios passos, ineditas (6) | 0 (5 recusas, 1 parcial) | 2 (1 recusa, 3 erradas) | 1 (1 recusa, 4 erradas) |
-| Tempo mediano (perguntas 1-54) | 26 s | 30 s | 36 s |
+| | v2 (roteador) | agente | agente + busca com a pergunta | + `final_de` |
+|---|---|---|---|---|
+| Texto (38 com resposta) | 33 certas, 2 parciais, 3 erradas | 31 certas, 2 parciais, 5 erradas | 36 certas, 1 parcial, 1 errada | 36 certas, 2 erradas |
+| Calculo (12) | 12/12 | 12/12 | 12/12 | 12/12 |
+| Recusas (4) | 3/4 | 4/4 | 4/4 | 4/4 |
+| Varios passos, usadas no ajuste (6) | 0 (5 recusas, 1 parcial) | 5 | 5 | 6 |
+| Varios passos, ineditas 61-66 (6) | 0 (5 recusas, 1 parcial) | 2 (1 recusa, 3 erradas) | 1 (1 recusa, 4 erradas) | 2 (2 recusas, 2 erradas) |
+| Varios passos, lote 3, 67-72 (6) | 0 (6 recusas) | - | - | 4 (1 recusa, 1 errada) |
+| Tempo mediano (perguntas 1-54) | 26 s | 30 s | 36 s | 54 s (ver nota) |
 
 O que se aprendeu:
 - O agente faz o que o roteador nao consegue (encadear busca e calculo) e acertou a recusa de 2030. Mas nas ineditas caiu de 5/6 para 2/6: parte do ganho nas 55-60 era ajuste feito sob medida. Nas ineditas sem palavra de soma ("quantos gols ao todo em Mundiais") o aviso nao dispara e ele para depois da busca.
@@ -185,3 +186,16 @@ Primeira tentativa foi fundir por RRF, como a busca hibrida; nao serviu: RRF pre
 Resultado (66 perguntas, sem nenhum ajuste no meio): o texto foi de 31 para 36 certas, acima da v2 (33); corrigiu 5, 7, 12, 15, 28 e o nome Fuleco (26). Continua errada a 1950 (agora diz empate de 2 a 2); parcial a 4 (placar certo, mas atribui todos os gols alemaes a Muller). Na 20 o agente diz que nao ha informacao sobre ingressos, sem a frase padrao (conta como recusa certa).
 
 Nos varios passos nada melhorou: o ponto fraco e identificar a selecao da primeira busca ("quem sediou 2010" virou Coreia do Sul; "vice de 2014" virou Alemanha; "campea de 1966" virou Portugal), e a partir dai o calculo sai certo sobre a selecao errada. Na 66 chamou `estatisticas_de("Vice-campea de 2018")`, depois Franca, e esgotou os 4 passos (recusou). A 57 errou nesta rodada (disse "primeiro titulo" depois de ver o ranking com 2); oscilacao do modelo entre rodadas.
+
+### Ferramenta `final_de(ano)`
+
+Para atacar esse ponto fraco, `final_de(ano)` (em `src\calculos.py`) devolve, a partir da tabela de jogos, campea, vice, a frase da final e a do jogo de 3o lugar. Em 1950 nao houve final: campea e vice saem dos pontos do quadrangular, e a ferramenta mostra o jogo decisivo. A regra 3 do prompt passou a dizer "descubra o nome antes (com `final_de` para campea, vice ou terceiro lugar; senao com `buscar`)", e `final_de` nao conta como o calculo pedido (o aviso "falta calculo" continua disparando depois dela). O roteador da v2 nao a oferece.
+
+Perguntas novas 67-72 (lote 3, `"inedita": true`), escritas antes de rodar: vice de 1994 -> gols, campea de 1958 x Suecia, vice de 1930 -> titulos, 3o lugar de 2014 -> participacoes, artilheiro de 1990 -> soma, e uma sem palavra de soma (perdedor da final de 2010 -> vitorias). As 61-66 ja tinham influenciado o desenho da ferramenta; as 67-72 sao a medida limpa.
+
+Resultado (72 perguntas, revisao manual, 2026-12-06), na coluna `+ final_de` da tabela acima:
+- O modelo usou `final_de` em 15 perguntas: 10 de texto (finais) e 5 de varios passos. Corrigiu a 1950 (1) e a 57 voltou a acertar (6/6 no ajuste).
+- Lote 3: 4/6 (v2: 0/6, recusou todas). Acertou vice de 1994 (`final_de` -> `estatisticas_de`), vice de 1930 (`final_de` -> aviso -> `ranking_titulos`), 3o lugar de 2014 e Schillaci.
+- Erro novo no texto: a 4 (semifinal Brasil x Alemanha de 2014) chamou `final_de(2014)`, que so traz final e 3o lugar, e o modelo concluiu que "a semifinal nao foi Brasil x Alemanha". A ferramenta certa no lugar errado tira a busca que acertava. A 36 (Messi, 7 gols) disse 4: mesmo caminho de antes (so `buscar`), oscilacao.
+- O que ainda falha: o modelo passa a descricao no lugar do nome, `confronto("Selecao campea de 1958", "Suecia")`, `confronto("Brasil", "Vice-campea de 2014")`, `estatisticas_de("Vice-campea de 2018")` (3 recusas: 65, 66, 68). Na 63 nem chamou `final_de` ("campea de 1966" virou Portugal pela busca), e na 72 parou em `final_de` e respondeu "1 vitoria" (sem palavra de soma, o aviso nao dispara). Proximo passo natural: resolver isso no codigo, quando `achar_selecao` falha e o argumento diz campea/vice/terceiro + ano, chamar `final_de` por conta propria.
+- Tempo: a mediana subiu para 54 s, mas subiu ate nas perguntas so de calculo (25 -> 33 s), que nao mudaram; a rodada teve so 1,3 GB de RAM livre. Repetindo 4 perguntas de busca (3, 5, 7, 10) com 3,7 GB livres: 35-89 s (a 1a inclui a carga do modelo), contra 45-105 s na rodada e 21-43 s antes. Parte da alta e a maquina; parte pode ser o prompt maior (uma ferramenta a mais). Medida de tempo a refazer com a maquina livre.
