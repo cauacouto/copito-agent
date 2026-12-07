@@ -7,13 +7,13 @@
     "recusou (ok)": 4,
     "recusou": 1
   },
-  "tempo_medio_s": 11,
+  "tempo_medio_s": 10,
   "respostas": [
     {
       "id": 1,
       "pergunta": "Quem venceu a Copa de 1950 e qual foi o placar do jogo decisivo?",
       "esperada": "Uruguai, 2 a 1 sobre o Brasil no Maracanã",
-      "resposta": "A Copa de 1950 foi vencida pelo Uruguai, que derrotou o Brasil por 2 a 1 no jogo decisivo[1].",
+      "resposta": "A Copa de 1950 foi vencida pelo Uruguai, que derrotou o Brasil por 2 a 1 no jogo decisivo [1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -69,7 +69,7 @@
       "id": 3,
       "pergunta": "Por que as Copas de 1942 e 1946 não foram realizadas?",
       "esperada": "Por causa da Segunda Guerra Mundial",
-      "resposta": "As Copas de 1942 e 1946 foram canceladas porque a Segunda Guerra Mundial ainda estava em curso e, depois dela, as consequências – como a devastação dos países europeus e a dificuldade de encontrar um anfitrião – impediram a realização do torneio[1][2].",
+      "resposta": "As Copas do Mundo de 1942 e 1946 foram canceladas porque a Segunda Guerra Mundial ainda estava em curso em 1942 e, mesmo após o fim do conflito, suas consequências dificultaram a organização de um novo torneio, levando à suspensão das edições de 1942 e 1946[2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -86,7 +86,6 @@
       "situacao": "certa",
       "segundos": 2,
       "citados": [
-        1,
         2
       ],
       "trechos": [
@@ -100,7 +99,7 @@
       "id": 4,
       "pergunta": "Qual foi o placar de Brasil x Alemanha na semifinal de 2014?",
       "esperada": "Alemanha 7 x 1 Brasil",
-      "resposta": "O placar foi Brasil 1 × 7 Alemanha[1].",
+      "resposta": "O placar foi Brasil 1 × 7 Alemanha[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -115,7 +114,7 @@
       },
       "verificacao": null,
       "situacao": "conferir",
-      "segundos": 2,
+      "segundos": 3,
       "citados": [
         1
       ],
@@ -130,26 +129,30 @@
       "id": 5,
       "pergunta": "Quem marcou o gol do título da Copa de 2026?",
       "esperada": "Ferran Torres, aos 106 minutos, na prorrogação",
-      "resposta": "O gol do título da Copa de 2026 foi marcado por F. Torres (Fernando Torres) aos 106 minutos da prorrogação[1].",
+      "resposta": "O gol do título da Copa do Mundo de 2026 foi marcado por Ferran Torres[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
           {
-            "ferramenta": "final_de",
+            "ferramenta": "buscar",
             "argumentos": {
-              "ano": 2026
+              "ano": 2026,
+              "consulta": "gol do título da Copa de 2026"
             }
           }
         ]
       },
-      "verificacao": "ok",
+      "verificacao": null,
       "situacao": "certa",
-      "segundos": 11,
+      "segundos": 20,
       "citados": [
         1
       ],
       "trechos": [
-        "Cálculo sobre a base > final_de"
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Copa do Mundo FIFA de 2026 > Artilharia",
+        "Final da Copa do Mundo FIFA de 2026 > Introdução",
+        "Copa do Mundo FIFA de 2026 > Artilharia"
       ]
     },
     {
@@ -171,7 +174,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 15,
+      "segundos": 17,
       "citados": [
         1
       ],
@@ -186,7 +189,7 @@
       "id": 7,
       "pergunta": "Quantas seleções participaram da Copa de 2026?",
       "esperada": "48 seleções",
-      "resposta": "A Copa do Mundo de 2026 contou com **48 seleções** participantes[3].",
+      "resposta": "A Copa do Mundo de 2026 contou com **48 seleções** participantes[2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -194,7 +197,7 @@
             "ferramenta": "buscar",
             "argumentos": {
               "ano": 2026,
-              "consulta": "número de seleções participantes"
+              "consulta": "quantas seleções participaram"
             }
           }
         ]
@@ -203,12 +206,12 @@
       "situacao": "certa",
       "segundos": 15,
       "citados": [
-        3
+        2
       ],
       "trechos": [
         "Copa do Mundo FIFA de 2026 > Convocações",
-        "Copa do Mundo FIFA de 2026 > Formato",
         "Copa do Mundo FIFA de 2026 > Introdução",
+        "Copa do Mundo FIFA de 2026 > Formato",
         "Final da Copa do Mundo FIFA de 2026 > Introdução"
       ]
     },
@@ -216,33 +219,37 @@
       "id": 8,
       "pergunta": "Qual foi o placar da final de 1970 e quem marcou os gols do Brasil?",
       "esperada": "Brasil 4 x 1 Itália; gols de Pelé, Gérson, Jairzinho e Carlos Alberto",
-      "resposta": "A final da Copa de 1970 terminou Brasil 4 × 1 Itália, com gols do Brasil marcados por Pelé, Gérson, Jairzinho e Carlos Alberto[1].",
+      "resposta": "A final da Copa de 1970 terminou 4 x 1 a favor do Brasil sobre a Itália, com gols de Pelé (18′), Gérson (66′), Jairzinho (71′) e Carlos Alberto (86′)[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
           {
-            "ferramenta": "final_de",
+            "ferramenta": "buscar",
             "argumentos": {
-              "ano": 1970
+              "ano": 1970,
+              "consulta": "placar da final"
             }
           }
         ]
       },
-      "verificacao": "ok",
-      "situacao": "conferir",
-      "segundos": 11,
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 17,
       "citados": [
         1
       ],
       "trechos": [
-        "Cálculo sobre a base > final_de"
+        "Copa do Mundo FIFA de 1970 > Fase final > Final",
+        "Copa do Mundo FIFA de 1970 > Classificação final",
+        "Copa do Mundo FIFA de 1970 > Fase final > Quartas de final",
+        "Final da Copa do Mundo FIFA de 1970 > Antecedentes"
       ]
     },
     {
       "id": 9,
       "pergunta": "Como foi decidida a final de 1994?",
       "esperada": "0 x 0 após a prorrogação; Brasil venceu a Itália nos pênaltis por 3 x 2",
-      "resposta": "A final de 1994 terminou 0 × 0 após a prorrogação, e o Brasil venceu a Itália nos pênaltis por 3 × 2[1].",
+      "resposta": "A final de 1994 terminou empatada em 0 × 0 após a prorrogação, e o Brasil venceu a Itália nos pênaltis por 3 × 2[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -283,7 +290,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 12,
+      "segundos": 9,
       "citados": [
         1
       ],
@@ -342,7 +349,7 @@
       },
       "verificacao": "ok",
       "situacao": "conferir",
-      "segundos": 7,
+      "segundos": 8,
       "citados": [
         1
       ],
@@ -354,7 +361,7 @@
       "id": 13,
       "pergunta": "Em que estádio foi disputada a final da Copa de 2014?",
       "esperada": "No Maracanã, no Rio de Janeiro",
-      "resposta": "A final da Copa do Mundo de 2014 foi disputada no Estádio Maracanã, no Rio de Janeiro[1].",
+      "resposta": "A final da Copa do Mundo de 2014 foi disputada no Estádio do Maracanã, no Rio de Janeiro[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -369,7 +376,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 19,
+      "segundos": 14,
       "citados": [
         1
       ],
@@ -384,7 +391,7 @@
       "id": 14,
       "pergunta": "Quem venceu a final de 1954 e contra quem?",
       "esperada": "Alemanha Ocidental 3 x 2 Hungria",
-      "resposta": "A final da Copa de 1954 foi vencida pela Alemanha Ocidental, que derrotou a Hungria por 3 x 2[1].",
+      "resposta": "A final da Copa de 1954 foi vencida pela Alemanha Ocidental, que derrotou a Hungria por 3 a 2[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -397,8 +404,8 @@
         ]
       },
       "verificacao": "ok",
-      "situacao": "certa",
-      "segundos": 7,
+      "situacao": "conferir",
+      "segundos": 5,
       "citados": [
         1
       ],
@@ -410,7 +417,7 @@
       "id": 15,
       "pergunta": "Qual foi o placar da disputa do terceiro lugar da Copa de 2026?",
       "esperada": "Inglaterra 6 x 4 França",
-      "resposta": "A disputa do terceiro lugar da Copa de 2026 terminou com Inglaterra vencendo a França por 6 × 4[1].",
+      "resposta": "A disputa do terceiro lugar da Copa de 2026 terminou com a Inglaterra vencendo a França por 6 a 4[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -424,7 +431,7 @@
       },
       "verificacao": "ok",
       "situacao": "conferir",
-      "segundos": 12,
+      "segundos": 5,
       "citados": [
         1
       ],
@@ -436,7 +443,7 @@
       "id": 16,
       "pergunta": "Quantos gols Gerd Müller marcou na Copa de 1970?",
       "esperada": "10 gols",
-      "resposta": "Gerd Müller marcou 10 gols na Copa do Mundo de 1970[1].",
+      "resposta": "Gerd Müller marcou 10 gols na Copa do Mundo de 1970[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -444,14 +451,14 @@
             "ferramenta": "buscar",
             "argumentos": {
               "ano": 1970,
-              "consulta": "Gerd Müller gols"
+              "consulta": "Gerd Müller gols Copa 1970"
             }
           }
         ]
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 9,
+      "segundos": 12,
       "citados": [
         1
       ],
@@ -481,7 +488,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 13,
+      "segundos": 14,
       "citados": [
         1
       ],
@@ -496,7 +503,7 @@
       "id": 18,
       "pergunta": "Quais países sediaram a Copa de 2002?",
       "esperada": "Coreia do Sul e Japão",
-      "resposta": "A Copa do Mundo de 2002 foi sediada pelo Japão e pela Coreia do Sul[1][3]",
+      "resposta": "A Copa do Mundo de 2002 foi sediada pelo Japão e pela Coreia do Sul[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -511,10 +518,9 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 15,
+      "segundos": 7,
       "citados": [
-        1,
-        3
+        1
       ],
       "trechos": [
         "Copa do Mundo FIFA de 2002 > Introdução",
@@ -530,25 +536,13 @@
       "resposta": "Não encontrei essa informação na base.",
       "rota": {
         "tipo": "agente",
-        "passos": [
-          {
-            "ferramenta": "buscar",
-            "argumentos": {
-              "consulta": "salário do técnico da seleção brasileira 2026"
-            }
-          }
-        ]
+        "passos": []
       },
       "verificacao": null,
       "situacao": "recusou (ok)",
-      "segundos": 13,
+      "segundos": 8,
       "citados": [],
-      "trechos": [
-        "Copa do Mundo FIFA de 2026 > Convocações",
-        "Copa do Mundo FIFA de 2026 > Preparativos > Direitos de transmissão > No Brasil",
-        "Copa do Mundo FIFA de 2026 > Preparativos > Direitos de transmissão > Na Argentina",
-        "Copa do Mundo FIFA de 2026 > Arbitragem"
-      ]
+      "trechos": []
     },
     {
       "id": 20,
@@ -569,7 +563,7 @@
       },
       "verificacao": null,
       "situacao": "recusou (ok)",
-      "segundos": 15,
+      "segundos": 22,
       "citados": [],
       "trechos": [
         "Copa do Mundo FIFA de 2014 > Publicidade > Ingressos oficiais",
@@ -589,7 +583,7 @@
       },
       "verificacao": null,
       "situacao": "recusou (ok)",
-      "segundos": 3,
+      "segundos": 1,
       "citados": [],
       "trechos": []
     },
@@ -612,7 +606,7 @@
       },
       "verificacao": null,
       "situacao": "recusou (ok)",
-      "segundos": 15,
+      "segundos": 8,
       "citados": [],
       "trechos": [
         "Copa do Mundo FIFA > Organização > Escolha dos países sede",
@@ -639,7 +633,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 16,
+      "segundos": 14,
       "citados": [
         1
       ],
@@ -654,7 +648,7 @@
       "id": 24,
       "pergunta": "O que aconteceu com a Taça Jules Rimet em 1983?",
       "esperada": "Foi roubada da sede da CBF, no Rio de Janeiro, e nunca foi recuperada",
-      "resposta": "Em 1983 a Taça Jules Rimet foi roubada das instalações da CBF e, poucos dias depois, a imprensa informou que o troféu havia sido derretido para a venda do ouro; posteriormente foi feita uma réplica [2].",
+      "resposta": "Em 1983 a Taça Jules Rimet foi roubada das instalações da CBF e, poucos dias depois, a imprensa informou que o troféu havia sido derretido para vender o ouro; posteriormente foi feita uma réplica [2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -683,27 +677,36 @@
       "id": 25,
       "pergunta": "Por que o Brasil ficou com a posse definitiva da Taça Jules Rimet?",
       "esperada": "Por ter sido o primeiro tricampeão (1958, 1962 e 1970)",
-      "resposta": "Não encontrei essa informação na base.",
+      "resposta": "O regulamento previa que a seleção que conquistasse a Copa três vezes ficaria com a Taça Jules Rimet em definitivo; o Brasil venceu seu terceiro título em 1970 (México) e, por isso, manteve o troféu permanentemente[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
           {
-            "respondeu_sem_ferramenta": "[sem resposta final]"
+            "ferramenta": "buscar",
+            "argumentos": {
+              "consulta": "por que o Brasil ficou com a posse definitiva da Taça Jules Rimet"
+            }
           }
-        ],
-        "erro": "Error code: 400 - Tool call validation failed: tool call validation failed: parameters for tool buscar did not match schema: errors: [`/ano`: expected integer, but got null]"
+        ]
       },
       "verificacao": null,
-      "situacao": "recusou",
-      "segundos": 4,
-      "citados": [],
-      "trechos": []
+      "situacao": "certa",
+      "segundos": 16,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA de 2022 > Introdução",
+        "Final da Copa do Mundo FIFA de 1970 > Detalhes da partida > Pós-Jogo",
+        "Final da Copa do Mundo FIFA de 1962 > Detalhes da partida > Resumo"
+      ]
     },
     {
       "id": 26,
       "pergunta": "Qual foi o mascote da Copa de 2014?",
       "esperada": "Fuleco, um tatu-bola",
-      "resposta": "O mascote da Copa do Mundo de 2014 foi o tatu‑bola chamado **Fuleco**[1]",
+      "resposta": "O mascote da Copa do Mundo de 2014 foi o tatu‑bola chamado **Fuleco**[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -718,7 +721,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 17,
+      "segundos": 15,
       "citados": [
         1
       ],
@@ -748,7 +751,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 12,
+      "segundos": 18,
       "citados": [
         1
       ],
@@ -763,7 +766,7 @@
       "id": 28,
       "pergunta": "Quem era o técnico do Brasil na Copa de 1970?",
       "esperada": "Mário Jorge Lobo Zagallo",
-      "resposta": "O técnico da seleção brasileira na Copa de 1970 foi Mário Zagallo[1].",
+      "resposta": "O técnico da seleção brasileira na Copa do Mundo de 1970 foi Mário Zagallo[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -778,7 +781,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 10,
+      "segundos": 6,
       "citados": [
         1
       ],
@@ -793,13 +796,14 @@
       "id": 29,
       "pergunta": "Por que a Copa de 2022 foi disputada em novembro e dezembro?",
       "esperada": "Por causa das altas temperaturas no Catar no meio do ano",
-      "resposta": "A Copa de 2022 foi realizada entre 20 de novembro e 18 de dezembro porque, no Catar, as temperaturas são muito altas durante o meio do ano, e o torneio foi deslocado para o final do ano para evitar o calor extremo[1].",
+      "resposta": "A Copa de 2022 foi realizada entre 20 de novembro e 18 de dezembro porque, no Catar, as altas temperaturas do meio do ano tornariam o torneio inviável; assim, a FIFA optou por datas mais frescas no final do ano, tornando‑a a primeira Copa disputada nessa época [1].",
       "rota": {
         "tipo": "agente",
         "passos": [
           {
             "ferramenta": "buscar",
             "argumentos": {
+              "ano": 2022,
               "consulta": "por que a Copa de 2022 foi disputada em novembro e dezembro"
             }
           }
@@ -807,7 +811,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 13,
+      "segundos": 16,
       "citados": [
         1
       ],
@@ -822,7 +826,7 @@
       "id": 30,
       "pergunta": "O que foi o Milagre de Berna?",
       "esperada": "A vitória da Alemanha Ocidental sobre a Hungria na final de 1954",
-      "resposta": "O Milagre de Berna foi a final da Copa do Mundo de 1954, disputada em 4 de julho em Berna, na qual a Alemanha Ocidental venceu a Hungria por 3 a 2, surpreendendo o mundo e simbolizando um grande impulso moral para o país após a Segunda Guerra Mundial[1][3]",
+      "resposta": "O Milagre de Berna foi a vitória da Alemanha Ocidental sobre a Hungria por 3 × 2 na final da Copa do Mundo de 1954, disputada em 4 de julho no Estádio Wankdorf, em Berna, que garantiu à Alemanha o título mundial e se tornou um símbolo de recuperação nacional após a Segunda Guerra Mundial[1][3]",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -837,7 +841,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 12,
+      "segundos": 10,
       "citados": [
         1,
         3
@@ -853,7 +857,7 @@
       "id": 31,
       "pergunta": "Que tecnologia de arbitragem estreou na Copa de 2018?",
       "esperada": "O árbitro assistente de vídeo (VAR)",
-      "resposta": "A Copa de 2018 foi a primeira a utilizar o Árbitro Assistente de Vídeo (VAR)[1].",
+      "resposta": "A Copa de 2018 foi a primeira a utilizar o Árbitro Assistente de Vídeo (VAR) [1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -868,7 +872,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 19,
+      "segundos": 15,
       "citados": [
         1
       ],
@@ -883,22 +887,21 @@
       "id": 32,
       "pergunta": "Quais países vão sediar a Copa de 2030?",
       "esperada": "Espanha, Marrocos e Portugal, com os três primeiros jogos na Argentina, no Paraguai e no Uruguai",
-      "resposta": "Os países sede da Copa do Mundo de 2030 serão Espanha, Marrocos e Portugal[1].",
+      "resposta": "A Copa do Mundo de 2030 será disputada em seis países: Espanha, Marrocos e Portugal, além das partidas inaugurais na Argentina, Paraguai e Uruguai[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
           {
             "ferramenta": "buscar",
             "argumentos": {
-              "ano": 2030,
-              "consulta": "países sede da Copa do Mundo de 2030"
+              "consulta": "países sede da Copa de 2030"
             }
           }
         ]
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 10,
+      "segundos": 9,
       "citados": [
         1
       ],
@@ -913,7 +916,7 @@
       "id": 33,
       "pergunta": "Quantas seleções disputaram a primeira Copa do Mundo, em 1930?",
       "esperada": "Treze seleções",
-      "resposta": "Treze seleções disputaram a primeira Copa do Mundo, em 1930[2].",
+      "resposta": "Treze seleções disputaram a primeira Copa do Mundo em 1930[2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -928,7 +931,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 13,
+      "segundos": 9,
       "citados": [
         2
       ],
@@ -943,21 +946,22 @@
       "id": 34,
       "pergunta": "Quais motivos são citados para a Índia não ter disputado a Copa de 1950?",
       "esperada": "Despesas da viagem, falta de preparação, prioridade às Olimpíadas e a proibição de jogar descalço (depois admitida como desculpa)",
-      "resposta": "A Índia desistiu porque não pôde arcar com os custos da viagem, havia problemas na seleção (falta de tempo para preparação), a federação decidiu priorizar as Olimpíadas e a FIFA proibiu o time de jogar descalço, como havia feito em 1948 [2].",
+      "resposta": "A Índia desistiu porque não podia arcar com as despesas da viagem, havia problemas na seleção do time que deixaram pouco tempo de preparação, a federação decidiu priorizar as Olimpíadas e a FIFA proibiu a equipe de jogar descalça, como havia feito em 1948 [2].",
       "rota": {
         "tipo": "agente",
         "passos": [
           {
             "ferramenta": "buscar",
             "argumentos": {
-              "consulta": "motivos Índia não disputou Copa de 1950"
+              "ano": 1950,
+              "consulta": "por que a Índia não participou da Copa de 1950 motivos citados"
             }
           }
         ]
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 12,
+      "segundos": 21,
       "citados": [
         2
       ],
@@ -987,7 +991,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 7,
+      "segundos": 11,
       "citados": [
         1
       ],
@@ -1017,7 +1021,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 14,
+      "segundos": 5,
       "citados": [
         1
       ],
@@ -1047,7 +1051,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 10,
+      "segundos": 4,
       "citados": [
         1
       ],
@@ -1062,7 +1066,7 @@
       "id": 38,
       "pergunta": "Quem foi o artilheiro da Copa de 1934 e quantos gols marcou?",
       "esperada": "Oldřich Nejedlý (Tchecoslováquia), 5 gols",
-      "resposta": "O artilheiro da Copa de 1934 foi Oldřich Nejedlý, que marcou 5 gols[1][2].",
+      "resposta": "O artilheiro da Copa de 1934 foi Oldřich Nejedlý, que marcou 5 gols[1][2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1077,7 +1081,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 12,
+      "segundos": 4,
       "citados": [
         1,
         2
@@ -1093,7 +1097,7 @@
       "id": 39,
       "pergunta": "Quem foi o artilheiro da Copa de 2026?",
       "esperada": "Kylian Mbappé (França), com 10 gols",
-      "resposta": "O artilheiro da Copa de 2026 foi Kylian Mbappé, da França, com 10 gols[1].",
+      "resposta": "O artilheiro da Copa do Mundo de 2026 foi Kylian Mbappé, da França, com 10 gols[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1108,7 +1112,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 6,
+      "segundos": 4,
       "citados": [
         1
       ],
@@ -1138,7 +1142,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 8,
+      "segundos": 12,
       "citados": [
         1
       ],
@@ -1153,7 +1157,7 @@
       "id": 41,
       "pergunta": "Quem foram os artilheiros da Copa de 1994?",
       "esperada": "Hristo Stoichkov (Bulgária) e Oleg Salenko (Rússia), com 6 gols cada",
-      "resposta": "Os artilheiros da Copa de 1994 foram Hristo Stoichkov (Bulgária) e Oleg Salenko (Rússia), ambos com 6 gols[1].",
+      "resposta": "Os artilheiros da Copa de 1994 foram Hristo Stoichkov (Bulgária) e Oleg Salenko (Rússia), cada um com 6 gols[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1161,14 +1165,14 @@
             "ferramenta": "buscar",
             "argumentos": {
               "ano": 1994,
-              "consulta": "artilheiro da Copa de 1994"
+              "consulta": "artilheiro"
             }
           }
         ]
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 9,
+      "segundos": 7,
       "citados": [
         1
       ],
@@ -1183,7 +1187,7 @@
       "id": 42,
       "pergunta": "Quantos gols Eusébio marcou na Copa de 1966?",
       "esperada": "9 gols (artilheiro)",
-      "resposta": "Eusébio marcou 9 gols na Copa do Mundo de 1966[2].",
+      "resposta": "Eusébio marcou 9 gols na Copa do Mundo de 1966[1][2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1198,8 +1202,9 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 11,
+      "segundos": 1,
       "citados": [
+        1,
         2
       ],
       "trechos": [
@@ -1213,31 +1218,21 @@
       "id": 43,
       "pergunta": "Quem é o maior artilheiro da história das Copas do Mundo?",
       "esperada": "Kylian Mbappé, com 22 gols (2018, 2022 e 2026), segundo a base",
-      "resposta": "O maior artilheiro da história das Copas do Mundo é Kylian Mbappé, com 22 gols [1].",
+      "resposta": "Não encontrei essa informação na base.",
       "rota": {
         "tipo": "agente",
         "passos": [
           {
-            "ferramenta": "artilheiros_historicos",
-            "argumentos": {
-              "": {}
-            }
-          },
-          {
-            "ferramenta": "artilheiros_historicos",
-            "argumentos": {}
+            "respondeu_sem_ferramenta": "[sem resposta final]"
           }
-        ]
+        ],
+        "erro": "Error code: 400 - Tool call validation failed: tool call validation failed: attempted to call tool 'artits_historicos' which was not in request.tools"
       },
-      "verificacao": "ok",
-      "situacao": "certa",
-      "segundos": 17,
-      "citados": [
-        1
-      ],
-      "trechos": [
-        "Cálculo sobre a base > artilheiros_historicos"
-      ]
+      "verificacao": null,
+      "situacao": "recusou",
+      "segundos": 2,
+      "citados": [],
+      "trechos": []
     },
     {
       "id": 44,
@@ -1257,7 +1252,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 5,
+      "segundos": 10,
       "citados": [
         1
       ],
@@ -1269,7 +1264,7 @@
       "id": 45,
       "pergunta": "Quantos gols Lionel Messi marcou somando todas as Copas que disputou?",
       "esperada": "21 gols (2006 a 2026)",
-      "resposta": "Lionel Messi marcou 21 gols em Copas do Mundo, somando todas as edições que disputou[1].",
+      "resposta": "Lionel Messi marcou 21 gols em Copas do Mundo ao todo[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1283,7 +1278,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 6,
+      "segundos": 3,
       "citados": [
         1
       ],
@@ -1295,7 +1290,7 @@
       "id": 46,
       "pergunta": "Qual jogador fez mais gols em uma única Copa do Mundo?",
       "esperada": "Just Fontaine, 13 gols em 1958",
-      "resposta": "O recorde de mais gols em uma única Copa do Mundo pertence a Just Fontaine, que marcou 13 gols na edição de 1958[1].",
+      "resposta": "Just Fontaine, da França, marcou 13 gols na Copa do Mundo de 1958, o maior número de gols já registrado por um jogador em uma única edição do torneio[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1304,16 +1299,12 @@
             "argumentos": {
               "": {}
             }
-          },
-          {
-            "ferramenta": "recordes_em_uma_copa",
-            "argumentos": {}
           }
         ]
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 14,
+      "segundos": 3,
       "citados": [
         1
       ],
@@ -1325,7 +1316,7 @@
       "id": 47,
       "pergunta": "Qual seleção tem mais títulos de Copa do Mundo?",
       "esperada": "Brasil, com 5 títulos",
-      "resposta": "A seleção com mais títulos de Copa do Mundo é o Brasil, com 5 conquistas [1].",
+      "resposta": "A seleção com mais títulos é o Brasil, com 5 conquistas [1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1334,16 +1325,12 @@
             "argumentos": {
               "": {}
             }
-          },
-          {
-            "ferramenta": "ranking_titulos",
-            "argumentos": {}
           }
         ]
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 9,
+      "segundos": 4,
       "citados": [
         1
       ],
@@ -1355,14 +1342,14 @@
       "id": 48,
       "pergunta": "Quantas partidas o Brasil venceu em Copas do Mundo, sem contar decisões por pênaltis?",
       "esperada": "79 vitórias",
-      "resposta": "O Brasil venceu 79 partidas em Copas do Mundo, excluindo as decisões por pênaltis [1].",
+      "resposta": "O Brasil venceu 79 partidas em Copas do Mundo, excluindo as decisões por pênaltis[5].",
       "rota": {
         "tipo": "agente",
         "passos": [
           {
-            "ferramenta": "penaltis",
+            "ferramenta": "buscar",
             "argumentos": {
-              "": {}
+              "consulta": "Brasil vitória nos pênaltis Copa do Mundo"
             }
           },
           {
@@ -1375,11 +1362,15 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 10,
+      "segundos": 21,
       "citados": [
-        1
+        5
       ],
       "trechos": [
+        "Copa do Mundo FIFA > Estatísticas e recordes > Países",
+        "Copa do Mundo FIFA > Estatísticas e recordes > Países",
+        "Copa do Mundo FIFA de 1994 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 1994 > Partida > Disputa por pênaltis",
         "Cálculo sobre a base > estatisticas_de"
       ]
     },
@@ -1387,7 +1378,7 @@
       "id": 49,
       "pergunta": "Quantos gols o Brasil marcou somando todas as Copas do Mundo?",
       "esperada": "247 gols",
-      "resposta": "O Brasil marcou **247 gols** em todas as Copas do Mundo [1].",
+      "resposta": "O Brasil marcou 247 gols em todas as Copas do Mundo [1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1401,7 +1392,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 5,
+      "segundos": 12,
       "citados": [
         1
       ],
@@ -1413,7 +1404,7 @@
       "id": 50,
       "pergunta": "Qual foi a maior goleada da história das Copas?",
       "esperada": "Hungria 10 x 1 El Salvador (1982); também 9 x 0 em Hungria x Coreia do Sul (1954) e Iugoslávia x Zaire (1974)",
-      "resposta": "A maior goleada foi a vitória da Hungria por 10 x 1 sobre El Salvador na Copa de 1982[1].",
+      "resposta": "A maior goleada foi a vitória da Hungria por 10 a 1 sobre El Salvador na Copa de 1982[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1422,16 +1413,12 @@
             "argumentos": {
               "": {}
             }
-          },
-          {
-            "ferramenta": "maiores_goleadas",
-            "argumentos": {}
           }
         ]
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 10,
+      "segundos": 2,
       "citados": [
         1
       ],
@@ -1443,7 +1430,7 @@
       "id": 51,
       "pergunta": "Qual Copa do Mundo teve a maior média de gols por jogo?",
       "esperada": "1954, com 5,38 gols por jogo",
-      "resposta": "A Copa do Mundo de 1954 registrou a maior média de gols por jogo, com 5,38 gols por partida [1].",
+      "resposta": "A Copa do Mundo de 1954 teve a maior média de gols por jogo, com 140 gols em 26 partidas (média de 5,38)[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1452,16 +1439,12 @@
             "argumentos": {
               "": {}
             }
-          },
-          {
-            "ferramenta": "gols_por_copa",
-            "argumentos": {}
           }
         ]
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 16,
+      "segundos": 3,
       "citados": [
         1
       ],
@@ -1482,16 +1465,12 @@
             "argumentos": {
               "": {}
             }
-          },
-          {
-            "ferramenta": "penaltis",
-            "argumentos": {}
           }
         ]
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 15,
+      "segundos": 4,
       "citados": [
         1
       ],
@@ -1503,7 +1482,7 @@
       "id": 53,
       "pergunta": "Quantas vezes Brasil e Argentina se enfrentaram em Copas e quem venceu mais?",
       "esperada": "4 jogos: Brasil 2 vitórias, Argentina 1, e 1 empate",
-      "resposta": "Brasil e Argentina se enfrentaram 4 vezes em Copas, com 2 vitórias do Brasil, 1 da Argentina e 1 empate; portanto o Brasil venceu mais vezes[1].",
+      "resposta": "Brasil e Argentina se enfrentaram 4 vezes em Copas, com 2 vitórias do Brasil, 1 da Argentina e 1 empate. O Brasil venceu mais vezes. [1]",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1518,7 +1497,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 7,
+      "segundos": 4,
       "citados": [
         1
       ],
@@ -1539,16 +1518,12 @@
             "argumentos": {
               "": {}
             }
-          },
-          {
-            "ferramenta": "gols_por_copa",
-            "argumentos": {}
           }
         ]
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 15,
+      "segundos": 5,
       "citados": [
         1
       ],
@@ -1560,7 +1535,7 @@
       "id": 55,
       "pergunta": "Quantos gols o artilheiro da Copa de 2026 marcou somando todas as Copas?",
       "esperada": "Kylian Mbappé, 22 gols (4 em 2018, 8 em 2022, 10 em 2026)",
-      "resposta": "Kylian Mbappé marcou 22 gols somando todas as Copas do Mundo [5].",
+      "resposta": "Kylian Mbappé marcou 22 gols somando todas as Copas do Mundo. [5]",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1581,7 +1556,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 13,
+      "segundos": 8,
       "citados": [
         5
       ],
@@ -1618,7 +1593,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 8,
+      "segundos": 9,
       "citados": [
         5
       ],
@@ -1634,7 +1609,7 @@
       "id": 57,
       "pergunta": "Quantos títulos tem a seleção campeã da Copa de 2010?",
       "esperada": "Espanha, 2 títulos (2010 e 2026)",
-      "resposta": "A seleção campeã da Copa de 2010, a Espanha, possui 2 títulos mundiais[1][2].",
+      "resposta": "A seleção campeã da Copa de 2010, a Espanha, possui **2 títulos** mundiais[1][2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1652,7 +1627,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 15,
+      "segundos": 11,
       "citados": [
         1,
         2
@@ -1666,7 +1641,7 @@
       "id": 58,
       "pergunta": "Quantos títulos tem a seleção que venceu a final de 1954?",
       "esperada": "Alemanha Ocidental; somada à Alemanha, 4 títulos (1954, 1974, 1990 e 2014)",
-      "resposta": "A seleção que venceu a final de 1954 (Alemanha Ocidental) tem **4 títulos** de Copa do Mundo[1][2]",
+      "resposta": "A Alemanha tem **4 títulos** de Copa do Mundo[1][2]",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1684,7 +1659,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 15,
+      "segundos": 11,
       "citados": [
         1,
         2
@@ -1698,7 +1673,7 @@
       "id": 59,
       "pergunta": "Quantas vezes a seleção campeã de 2022 enfrentou a França em Copas?",
       "esperada": "Argentina, 4 jogos (2 vitórias da Argentina, 1 da França e 1 empate)",
-      "resposta": "A seleção campeã de 2022 (Argentina) enfrentou a França em Copas do Mundo **4 vezes**[1][2]",
+      "resposta": "A seleção campeã de 2022 (Argentina) enfrentou a França em Copas do Mundo **4 vezes**[2][1].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1719,7 +1694,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 15,
+      "segundos": 12,
       "citados": [
         1,
         2
@@ -1766,7 +1741,7 @@
       "id": 61,
       "pergunta": "O artilheiro da Copa de 2002 fez quantos gols ao todo em Mundiais?",
       "esperada": "Ronaldo, 15 gols (4 em 1998, 8 em 2002, 3 em 2006)",
-      "resposta": "Ronaldo, artilheiro da Copa de 2002, marcou 15 gols ao todo em Copas do Mundo [5].",
+      "resposta": "Ronaldo marcou 15 gols ao todo em Copas do Mundo[5].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1787,7 +1762,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 12,
+      "segundos": 14,
       "citados": [
         5
       ],
@@ -1803,7 +1778,7 @@
       "id": 62,
       "pergunta": "Quantas participações em Copas tem a seleção que sediou a Copa de 2010?",
       "esperada": "África do Sul, 4 participações",
-      "resposta": "A seleção da África do Sul tem 4 participações em Copas do Mundo [5].",
+      "resposta": "A seleção que sediou a Copa de 2010, a África do Sul, tem **4 participações** em Copas do Mundo [9].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1811,7 +1786,14 @@
             "ferramenta": "buscar",
             "argumentos": {
               "ano": 2010,
-              "consulta": "país sede da Copa do Mundo de 2010"
+              "consulta": "sede"
+            }
+          },
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": null,
+              "consulta": "participações da seleção da África do Sul Copa do Mundo"
             }
           },
           {
@@ -1824,15 +1806,19 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 23,
+      "segundos": 26,
       "citados": [
-        5
+        9
       ],
       "trechos": [
         "Copa do Mundo FIFA de 2010 > Seleções classificadas",
         "Copa do Mundo FIFA de 2010 > Preparativos",
         "Copa do Mundo FIFA de 2010 > Seleções classificadas",
-        "Final da Copa do Mundo FIFA de 2010 > Introdução",
+        "Copa do Mundo FIFA de 2010 > Árbitros",
+        "Copa do Mundo FIFA de 2026 > Fase de grupos > Grupo A",
+        "Copa do Mundo FIFA de 1998 > Artilharia",
+        "Copa do Mundo FIFA de 1982 > Eliminatórias > Seleções Qualificadas",
+        "Copa do Mundo FIFA de 1998 > Seleções participantes",
         "Cálculo sobre a base > estatisticas_de"
       ]
     },
@@ -1840,23 +1826,10 @@
       "id": 63,
       "pergunta": "Quantos gols a seleção campeã de 1966 já marcou em Mundiais?",
       "esperada": "Inglaterra, 124 gols",
-      "resposta": "A seleção campeã de 1966, a Inglaterra, já marcou **124 gols** em todas as Copas do Mundo que disputou[6].",
+      "resposta": "A seleção campeã de 1966, a Inglaterra, marcou 124 gols em todas as Copas do Mundo que disputou[1].",
       "rota": {
         "tipo": "agente",
         "passos": [
-          {
-            "ferramenta": "buscar",
-            "argumentos": {
-              "ano": 1966,
-              "consulta": "campeã"
-            }
-          },
-          {
-            "ferramenta": "final_de",
-            "argumentos": {
-              "ano": 1966
-            }
-          },
           {
             "ferramenta": "estatisticas_de",
             "argumentos": {
@@ -1867,16 +1840,11 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 18,
+      "segundos": 9,
       "citados": [
-        6
+        1
       ],
       "trechos": [
-        "Copa do Mundo FIFA de 1966 > Artilharia",
-        "Copa do Mundo FIFA de 1966 > Artilharia",
-        "Copa do Mundo FIFA de 1966 > Artilharia",
-        "Copa do Mundo FIFA de 1966 > Artilharia",
-        "Cálculo sobre a base > final_de",
         "Cálculo sobre a base > estatisticas_de"
       ]
     },
@@ -1902,7 +1870,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 12,
+      "segundos": 17,
       "citados": [
         1,
         2
@@ -1937,7 +1905,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 15,
+      "segundos": 12,
       "citados": [
         1,
         2
@@ -1951,7 +1919,7 @@
       "id": 66,
       "pergunta": "Quantas vitórias em Copas tem a seleção vice-campeã de 2018?",
       "esperada": "Croácia, 15 vitórias",
-      "resposta": "A seleção vice‑campeã de 2018, a Croácia, tem 15 vitórias em Copas do Mundo [2].",
+      "resposta": "A seleção vice‑campeã de 2018, a Croácia, tem **15 vitórias** em Copas do Mundo [2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1984,7 +1952,7 @@
       "id": 67,
       "pergunta": "Quantos gols em Copas tem a seleção vice-campeã de 1994?",
       "esperada": "Itália, 128 gols",
-      "resposta": "A seleção vice‑campeã de 1994, a Itália, marcou 128 gols em Copas do Mundo [2].",
+      "resposta": "A seleção vice‑campeã de 1994 foi a Itália, que marcou 128 gols em todas as Copas do Mundo que disputou[1][2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -2004,8 +1972,9 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 15,
+      "segundos": 10,
       "citados": [
+        1,
         2
       ],
       "trechos": [
@@ -2017,14 +1986,15 @@
       "id": 68,
       "pergunta": "Quantas vezes a seleção campeã de 1958 enfrentou a Suécia em Copas?",
       "esperada": "Brasil, 7 jogos (5 vitórias do Brasil e 2 empates)",
-      "resposta": "A seleção campeã de 1958 (Brasil) enfrentou a Suécia em Copas 7 vezes[2].",
+      "resposta": "A seleção campeã de 1958 (Brasil) enfrentou a Suécia em Copas 7 vezes[5].",
       "rota": {
         "tipo": "agente",
         "passos": [
           {
-            "ferramenta": "final_de",
+            "ferramenta": "buscar",
             "argumentos": {
-              "ano": 1958
+              "ano": 1958,
+              "consulta": "campeã"
             }
           },
           {
@@ -2038,12 +2008,15 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 14,
+      "segundos": 17,
       "citados": [
-        2
+        5
       ],
       "trechos": [
-        "Cálculo sobre a base > final_de",
+        "Copa do Mundo FIFA de 1958 > Fase final > Final",
+        "Copa do Mundo FIFA de 1958 > Artilharia",
+        "Final da Copa do Mundo FIFA de 1958 > Introdução",
+        "Copa do Mundo FIFA de 1958 > Introdução",
         "Cálculo sobre a base > confronto"
       ]
     },
@@ -2069,7 +2042,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 13,
+      "segundos": 9,
       "citados": [
         1,
         2
@@ -2083,7 +2056,7 @@
       "id": 70,
       "pergunta": "Quantas participações em Copas tem a seleção que ficou em terceiro lugar em 2014?",
       "esperada": "Países Baixos, 12 participações",
-      "resposta": "A seleção que ficou em terceiro lugar em 2014 (Países Baixos) tem 12 participações em Copas do Mundo[2].",
+      "resposta": "A seleção que ficou em terceiro lugar em 2014 (Países Baixos) tem **12 participações** em Copas do Mundo[2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -2103,7 +2076,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 8,
+      "segundos": 15,
       "citados": [
         2
       ],
@@ -2116,7 +2089,7 @@
       "id": 71,
       "pergunta": "Quantos gols o artilheiro da Copa de 1990 marcou somando todas as Copas?",
       "esperada": "Salvatore Schillaci, 6 gols (todos em 1990)",
-      "resposta": "Salvatore Schillaci marcou 6 gols somando todas as Copas do Mundo [5].",
+      "resposta": "Salvatore Schillaci marcou 6 gols somando todas as Copas do Mundo[1][5]",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -2137,8 +2110,9 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 10,
+      "segundos": 9,
       "citados": [
+        1,
         5
       ],
       "trechos": [
@@ -2173,7 +2147,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 13,
+      "segundos": 10,
       "citados": [
         2
       ],
@@ -2186,7 +2160,7 @@
       "id": 73,
       "pergunta": "Quantos gols em Copas tem a seleção que ficou em terceiro lugar em 2022?",
       "esperada": "Croácia, 49 gols",
-      "resposta": "A Croácia marcou 49 gols em todas as Copas do Mundo que disputou [2].",
+      "resposta": "A Croácia marcou 49 gols em todas as Copas do Mundo que disputou[2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -2206,7 +2180,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 15,
+      "segundos": 11,
       "citados": [
         2
       ],
@@ -2219,7 +2193,7 @@
       "id": 74,
       "pergunta": "Quantas vezes a seleção derrotada na final de 1986 enfrentou a Argentina em Mundiais?",
       "esperada": "Alemanha (Ocidental), 7 jogos (4 vitórias da Alemanha, 1 da Argentina e 2 empates)",
-      "resposta": "A seleção derrotada na final de 1986 (Alemanha) enfrentou a Argentina em Copas do Mundo **7 vezes**[1][2]",
+      "resposta": "A seleção derrotada na final de 1986 (Alemanha) enfrentou a Argentina em Copas do Mundo **7 vezes** [2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -2240,9 +2214,8 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 15,
+      "segundos": 12,
       "citados": [
-        1,
         2
       ],
       "trechos": [
@@ -2254,7 +2227,7 @@
       "id": 75,
       "pergunta": "Quantos títulos mundiais tem a seleção que venceu a Copa de 1934?",
       "esperada": "Itália, 4 títulos (1934, 1938, 1982 e 2006)",
-      "resposta": "A seleção que venceu a Copa de 1934 foi a Itália, que possui **4 títulos mundiais**[1][2]",
+      "resposta": "A seleção que venceu a Copa de 1934 foi a Itália, que possui **4 títulos mundiais** [1][2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -2272,7 +2245,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 16,
+      "segundos": 12,
       "citados": [
         1,
         2
@@ -2300,7 +2273,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 6,
+      "segundos": 2,
       "citados": [
         1
       ],
@@ -2312,7 +2285,7 @@
       "id": 77,
       "pergunta": "O jogador que marcou o gol do título de 2014 fez quantos gols em Copas ao todo?",
       "esperada": "Mario Götze, 2 gols (ambos em 2014)",
-      "resposta": "Mario Götze marcou 2 gols em Copas do Mundo ao todo. [5]",
+      "resposta": "Mario Götze marcou 2 gols em Copas do Mundo ao todo [5].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -2320,7 +2293,7 @@
             "ferramenta": "buscar",
             "argumentos": {
               "ano": 2014,
-              "consulta": "gol da final"
+              "consulta": "autor do gol da final"
             }
           },
           {
@@ -2333,15 +2306,15 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 16,
+      "segundos": 10,
       "citados": [
         5
       ],
       "trechos": [
         "Copa do Mundo FIFA de 2014 > Estatísticas > Artilharia",
         "Copa do Mundo FIFA de 2014 > Artilharia",
-        "Copa do Mundo FIFA de 2014 > Fase final > Quartas de final",
         "Copa do Mundo FIFA de 2014 > Artilharia",
+        "Copa do Mundo FIFA de 2014 > Estatísticas > Classificação final",
         "Cálculo sobre a base > gols_de"
       ]
     },
@@ -2349,14 +2322,15 @@
       "id": 78,
       "pergunta": "Quantas derrotas em Copas tem a vice-campeã de 1998?",
       "esperada": "Brasil, 20 derrotas",
-      "resposta": "A seleção vice‑campeã de 1998 foi o Brasil, que tem 20 derrotas em Copas do Mundo [1][2].",
+      "resposta": "A seleção brasileira, vice‑campeã da Copa de 1998, acumula 20 derrotas em Copas do Mundo [1][5].",
       "rota": {
         "tipo": "agente",
         "passos": [
           {
-            "ferramenta": "final_de",
+            "ferramenta": "buscar",
             "argumentos": {
-              "ano": 1998
+              "ano": 1998,
+              "consulta": "vice-campeã"
             }
           },
           {
@@ -2369,13 +2343,16 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 11,
+      "segundos": 16,
       "citados": [
         1,
-        2
+        5
       ],
       "trechos": [
-        "Cálculo sobre a base > final_de",
+        "Copa do Mundo FIFA de 1998 > Introdução",
+        "Copa do Mundo FIFA de 1998 > Artilharia",
+        "Final da Copa do Mundo FIFA de 1998 > Pós-jogo",
+        "Copa do Mundo FIFA de 1998 > Introdução",
         "Cálculo sobre a base > estatisticas_de"
       ]
     },
@@ -2383,7 +2360,7 @@
       "id": 79,
       "pergunta": "Quantos títulos tem a seleção que sediou a Copa de 1978?",
       "esperada": "Argentina, 3 títulos (1978, 1986 e 2022)",
-      "resposta": "A seleção que sediou a Copa de 1978, a Argentina, possui **3 títulos** de Copa do Mundo[5].",
+      "resposta": "A Argentina, que sediou a Copa de 1978, possui **3 títulos** mundiais[1][5]",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -2391,7 +2368,7 @@
             "ferramenta": "buscar",
             "argumentos": {
               "ano": 1978,
-              "consulta": "país sede"
+              "consulta": "sede"
             }
           },
           {
@@ -2402,14 +2379,15 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 21,
+      "segundos": 13,
       "citados": [
+        1,
         5
       ],
       "trechos": [
         "Copa do Mundo FIFA de 1978 > Introdução",
-        "Copa do Mundo FIFA de 1978 > Sorteio",
         "Final da Copa do Mundo FIFA de 1978 > Introdução",
+        "Copa do Mundo FIFA de 1978 > Artilharia",
         "Copa do Mundo FIFA de 1978 > Curiosidades",
         "Cálculo sobre a base > ranking_titulos"
       ]
@@ -2418,14 +2396,15 @@
       "id": 80,
       "pergunta": "A campeã de 2010 disputou quantos jogos em Mundiais?",
       "esperada": "Espanha, 75 jogos",
-      "resposta": "A seleção campeã de 2010, a Espanha, disputou **75 jogos** em Copas do Mundo[2].",
+      "resposta": "A seleção campeã de 2010, a Espanha, disputou **75 jogos** em Copas do Mundo ao todo[5].",
       "rota": {
         "tipo": "agente",
         "passos": [
           {
-            "ferramenta": "final_de",
+            "ferramenta": "buscar",
             "argumentos": {
-              "ano": 2010
+              "ano": 2010,
+              "consulta": "campeã"
             }
           },
           {
@@ -2438,12 +2417,15 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 16,
+      "segundos": 21,
       "citados": [
-        2
+        5
       ],
       "trechos": [
-        "Cálculo sobre a base > final_de",
+        "Copa do Mundo FIFA de 2010 > Seleções classificadas",
+        "Copa do Mundo FIFA de 2010 > Seleções classificadas",
+        "Final da Copa do Mundo FIFA de 2010 > Dados históricos",
+        "Final da Copa do Mundo FIFA de 2010 > Introdução",
         "Cálculo sobre a base > estatisticas_de"
       ]
     }

@@ -7,6 +7,7 @@ Uso: python src/avaliar_respostas.py [--ids 1 2 3] [--modelo arquivo.gguf] [--pe
 """
 import argparse
 import json
+import re
 import time
 
 from agente import Agente
@@ -30,6 +31,8 @@ def classificar(pergunta, resposta):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ids", type=int, nargs="*")
+    parser.add_argument("--perguntas", default="perguntas.json",
+                        help="arquivo em avaliacao/ (ex.: atalhos.json: atalhos do site e perguntas fora do tema)")
     parser.add_argument("--provedor", choices=["local", *PROVEDORES], default="local",
                         help="local (llama-server) ou uma API; a chave fica no .env")
     parser.add_argument("--modelo", help=f"local: arquivo .gguf em modelos/ (padrao {MODELO.name}); API: nome do modelo")
@@ -54,7 +57,9 @@ def main():
         nome += "_agente"
     print(f"modelo: {rotulo}, estilo: {nome}", flush=True)
 
-    perguntas = json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
+    perguntas = json.loads((PASTA_AVALIACAO / args.perguntas).read_text(encoding="utf-8"))
+    if args.perguntas != "perguntas.json":
+        nome += "_" + args.perguntas.removesuffix(".json")
     if args.ids:
         perguntas = [p for p in perguntas if p["id"] in args.ids]
     resultados = []
@@ -70,7 +75,9 @@ def main():
             try:
                 r = agente.responder(p["pergunta"])
             except Exception as erro:  # ex.: 429 por limite diario da API; guarda o que ja foi feito
-                interrompida = f"parou na pergunta {p['id']}: {type(erro).__name__}: {str(erro)[:200]}"
+                # sem o ID da organizacao que o Groq poe na mensagem: o arquivo vai para o Git
+                texto_erro = re.sub(r"org_[A-Za-z0-9]+", "org_…", str(erro))[:200]
+                interrompida = f"parou na pergunta {p['id']}: {type(erro).__name__}: {texto_erro}"
                 print(f"\n{interrompida}", flush=True)
                 break
             segundos = round(time.time() - inicio)

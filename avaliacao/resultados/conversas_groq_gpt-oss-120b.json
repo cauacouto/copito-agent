@@ -1,0 +1,180 @@
+{
+  "modelo": "groq_gpt-oss-120b",
+  "resumo": {
+    "1a pergunta": {
+      "certa": 5
+    },
+    "continuacao": {
+      "certa": 5
+    }
+  },
+  "respostas": [
+    {
+      "conversa": "c1",
+      "turno": 1,
+      "pergunta": "Quem foi a campeã da Copa de 2014?",
+      "esperada": "Alemanha",
+      "resposta": "A campeã da Copa de 2014 foi a Alemanha[1].",
+      "situacao": "certa",
+      "passos": [
+        {
+          "ferramenta": "final_de",
+          "argumentos": {
+            "ano": 2014
+          }
+        }
+      ]
+    },
+    {
+      "conversa": "c1",
+      "turno": 2,
+      "pergunta": "E quantos títulos ela tem?",
+      "esperada": "4 títulos (1954, 1974, 1990, 2014)",
+      "resposta": "A Alemanha tem 4 títulos de Copa do Mundo [1].",
+      "situacao": "certa",
+      "passos": [
+        {
+          "ferramenta": "ranking_titulos",
+          "argumentos": {
+            "": {}
+          }
+        }
+      ]
+    },
+    {
+      "conversa": "c2",
+      "turno": 1,
+      "pergunta": "Me conta a final de 2022",
+      "esperada": "Argentina 3 x 3 França, Argentina nos pênaltis por 4 a 2",
+      "resposta": "A final da Copa do Mundo de 2022, disputada em 18 de dezembro no Estádio Nacional de Lusail, terminou empatada em 3 × 3 entre Argentina e França; a Argentina venceu nos pênaltis por 4 × 2 e sagrou‑se campeã[1].",
+      "situacao": "certa",
+      "passos": [
+        {
+          "ferramenta": "final_de",
+          "argumentos": {
+            "ano": 2022
+          }
+        }
+      ]
+    },
+    {
+      "conversa": "c2",
+      "turno": 2,
+      "pergunta": "Quais foram os jogos da campanha da Argentina nessa Copa?",
+      "esperada": "7 jogos, começando com a derrota de 2 x 1 para a Arábia Saudita",
+      "resposta": "A campanha da Argentina na Copa de 2022 teve os seguintes jogos:\n\n- Grupo C: Argentina 1 × 2 Arábia Saudita  \n- Grupo C: Argentina 2 × 0 México  \n- Grupo C: Polônia 0 × 2 Argentina  \n- Oitavas de final: Argentina 2 × 1 Austrália  \n- Quartas‑de‑final: Países Baixos 2 × 2 Argentina (Argentina venceu nos pênaltis)  \n- Semifinal: Argentina 3 × 0 Croácia  \n- Final: Argentina 3 × 3 França (Argentina venceu nos pênaltis)  \n\n[1]",
+      "situacao": "certa",
+      "passos": [
+        {
+          "ferramenta": "campanha",
+          "argumentos": {
+            "ano": 2022,
+            "selecao": "Argentina"
+          }
+        }
+      ]
+    },
+    {
+      "conversa": "c3",
+      "turno": 1,
+      "pergunta": "Quem foi o artilheiro da Copa de 2018?",
+      "esperada": "Harry Kane, 6 gols",
+      "resposta": "O artilheiro da Copa de 2018 foi Harry Kane, da Inglaterra, com 6 gols[1].",
+      "situacao": "certa",
+      "passos": [
+        {
+          "ferramenta": "buscar",
+          "argumentos": {
+            "ano": 2018,
+            "consulta": "artilheiro"
+          }
+        }
+      ]
+    },
+    {
+      "conversa": "c3",
+      "turno": 2,
+      "pergunta": "E na Copa de 2022?",
+      "esperada": "Kylian Mbappé, 8 gols",
+      "resposta": "O artilheiro da Copa de 2022 foi Kylian Mbappé, da França, com 8 gols[2].",
+      "situacao": "certa",
+      "passos": [
+        {
+          "ferramenta": "buscar",
+          "argumentos": {
+            "ano": 2022,
+            "consulta": "artilheiro"
+          }
+        }
+      ]
+    },
+    {
+      "conversa": "c4",
+      "turno": 1,
+      "pergunta": "Quem sediou a Copa de 2010?",
+      "esperada": "África do Sul",
+      "resposta": "A Copa do Mundo de 2010 foi sediada pela África do Sul[1].",
+      "situacao": "certa",
+      "passos": [
+        {
+          "ferramenta": "buscar",
+          "argumentos": {
+            "ano": 2010,
+            "consulta": "sede"
+          }
+        }
+      ]
+    },
+    {
+      "conversa": "c4",
+      "turno": 2,
+      "pergunta": "E como a seleção da casa foi nessa Copa?",
+      "esperada": "Eliminada na fase de grupos (1 vitória, 1 empate, 1 derrota)",
+      "resposta": "Na Copa de 2010 a seleção da casa, África do Sul, jogou 3 partidas, venceu 1, empatou 1 e perdeu 1, marcou 3 gols e sofreu 5, sendo eliminada na fase de grupos[1].",
+      "situacao": "certa",
+      "passos": [
+        {
+          "ferramenta": "campanha",
+          "argumentos": {
+            "ano": 2010,
+            "selecao": "África do Sul"
+          }
+        }
+      ]
+    },
+    {
+      "conversa": "c5",
+      "turno": 1,
+      "pergunta": "Quantas vezes Brasil e Argentina se enfrentaram em Copas?",
+      "esperada": "4 jogos",
+      "resposta": "Brasil e Argentina se enfrentaram 4 vezes em Copas do Mundo [1].",
+      "situacao": "certa",
+      "passos": [
+        {
+          "ferramenta": "confronto",
+          "argumentos": {
+            "selecao1": "Brasil",
+            "selecao2": "Argentina"
+          }
+        }
+      ]
+    },
+    {
+      "conversa": "c5",
+      "turno": 2,
+      "pergunta": "E quem venceu mais esses jogos?",
+      "esperada": "O Brasil, com 2 vitórias (Argentina 1, 1 empate)",
+      "resposta": "O Brasil venceu mais, com 2 vitórias contra 1 da Argentina (e 1 empate)[1].",
+      "situacao": "certa",
+      "passos": [
+        {
+          "ferramenta": "confronto",
+          "argumentos": {
+            "selecao1": "Brasil",
+            "selecao2": "Argentina"
+          }
+        }
+      ]
+    }
+  ]
+}

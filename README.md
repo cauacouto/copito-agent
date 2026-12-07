@@ -269,6 +269,23 @@ Mudancas no agente desde a rodada anterior: ferramenta `campanha` (12 ferramenta
 
 Os varios passos cairam de 20 para 17 de 26. O Gemma passou a chamar `final_de` em 23 perguntas (antes 15), inclusive onde nao serve: `final_de(1983)` para o roubo da Jules Rimet (24, recusou) e `final_de(2014)` para a semifinal (4). Nos outros erros novos ele leu mal o calculo certo: 59 ("tres partidas" com o confronto mostrando 4 jogos), 64 ("primeiro titulo" depois de `estatisticas_de` mostrar 2), 68 ("4 Copas" com 7 jogos), 61 (parou depois da busca). `campanha` nao foi usada (nenhuma pergunta pede). Hipotese: o modelo de 2B fica pior a cada ferramenta e frase a mais no prompt; a descricao de `final_de` com "Sede" o atrai para perguntas que nao sao sobre final. Os numeros dos cards do site nao dependem disso (vem de `dados_final`).
 
+### gpt-oss-120b depois das mudancas para o site (producao; revisao manual, 2026-12-07)
+
+O site hospedado usa o gpt-oss; o Gemma fica como referencia local (decisao de 2026-12-07: o desempenho dele em varios passos nao serve para producao).
+
+| | gpt-oss, rodada anterior | gpt-oss, agora |
+|---|---|---|
+| Texto (38) | 37 + 1 erro tecnico (25) | 38/38 |
+| Calculo (12) | 12/12 | 11/12 (43: erro tecnico, ver abaixo) |
+| Recusas (4) | 4/4 | 4/4 |
+| Varios passos (26) | 26/26 | 26/26 |
+| Tempo mediano (1-54) | 11,5 s | 8,5 s |
+
+- Conversas com continuacao (`avaliacao\conversas.json`, `src\avaliar_conversas.py`): 5 conversas de 2 perguntas em que a 2a depende da 1a ("Quem foi a campea de 2014?" -> "E quantos titulos ela tem?"; "Quem sediou 2010?" -> "E como a selecao da casa foi nessa Copa?"). Cada pergunta vai com o historico, como no site: 10/10. Entendeu "ela", "nessa Copa", "a selecao da casa", "esses jogos"; usou `campanha` para os jogos da Argentina em 2022.
+- Atalhos do site e perguntas fora do tema (`avaliacao\atalhos.json`, com `--perguntas atalhos.json`): a rodada parou na pergunta 107 pelo limite diario de tokens do Groq (o arquivo `..._atalhos_parcial.json` guardou as 6 feitas): 5 certas; "Maiores artilheiros" recusou pelo mesmo erro tecnico da 43. As outras 8 de atalho e as 6 fora do tema ficam para a proxima cota.
+- Erro tecnico: o gpt-oss escreve `artits_historicos` no lugar de `artilheiros_historicos`, nas duas vezes (43 e 104): nao e acaso. O Groq valida a chamada e recusa a resposta inteira (400, "Tool call validation failed"). `_invocar` (em `src\modo_agente.py`) le na mensagem de erro o nome tentado; se ele parece o de uma ferramenta sem parametros (6 das 12), refaz a chamada com o nome certo (o passo registra `nome_corrigido`); senao, chama o modelo mais uma vez. Testado com um modelo falso que devolve esse erro.
+- Privacidade: a mensagem de 429 do Groq traz o ID da organizacao; o avaliador agora o apaga antes de salvar (`org_…`).
+
 ## Site e API (`front\`, `src\api.py`)
 
 Um servico so: a API FastAPI responde em `/api/...` e serve o site (HTML, CSS e JavaScript puros, sem build) na raiz. Sem CORS nem segundo deploy. O modelo vem das variaveis de ambiente (`LLM_PROVEDOR=local|groq`, `LLM_MODELO`).

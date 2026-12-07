@@ -1,0 +1,22 @@
+[
+  {"id": "c1", "turnos": [
+    {"pergunta": "Quem foi a campeã da Copa de 2014?", "resposta_esperada": "Alemanha", "fatos": [["alemanha"]]},
+    {"pergunta": "E quantos títulos ela tem?", "resposta_esperada": "4 títulos (1954, 1974, 1990, 2014)", "fatos": [["4 titulos", "quatro titulos", "4 copas", "quatro copas", "tetracampe", "4 (1954"]]}
+  ]},
+  {"id": "c2", "turnos": [
+    {"pergunta": "Me conta a final de 2022", "resposta_esperada": "Argentina 3 x 3 França, Argentina nos pênaltis por 4 a 2", "fatos": [["argentina"], ["franca"], ["4 a 2", "4 x 2", "4 × 2", "4-2"]]},
+    {"pergunta": "Quais foram os jogos da campanha da Argentina nessa Copa?", "resposta_esperada": "7 jogos, começando com a derrota de 2 x 1 para a Arábia Saudita", "fatos": [["arabia saudita"], ["croacia"]]}
+  ]},
+  {"id": "c3", "turnos": [
+    {"pergunta": "Quem foi o artilheiro da Copa de 2018?", "resposta_esperada": "Harry Kane, 6 gols", "fatos": [["kane"], ["6", "seis"]]},
+    {"pergunta": "E na Copa de 2022?", "resposta_esperada": "Kylian Mbappé, 8 gols", "fatos": [["mbappe"], ["8", "oito"]]}
+  ]},
+  {"id": "c4", "turnos": [
+    {"pergunta": "Quem sediou a Copa de 2010?", "resposta_esperada": "África do Sul", "fatos": [["africa do sul"]]},
+    {"pergunta": "E como a seleção da casa foi nessa Copa?", "resposta_esperada": "Eliminada na fase de grupos (1 vitória, 1 empate, 1 derrota)", "fatos": [["fase de grupos", "primeira fase"]]}
+  ]},
+  {"id": "c5", "turnos": [
+    {"pergunta": "Quantas vezes Brasil e Argentina se enfrentaram em Copas?", "resposta_esperada": "4 jogos", "fatos": [["4 jogos", "quatro jogos", "4 vezes", "quatro vezes", "4 partidas", "quatro partidas"]]},
+    {"pergunta": "E quem venceu mais esses jogos?", "resposta_esperada": "O Brasil, com 2 vitórias (Argentina 1, 1 empate)", "fatos": [["brasil"], ["2 vitorias", "duas vitorias", "2 jogos", "dois jogos", "2 deles", "dois deles"]]}
+  ]}
+]

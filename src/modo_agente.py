@@ -11,7 +11,9 @@ ficar visivel:
   mensagens = [regras, pergunta]
   repete ate MAX_PASSOS: modelo -> pediu ferramentas? executa e devolve o resultado : fim
 """
+import difflib
 import re
+import uuid
 from itertools import zip_longest
 
 from langchain_core.documents import Document
@@ -108,6 +110,31 @@ ULTIMO_PASSO = ("Não chame mais ferramentas. Responda agora só com o que as fe
 
 
 HISTORICO_MAX = 3  # turnos anteriores que voltam para o modelo
+
+
+NOME_TENTADO = re.compile(r"attempted to call tool '([^']+)'")
+SEM_PARAMETROS = sorted(f["function"]["name"] for f in FERRAMENTAS if not f["function"]["parameters"]["required"])
+
+
+def _invocar(llm, mensagens):
+    """Chama o modelo, contornando chamadas de ferramenta que a API recusa.
+    O Groq valida o que o modelo gerou e devolve 400 ("Tool call validation failed") quando o nome
+    ou os argumentos nao batem com as ferramentas. O gpt-oss escreve "artits_historicos" no lugar de
+    "artilheiros_historicos" sempre (nao e acaso: errou igual em duas rodadas). A mensagem de erro
+    diz o nome tentado: se ele parece o de uma ferramenta SEM parametros, a chamada e refeita aqui,
+    com o nome certo (nao falta nenhum argumento). Senao, tenta o modelo mais uma vez."""
+    try:
+        return llm.invoke(mensagens)
+    except BadRequestError as erro:
+        texto = str(erro)
+        if "tool call validation" not in texto.lower():
+            raise
+        tentado = NOME_TENTADO.search(texto)
+        parecido = difflib.get_close_matches(tentado.group(1), SEM_PARAMETROS, n=1, cutoff=0.6) if tentado else []
+        if parecido:
+            chamada = {"name": parecido[0], "args": {}, "id": f"corrigida-{uuid.uuid4().hex[:8]}", "type": "tool_call"}
+            return AIMessage(content="", tool_calls=[chamada], additional_kwargs={"nome_corrigido": tentado.group(1)})
+        return llm.invoke(mensagens)
 
 
 def _tokens(resposta):
@@ -216,7 +243,7 @@ class AgenteFerramentas:
         trechos, passos, erro, avisou, tokens = [], [], None, False, 0
         try:
             for _ in range(MAX_PASSOS):
-                resposta = self.llm.invoke(mensagens)
+                resposta = _invocar(self.llm, mensagens)
                 tokens += _tokens(resposta)
                 mensagens.append(resposta)
                 if not resposta.tool_calls:  # nao pediu ferramenta: o texto e a resposta final...
@@ -234,13 +261,15 @@ class AgenteFerramentas:
                     primeira_busca = chamada["name"] == "buscar" and not any(
                         p.get("ferramenta") == "buscar" for p in passos)
                     passos.append({"ferramenta": chamada["name"], "argumentos": chamada["args"]})
+                    if resposta.additional_kwargs.get("nome_corrigido"):  # ver _invocar
+                        passos[-1]["nome_corrigido"] = resposta.additional_kwargs["nome_corrigido"]
                     resultado = self._executar(chamada["name"], chamada["args"], trechos,
                                                pergunta if primeira_busca else None, passos[-1])
                     mensagens.append(ToolMessage(f"{resultado}\n\n{LEMBRETE.format(pergunta=pergunta)}", tool_call_id=chamada["id"]))
             else:  # gastou os passos e ainda queria ferramentas
                 passos.append({"limite": MAX_PASSOS})
                 mensagens.append(HumanMessage(ULTIMO_PASSO))
-                resposta = self.llm_final.invoke(mensagens)
+                resposta = _invocar(self.llm_final, mensagens)
                 tokens += _tokens(resposta)
             texto = resposta.content or ""
         except BadRequestError as e:  # tipicamente: a conversa passou do contexto do servidor
