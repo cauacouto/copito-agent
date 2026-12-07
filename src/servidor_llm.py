@@ -77,6 +77,7 @@ class ConexaoLLM:
     chave: str = "local"
     modelo: str = "local"
     remoto: bool = False
+    tentativas: int = 8  # novas tentativas em 429 (remoto); a API web usa menos, para nao travar
 
     def chat(self, max_tokens, **opcoes):
         if self.remoto:
@@ -86,7 +87,7 @@ class ConexaoLLM:
         # max_retries: o plano gratuito devolve 429 ao passar do limite por minuto; o cliente
         # da OpenAI espera o tempo que a API pede e tenta de novo.
         return ChatOpenAI(base_url=self.url, api_key=self.chave, model=self.modelo, temperature=0,
-                          max_tokens=max_tokens, timeout=900, max_retries=8 if self.remoto else 2, **opcoes)
+                          max_tokens=max_tokens, timeout=900, max_retries=self.tentativas if self.remoto else 2, **opcoes)
 
 
 def _chave(variavel):
@@ -103,11 +104,11 @@ def _chave(variavel):
 
 
 @contextmanager
-def conectar_llm(provedor="local", modelo=None, pensar=False, vagas=1):
+def conectar_llm(provedor="local", modelo=None, pensar=False, vagas=1, tentativas=8):
     """provedor 'local': modelo = arquivo .gguf em modelos/; remoto: modelo = nome na API."""
     if provedor == "local":
         with servidor_llm(MODELO.parent / (modelo or MODELO.name), pensar=pensar, vagas=vagas) as url:
             yield ConexaoLLM(url)  # o llama-server serve um modelo so: o nome enviado nao importa
         return
     url, variavel, padrao = PROVEDORES[provedor]
-    yield ConexaoLLM(url, chave=_chave(variavel), modelo=modelo or padrao, remoto=True)
+    yield ConexaoLLM(url, chave=_chave(variavel), modelo=modelo or padrao, remoto=True, tentativas=tentativas)

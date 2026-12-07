@@ -128,6 +128,48 @@ def final_de(ano):
     return texto
 
 
+def dados_final(ano):
+    """Os mesmos fatos de final_de, em campos, para a interface desenhar um card (o modelo nao
+    escreve esses numeros: vem tudo da tabela de jogos). None se o ano nao tem Copa."""
+    try:
+        ano = int(ano)
+    except (TypeError, ValueError):
+        return None
+    jogos = [j for j in JOGOS if j["ano"] == ano]
+    if not jogos:
+        return None
+    posicoes = _posicoes(ano)
+    campea, vice = posicoes["campea"], posicoes["vice"]
+    final = [j for j in jogos if j["fase"].split(" > ")[-1] == "Final"]
+    # 1950 nao teve final: o card mostra o jogo decisivo do quadrangular
+    jogo = final[-1] if final else next(j for j in jogos if "Quadrangular" in j["fase"]
+                                        and {j["time1"], j["time2"]} == {campea, vice})
+    lado = "1" if jogo["time1"] == campea else "2"
+    outro = "2" if lado == "1" else "1"
+    penaltis = None
+    if jogo["penaltis"]:
+        a, b = jogo["penaltis"]
+        penaltis = [a, b] if lado == "1" else [b, a]
+    anos_titulo = [a for a, c in titulos().items() if c == campea]
+    return {
+        "ano": ano,
+        "edicao": sorted({j["ano"] for j in JOGOS}).index(ano) + 1,
+        "tem_final": bool(final),
+        "data": jogo["data"],
+        "campea": _nome(jogo, campea),
+        "vice": _nome(jogo, vice),
+        "placar": [jogo[f"gols_time{lado}"], jogo[f"gols_time{outro}"]],  # campea primeiro
+        "prorrogacao": "pro" in jogo["nota_placar"].lower(),
+        "penaltis": penaltis,
+        "estadio": jogo["estadio"],
+        "gols_campea": jogo[f"autores{lado}"],
+        "gols_vice": jogo[f"autores{outro}"],
+        "titulo_numero": anos_titulo.index(ano) + 1,  # 2o titulo da Espanha em 2026
+        "terceiro": posicoes.get("terceiro"),
+        "frase": jogo["frase"],
+    }
+
+
 def _posicoes(ano):
     """{"campea": ..., "vice": ..., "terceiro": ...} de uma Copa, com os nomes unificados (Alemanha)."""
     jogos = [j for j in JOGOS if j["ano"] == ano]

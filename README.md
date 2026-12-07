@@ -253,3 +253,21 @@ Mesmo codigo, mesma busca, mesmas ferramentas e mesmo prompt; so o modelo muda.
 - Risco novo: na 76 respondeu "Alemanha" sem buscar quem eliminou o Brasil (so `estatisticas_de`). Certo, mas a identificacao veio do conhecimento do modelo, sem fonte. Um modelo grande "sabe" coisas, e isso vira resposta sem base quando ele errar.
 - Dois problemas tecnicos, corrigidos so no lado remoto ou sem efeito no Gemma: (1) o Groq valida os argumentos contra o esquema e recusou a resposta inteira (erro 400) quando o modelo mandou `"ano": null` na 25; os parametros opcionais aceitam `null` so na conexao remota (o esquema vai no prompt do Gemma, que ficou igual). (2) O gpt-oss manda `{"": {}}` para ferramentas sem parametros; argumentos que a ferramenta nao tem passam a ser descartados (conferido: nenhum passo da rodada do Gemma muda). Na rodada seguinte a 25 saiu certa, e as perguntas 1-40 seguiram todas certas.
 - Limite do plano gratuito: a segunda rodada parou na pergunta 41 com 429 por tokens por dia (200 mil para o gpt-oss-120b). Dividindo o gasto das duas rodadas (~199 mil tokens em 120 perguntas): cerca de 1,7 mil tokens por pergunta, ou seja, ~120 perguntas por dia. Para hospedar, isso pede um limite de uso e um plano B (outro modelo do catalogo, com cota separada). O JSON salvo e o da primeira rodada (antes das duas correcoes); a avaliacao agora salva uma rodada interrompida em `..._parcial.json` em vez de perder tudo.
+
+## API (`src\api.py`, FastAPI)
+
+O modo agente atras de um endereco HTTP, para o front. O modelo vem das variaveis de ambiente (`LLM_PROVEDOR=local|groq`, `LLM_MODELO`), entao a mesma API roda com o Gemma local ou com o Groq.
+
+```powershell
+cd src
+$env:LLM_PROVEDOR = "groq"                                # sem isso: Gemma local
+..\.venv\Scripts\uvicorn.exe api:app --port 8000          # documentacao interativa em http://127.0.0.1:8000/docs
+```
+
+- `GET /saude`: `{"ok": true, "modelo": "openai/gpt-oss-120b"}`.
+- `POST /perguntar` com `{"pergunta": "Quem venceu a final de 2026?"}` devolve `resposta` (texto com citacoes `[n]`), `encontrou` (falso quando recusou), `fontes` (todos os trechos que o agente viu, cada um com `citada`), `componentes`, `passos`, `verificacao`, `modelo` e `segundos`.
+- `componentes`: dados estruturados para a interface desenhar. Por enquanto, um card `"tipo": "final"` para cada final que o agente consultou (`final_de`, chamada por ele ou pela troca automatica de "vice-campea de 2018"), com campea, vice, placar (campea primeiro), prorrogacao, penaltis, estadio, data, autores dos gols, `titulo_numero` (2o titulo da Espanha em 2026) e `edicao` (23a Copa). Vem de `dados_final(ano)` em `src\calculos.py`, sobre a tabela de jogos: o modelo nao escreve esses numeros. Cada card diz se o trecho dele foi citado na resposta (`citado`); na pergunta "vitorias da vice de 2018" a final so serviu para achar a Croacia, e o card vem com `citado: false`.
+- Protecoes para hospedar: uma pergunta por vez (o llama-server tem 1 vaga; no Groq segura o consumo por minuto); limite por IP por dia (`LIMITE_POR_IP`, padrao 30; o plano gratuito do Groq da ~120 perguntas por dia); pergunta de 3 a 300 caracteres; 503 com mensagem clara quando a cota do modelo acaba (a API tenta de novo so 2 vezes, para nao deixar a pagina esperando minutos); CORS configuravel (`CORS_ORIGENS`).
+- Ainda nao ha "sede" nos dados de jogos (o pais-sede so aparece no texto dos artigos); extrair isso deixaria o card completo e ajudaria perguntas como "quem sediou 2010".
+
+Testado de ponta a ponta com o Gemma local (`fastapi.testclient`): `/saude`, as duas perguntas acima (cards de 2026 e 2018 corretos), pergunta curta (422) e limite por IP (429).

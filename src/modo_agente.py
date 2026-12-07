@@ -171,11 +171,14 @@ class AgenteFerramentas:
             if not texto:
                 return (f"{nome} não encontrou {argumentos} na base. Confira o nome; se a pergunta não diz "
                         "o nome, descubra com final_de (campeã, vice, terceiro) ou com buscar.")
+            # "argumentos" guarda com que dados o calculo rodou: a API usa para montar os cards.
             documentos = [Document(page_content=final_de(ano), metadata={
-                "tipo": "calculo", "fonte": "Cálculo sobre a base", "secao": "final_de", "url": "dados/"})
+                "tipo": "calculo", "fonte": "Cálculo sobre a base", "secao": "final_de", "url": "dados/",
+                "argumentos": {"ano": ano}})
                 for ano in dict.fromkeys(anos)]
             documentos.append(Document(page_content=texto, metadata={
-                "tipo": "calculo", "fonte": "Cálculo sobre a base", "secao": nome, "url": "dados/"}))
+                "tipo": "calculo", "fonte": "Cálculo sobre a base", "secao": nome, "url": "dados/",
+                "argumentos": argumentos}))
         else:
             return f"A ferramenta {nome} não existe."
         if not documentos:
