@@ -286,6 +286,17 @@ O site hospedado usa o gpt-oss; o Gemma fica como referencia local (decisao de 2
 - Erro tecnico: o gpt-oss escreve `artits_historicos` no lugar de `artilheiros_historicos`, nas duas vezes (43 e 104): nao e acaso. O Groq valida a chamada e recusa a resposta inteira (400, "Tool call validation failed"). `_invocar` (em `src\modo_agente.py`) le na mensagem de erro o nome tentado; se ele parece o de uma ferramenta sem parametros (6 das 12), refaz a chamada com o nome certo (o passo registra `nome_corrigido`); senao, chama o modelo mais uma vez. Testado com um modelo falso que devolve esse erro.
 - Privacidade: a mensagem de 429 do Groq traz o ID da organizacao; o avaliador agora o apaga antes de salvar (`org_…`).
 
+### Template de chat revisado no llama-server (2026-12-07)
+
+Todo `.gguf` traz um template Jinja (chave `tokenizer.chat_template`) que monta o prompt a partir das mensagens e das ferramentas, e o `--jinja` do llama-server o executa sem perguntar. Um template adulterado poderia colar instrucoes escondidas em todo prompt ou mudar as ferramentas, sem nada aparecer no nosso codigo. Agora o servidor local usa um template revisado por nos:
+
+- `src\template_chat.py` le o template embutido direto do cabecalho do `.gguf` (sem carregar o modelo nem executar o template) e o grava em `src\templates\` para revisao; `comparar` diz se um modelo novo trouxe um template diferente do revisado.
+- Revisao do template do Gemma 4 E2B (386 linhas): so formata mensagens, ferramentas e resultados nos tokens do Gemma (`<|turn>`, `<|tool>`, `<|tool_call>`...); nenhuma instrucao em linguagem natural, URL ou acesso a internos do Python; a unica frase fixa e a mensagem de erro de `raise_exception`. O cabecalho que diz "Author: Google Gemma Engineering Team" e comentario e nao entra no prompt.
+- `servidor_llm.py` passa `--chat-template-file` com o arquivo revisado, conferido pelo SHA-256 registrado em `REVISADOS`: se o arquivo mudar, ou se o modelo nao tiver template revisado, o servidor nao sobe. `.gitattributes` impede o Git de trocar as quebras de linha desse arquivo (o hash mudaria em outro clone).
+- Testado: um template com um comentario a mais e recusado pelo hash; o llama-server com `--chat-template-file` apontando para uma copia com um marcador mostra o marcador em `/props` (prova que usa o arquivo, e nao o embutido); o agente responde igual.
+- Achado para a auditoria de seguranca: o texto do usuario entra no prompt sem escape, e o llama.cpp converte marcadores escritos como texto (`<turn|>`, `<|turn>system`) em tokens especiais. Alguem poderia "abrir" uma falsa mensagem de sistema digitando-os. Filtrar esses marcadores da pergunta entra nos guardrails.
+- No Groq (producao) o template fica do lado do provedor; nao ha como trocar. O limite de confianca la e o proprio provedor.
+
 ## Site e API (`front\`, `src\api.py`)
 
 Um servico so: a API FastAPI responde em `/api/...` e serve o site (HTML, CSS e JavaScript puros, sem build) na raiz. Sem CORS nem segundo deploy. O modelo vem das variaveis de ambiente (`LLM_PROVEDOR=local|groq`, `LLM_MODELO`).

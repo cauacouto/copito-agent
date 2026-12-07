@@ -1,0 +1,2 @@
+# Templates de chat sao conferidos pelo SHA-256: o Git nao pode trocar as quebras de linha.
+src/templates/*.jinja -text

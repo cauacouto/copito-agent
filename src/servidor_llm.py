@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from langchain_openai import ChatOpenAI
 
 from comum import RAIZ
+from template_chat import template_revisado
 
 SERVIDOR = RAIZ / "ferramentas" / "llama.cpp" / "llama-server.exe"
 MODELO = RAIZ / "modelos" / "gemma-4-E2B-it-Q4_0.gguf"  # modelo padrao
@@ -43,6 +44,9 @@ def servidor_llm(modelo=MODELO, porta=PORTA, contexto=4096, pensar=False, vagas=
          # nao apagam o cache um do outro. O contexto total fica igual e e dividido entre
          # as vagas (2 x 2048): dobra-lo empurrou o modelo para fora da RAM de 8 GB.
          "-c", str(contexto), "-np", str(vagas), "-t", "4", "--jinja",
+         # Template de chat revisado por nos, conferido pelo SHA-256, no lugar do embutido no
+         # modelo (que o --jinja executaria sem perguntar). Ver src/template_chat.py.
+         "--chat-template-file", str(template_revisado(modelo)),
          # Sem pensar: resposta direta e mais rapida. Pensando: o servidor separa o
          # raciocinio (reasoning_content) da resposta final (content).
          "--reasoning-budget", "400" if pensar else "0",
