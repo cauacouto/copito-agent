@@ -2,13 +2,12 @@
   "modelo": "gemma-4-E2B-it-Q4_0.gguf",
   "estilo": "direto_wiki_c1200_o200_k4_agente",
   "resumo": {
-    "certa": 55,
-    "conferir": 10,
+    "certa": 56,
+    "conferir": 12,
     "recusou (ok)": 2,
-    "inventou": 2,
-    "recusou": 3
+    "inventou": 2
   },
-  "tempo_medio_s": 69,
+  "tempo_medio_s": 43,
   "respostas": [
     {
       "id": 1,
@@ -28,7 +27,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 124,
+      "segundos": 47,
       "citados": [
         1
       ],
@@ -54,7 +53,7 @@
       },
       "verificacao": "ok",
       "situacao": "conferir",
-      "segundos": 42,
+      "segundos": 19,
       "citados": [
         1
       ],
@@ -81,7 +80,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 105,
+      "segundos": 51,
       "citados": [
         1
       ],
@@ -110,7 +109,7 @@
       },
       "verificacao": "ok",
       "situacao": "conferir",
-      "segundos": 52,
+      "segundos": 29,
       "citados": [
         1
       ],
@@ -137,7 +136,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 65,
+      "segundos": 31,
       "citados": [
         1
       ],
@@ -167,7 +166,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 95,
+      "segundos": 43,
       "citados": [
         2
       ],
@@ -197,7 +196,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 104,
+      "segundos": 49,
       "citados": [
         2
       ],
@@ -226,7 +225,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 56,
+      "segundos": 83,
       "citados": [
         1
       ],
@@ -252,7 +251,7 @@
       },
       "verificacao": "ok",
       "situacao": "conferir",
-      "segundos": 51,
+      "segundos": 29,
       "citados": [
         1
       ],
@@ -279,7 +278,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 45,
+      "segundos": 22,
       "citados": [
         1,
         3
@@ -310,7 +309,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 70,
+      "segundos": 34,
       "citados": [
         1
       ],
@@ -339,7 +338,7 @@
       },
       "verificacao": "ok",
       "situacao": "conferir",
-      "segundos": 51,
+      "segundos": 30,
       "citados": [
         1
       ],
@@ -365,7 +364,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 44,
+      "segundos": 21,
       "citados": [
         1
       ],
@@ -391,7 +390,7 @@
       },
       "verificacao": "ok",
       "situacao": "conferir",
-      "segundos": 46,
+      "segundos": 26,
       "citados": [
         1
       ],
@@ -417,7 +416,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 51,
+      "segundos": 27,
       "citados": [
         1
       ],
@@ -444,7 +443,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 64,
+      "segundos": 40,
       "citados": [
         2
       ],
@@ -473,7 +472,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 43,
+      "segundos": 72,
       "citados": [
         1
       ],
@@ -500,7 +499,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 95,
+      "segundos": 53,
       "citados": [
         2
       ],
@@ -530,7 +529,7 @@
       },
       "verificacao": null,
       "situacao": "recusou (ok)",
-      "segundos": 90,
+      "segundos": 43,
       "citados": [],
       "trechos": [
         "Copa do Mundo FIFA de 2026 > Convocações",
@@ -558,7 +557,7 @@
       },
       "verificacao": null,
       "situacao": "inventou",
-      "segundos": 98,
+      "segundos": 65,
       "citados": [
         4
       ],
@@ -580,7 +579,7 @@
       },
       "verificacao": null,
       "situacao": "recusou (ok)",
-      "segundos": 6,
+      "segundos": 4,
       "citados": [],
       "trechos": []
     },
@@ -603,7 +602,7 @@
       },
       "verificacao": null,
       "situacao": "inventou",
-      "segundos": 73,
+      "segundos": 37,
       "citados": [],
       "trechos": [
         "Copa do Mundo FIFA > Organização > Escolha dos países sede",
@@ -630,7 +629,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 101,
+      "segundos": 45,
       "citados": [
         1
       ],
@@ -660,7 +659,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 108,
+      "segundos": 65,
       "citados": [
         2
       ],
@@ -689,7 +688,7 @@
       },
       "verificacao": null,
       "situacao": "conferir",
-      "segundos": 104,
+      "segundos": 72,
       "citados": [
         1
       ],
@@ -719,7 +718,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 104,
+      "segundos": 75,
       "citados": [
         1,
         2
@@ -750,7 +749,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 76,
+      "segundos": 51,
       "citados": [
         1,
         2
@@ -781,7 +780,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 73,
+      "segundos": 34,
       "citados": [
         3
       ],
@@ -811,7 +810,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 125,
+      "segundos": 62,
       "citados": [
         1
       ],
@@ -840,7 +839,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 79,
+      "segundos": 39,
       "citados": [
         4
       ],
@@ -870,7 +869,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 90,
+      "segundos": 56,
       "citados": [
         1
       ],
@@ -900,7 +899,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 103,
+      "segundos": 72,
       "citados": [
         1
       ],
@@ -930,7 +929,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 89,
+      "segundos": 108,
       "citados": [
         2
       ],
@@ -960,7 +959,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 116,
+      "segundos": 96,
       "citados": [
         3
       ],
@@ -990,7 +989,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 43,
+      "segundos": 52,
       "citados": [
         1
       ],
@@ -1020,7 +1019,7 @@
       },
       "verificacao": null,
       "situacao": "conferir",
-      "segundos": 54,
+      "segundos": 59,
       "citados": [
         1,
         2
@@ -1082,7 +1081,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 44,
+      "segundos": 29,
       "citados": [
         2
       ],
@@ -1112,7 +1111,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 40,
+      "segundos": 30,
       "citados": [
         1,
         3
@@ -1143,7 +1142,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 55,
+      "segundos": 28,
       "citados": [
         1,
         2
@@ -1174,7 +1173,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 70,
+      "segundos": 42,
       "citados": [
         1,
         2
@@ -1205,7 +1204,7 @@
       },
       "verificacao": null,
       "situacao": "certa",
-      "segundos": 50,
+      "segundos": 29,
       "citados": [
         1,
         2
@@ -1233,7 +1232,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 54,
+      "segundos": 29,
       "citados": [
         1
       ],
@@ -1259,7 +1258,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 37,
+      "segundos": 25,
       "citados": [
         1
       ],
@@ -1285,7 +1284,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 28,
+      "segundos": 16,
       "citados": [],
       "trechos": [
         "Cálculo sobre a base > gols_de"
@@ -1307,7 +1306,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 33,
+      "segundos": 20,
       "citados": [
         1
       ],
@@ -1331,7 +1330,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 35,
+      "segundos": 17,
       "citados": [
         1
       ],
@@ -1357,7 +1356,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 31,
+      "segundos": 17,
       "citados": [],
       "trechos": [
         "Cálculo sobre a base > estatisticas_de"
@@ -1381,7 +1380,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 32,
+      "segundos": 18,
       "citados": [
         1
       ],
@@ -1405,7 +1404,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 31,
+      "segundos": 18,
       "citados": [
         1
       ],
@@ -1429,7 +1428,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 38,
+      "segundos": 21,
       "citados": [
         1
       ],
@@ -1453,7 +1452,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 30,
+      "segundos": 17,
       "citados": [
         1
       ],
@@ -1480,7 +1479,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 36,
+      "segundos": 23,
       "citados": [
         1
       ],
@@ -1504,7 +1503,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 36,
+      "segundos": 20,
       "citados": [
         1
       ],
@@ -1540,7 +1539,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 80,
+      "segundos": 49,
       "citados": [
         5
       ],
@@ -1577,7 +1576,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 82,
+      "segundos": 50,
       "citados": [
         1,
         4,
@@ -1616,7 +1615,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 83,
+      "segundos": 42,
       "citados": [
         2
       ],
@@ -1647,7 +1646,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 90,
+      "segundos": 50,
       "citados": [
         2
       ],
@@ -1685,7 +1684,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 129,
+      "segundos": 67,
       "citados": [
         5
       ],
@@ -1722,7 +1721,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 92,
+      "segundos": 45,
       "citados": [
         5
       ],
@@ -1759,7 +1758,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 78,
+      "segundos": 48,
       "citados": [
         5
       ],
@@ -1799,7 +1798,7 @@
       },
       "verificacao": "ok",
       "situacao": "conferir",
-      "segundos": 127,
+      "segundos": 76,
       "citados": [
         5
       ],
@@ -1830,7 +1829,7 @@
       },
       "verificacao": null,
       "situacao": "conferir",
-      "segundos": 44,
+      "segundos": 29,
       "citados": [
         1,
         2,
@@ -1866,7 +1865,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 138,
+      "segundos": 74,
       "citados": [
         5
       ],
@@ -1882,7 +1881,7 @@
       "id": 65,
       "pergunta": "Quantas vezes a seleção vice-campeã de 2014 enfrentou o Brasil em Copas?",
       "esperada": "Argentina, 4 jogos (2 vitórias do Brasil, 1 da Argentina e 1 empate)",
-      "resposta": "Não encontrei essa informação na base.",
+      "resposta": "A seleção vice-campeã de 2014 (Argentina) enfrentou o Brasil em 4 Copas do Mundo, com 2 vitórias do Brasil, 1 vitória da Argentina e 1 empate [2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1891,21 +1890,29 @@
             "argumentos": {
               "selecao1": "Brasil",
               "selecao2": "Vice-campeã de 2014"
+            },
+            "trocou": {
+              "Vice-campeã de 2014": "Argentina"
             }
           }
         ]
       },
-      "verificacao": null,
-      "situacao": "recusou",
-      "segundos": 32,
-      "citados": [],
-      "trechos": []
+      "verificacao": "ok",
+      "situacao": "conferir",
+      "segundos": 36,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Cálculo sobre a base > final_de",
+        "Cálculo sobre a base > confronto"
+      ]
     },
     {
       "id": 66,
       "pergunta": "Quantas vitórias em Copas tem a seleção vice-campeã de 2018?",
       "esperada": "Croácia, 15 vitórias",
-      "resposta": "Não encontrei essa informação na base.",
+      "resposta": "A seleção vice-campeã de 2018, a Croácia, tem 15 vitórias em Copas do Mundo, 8 empates e 11 derrotas, totalizando 34 jogos [6].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1920,31 +1927,26 @@
             "ferramenta": "estatisticas_de",
             "argumentos": {
               "selecao": "Vice-campeã de 2018"
+            },
+            "trocou": {
+              "Vice-campeã de 2018": "Croácia"
             }
-          },
-          {
-            "aviso": "falta calculo"
-          },
-          {
-            "ferramenta": "estatisticas_de",
-            "argumentos": {
-              "selecao": "Vice-campeã de 2018"
-            }
-          },
-          {
-            "limite": 4
           }
         ]
       },
-      "verificacao": null,
-      "situacao": "recusou",
-      "segundos": 134,
-      "citados": [],
+      "verificacao": "ok",
+      "situacao": "certa",
+      "segundos": 62,
+      "citados": [
+        6
+      ],
       "trechos": [
         "Copa do Mundo FIFA de 2018 > Introdução",
         "Copa do Mundo FIFA de 2018 > Sedes > Sedes de treinamento",
         "Final da Copa do Mundo FIFA de 2018 > Introdução",
-        "Copa do Mundo FIFA de 2018 > Artilharia"
+        "Copa do Mundo FIFA de 2018 > Artilharia",
+        "Cálculo sobre a base > final_de",
+        "Cálculo sobre a base > estatisticas_de"
       ]
     },
     {
@@ -1971,7 +1973,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 120,
+      "segundos": 71,
       "citados": [
         2
       ],
@@ -1984,7 +1986,7 @@
       "id": 68,
       "pergunta": "Quantas vezes a seleção campeã de 1958 enfrentou a Suécia em Copas?",
       "esperada": "Brasil, 7 jogos (5 vitórias do Brasil e 2 empates)",
-      "resposta": "Não encontrei essa informação na base.",
+      "resposta": "A seleção campeã de 1958 enfrentou a Suécia em 7 Copas, com 5 vitórias do Brasil, 0 vitórias da Suécia e 2 empates [2].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -1993,21 +1995,29 @@
             "argumentos": {
               "selecao1": "Seleção campeã de 1958",
               "selecao2": "Suécia"
+            },
+            "trocou": {
+              "Seleção campeã de 1958": "Brasil"
             }
           }
         ]
       },
-      "verificacao": null,
-      "situacao": "recusou",
-      "segundos": 32,
-      "citados": [],
-      "trechos": []
+      "verificacao": "ok",
+      "situacao": "conferir",
+      "segundos": 35,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Cálculo sobre a base > final_de",
+        "Cálculo sobre a base > confronto"
+      ]
     },
     {
       "id": 69,
       "pergunta": "Quantos títulos tem a seleção vice-campeã de 1930?",
       "esperada": "Argentina, 3 títulos (1978, 1986 e 2022)",
-      "resposta": "A seleção vice-campeã de 1930, a Argentina, tem 3 títulos. [2]",
+      "resposta": "A seleção vice-campeã de 1930 é a Argentina. A ferramenta `ranking_titulos` mostra que a Argentina tem 3 títulos.\n\n[2]",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -2018,9 +2028,6 @@
             }
           },
           {
-            "aviso": "falta calculo"
-          },
-          {
             "ferramenta": "ranking_titulos",
             "argumentos": {}
           }
@@ -2028,7 +2035,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 82,
+      "segundos": 60,
       "citados": [
         2
       ],
@@ -2062,7 +2069,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 84,
+      "segundos": 43,
       "citados": [],
       "trechos": [
         "Copa do Mundo FIFA de 2014 > Convocações",
@@ -2076,7 +2083,7 @@
       "id": 71,
       "pergunta": "Quantos gols o artilheiro da Copa de 1990 marcou somando todas as Copas?",
       "esperada": "Salvatore Schillaci, 6 gols (todos em 1990)",
-      "resposta": "Salvatore Schillaci marcou 6 gols em Copas do Mundo, somando todas as edições [5].",
+      "resposta": "O artilheiro da Copa de 1990, Salvatore Schillaci, marcou 6 gols em Copas do Mundo, somando todas as edições [5].",
       "rota": {
         "tipo": "agente",
         "passos": [
@@ -2100,7 +2107,7 @@
       },
       "verificacao": "ok",
       "situacao": "certa",
-      "segundos": 106,
+      "segundos": 63,
       "citados": [
         5
       ],
@@ -2130,7 +2137,7 @@
       },
       "verificacao": "ok",
       "situacao": "conferir",
-      "segundos": 45,
+      "segundos": 38,
       "citados": [
         1
       ],

@@ -128,6 +128,46 @@ def final_de(ano):
     return texto
 
 
+def _posicoes(ano):
+    """{"campea": ..., "vice": ..., "terceiro": ...} de uma Copa, com os nomes unificados (Alemanha)."""
+    jogos = [j for j in JOGOS if j["ano"] == ano]
+    final = [j for j in jogos if j["fase"].split(" > ")[-1] == "Final"]
+    if final:
+        jogo = final[-1]
+        campeao = _vencedor(jogo)
+        vice = jogo["time2"] if campeao == jogo["time1"] else jogo["time1"]
+    elif jogos:  # 1950
+        (campeao, _), (vice, _) = _pontos_quadrangular(jogos).most_common(2)
+    else:
+        return {}
+    posicoes = {"campea": campeao, "vice": vice}
+    terceiro = [j for j in jogos if "terceiro" in j["fase"].lower()]
+    if terceiro:
+        posicoes["terceiro"] = _vencedor(terceiro[-1])
+    return posicoes
+
+
+# Descricao no lugar do nome ("Vice-campea de 2014"). Ordem importa: "vice-campea" tambem contem "campea".
+POSICOES = [
+    ("vice", re.compile(r"\bvice|perde\w*\s+(a\s+)?final|derrotad\w*\s+na\s+final")),
+    ("terceiro", re.compile(r"terceir|\b3\s*[ºo°]")),
+    ("campea", re.compile(r"campe|(venc|ganh)\w*\s+(a\s+)?(copa|final)")),
+]
+
+
+def selecao_por_posicao(texto):
+    """"Selecao campea de 1958" -> ("Brasil", 1958); None se o texto nao diz posicao + ano."""
+    alvo = _sem_acento(texto)
+    ano = re.search(r"\b(19[3-9]\d|20[0-3]\d)\b", alvo)
+    if not ano:
+        return None
+    for posicao, padrao in POSICOES:
+        if padrao.search(alvo):
+            selecao = _posicoes(int(ano.group(1))).get(posicao)
+            return (selecao, int(ano.group(1))) if selecao else None
+    return None
+
+
 def ranking_titulos():
     por_selecao = defaultdict(list)
     for ano, campeao in titulos().items():

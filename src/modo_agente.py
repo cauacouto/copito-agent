@@ -21,7 +21,7 @@ from openai import BadRequestError
 
 from agente import NAO_ENCONTREI, numeros_estranhos
 from calculos import FONTE as FONTE_CALCULO
-from calculos import FUNCOES, achar_jogador, achar_selecao
+from calculos import FUNCOES, achar_jogador, achar_selecao, final_de, selecao_por_posicao
 from recuperar import Recuperador
 from roteador import AGREGADO
 
@@ -122,10 +122,11 @@ class AgenteFerramentas:
                 escolhidos.setdefault(doc.page_content, doc)
         return list(escolhidos.values())[:self.recuperador.k]
 
-    def _executar(self, nome, argumentos, trechos, pergunta=None):
+    def _executar(self, nome, argumentos, trechos, pergunta=None, passo=None):
         """Roda uma ferramenta e devolve o texto que o modelo vai ler.
         Os trechos recebem numeros unicos na pergunta inteira, para as citacoes [n] valerem.
-        pergunta: a pergunta original, passada so na primeira busca (ver _buscar)."""
+        pergunta: a pergunta original, passada so na primeira busca (ver _buscar).
+        passo: o registro do passo, onde fica anotada a troca de descricao por nome."""
         if nome == "buscar":
             consulta = str(argumentos.get("consulta") or "").strip()
             ano = argumentos.get("ano")
@@ -137,15 +138,30 @@ class AgenteFerramentas:
             if (nome == "gols_de" and not achar_jogador(str(argumentos.get("jogador", "")))
                     and achar_selecao(str(argumentos.get("jogador", "")))):
                 nome, argumentos = "estatisticas_de", {"selecao": argumentos["jogador"]}
+            # O modelo as vezes passa a descricao no lugar do nome: confronto("Vice-campea de 2014", ...).
+            # Se o texto diz posicao + ano, o codigo troca pela selecao e mostra a final como fonte.
+            anos, trocas = [], {}
+            for campo in ("selecao", "selecao1", "selecao2"):
+                valor = str(argumentos.get(campo) or "")
+                achado = valor and not achar_selecao(valor) and selecao_por_posicao(valor)
+                if achado:
+                    argumentos = {**argumentos, campo: achado[0]}
+                    trocas[valor] = achado[0]
+                    anos.append(achado[1])
+            if trocas and passo is not None:
+                passo["trocou"] = trocas
             try:
                 texto = CALCULOS[nome](**argumentos)
             except Exception as erro:  # argumento errado ou faltando: o modelo le o erro e tenta de novo
                 return f"Erro ao chamar {nome}({argumentos}): {erro}"
             if not texto:
                 return (f"{nome} não encontrou {argumentos} na base. Confira o nome; se a pergunta não diz "
-                        "o nome, descubra com buscar.")
-            documentos = [Document(page_content=texto, metadata={
-                "tipo": "calculo", "fonte": "Cálculo sobre a base", "secao": nome, "url": "dados/"})]
+                        "o nome, descubra com final_de (campeã, vice, terceiro) ou com buscar.")
+            documentos = [Document(page_content=final_de(ano), metadata={
+                "tipo": "calculo", "fonte": "Cálculo sobre a base", "secao": "final_de", "url": "dados/"})
+                for ano in dict.fromkeys(anos)]
+            documentos.append(Document(page_content=texto, metadata={
+                "tipo": "calculo", "fonte": "Cálculo sobre a base", "secao": nome, "url": "dados/"}))
         else:
             return f"A ferramenta {nome} não existe."
         if not documentos:
@@ -183,7 +199,7 @@ class AgenteFerramentas:
                         p.get("ferramenta") == "buscar" for p in passos)
                     passos.append({"ferramenta": chamada["name"], "argumentos": chamada["args"]})
                     resultado = self._executar(chamada["name"], chamada["args"], trechos,
-                                               pergunta if primeira_busca else None)
+                                               pergunta if primeira_busca else None, passos[-1])
                     mensagens.append(ToolMessage(f"{resultado}\n\n{LEMBRETE.format(pergunta=pergunta)}", tool_call_id=chamada["id"]))
             else:  # gastou os passos e ainda queria ferramentas
                 passos.append({"limite": MAX_PASSOS})

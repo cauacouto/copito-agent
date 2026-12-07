@@ -162,15 +162,15 @@ Ajustes, medidos nas 55-60:
 
 Resultado (revisao manual, 2026-12-05):
 
-| | v2 (roteador) | agente | agente + busca com a pergunta | + `final_de` |
-|---|---|---|---|---|
-| Texto (38 com resposta) | 33 certas, 2 parciais, 3 erradas | 31 certas, 2 parciais, 5 erradas | 36 certas, 1 parcial, 1 errada | 36 certas, 2 erradas |
-| Calculo (12) | 12/12 | 12/12 | 12/12 | 12/12 |
-| Recusas (4) | 3/4 | 4/4 | 4/4 | 4/4 |
-| Varios passos, usadas no ajuste (6) | 0 (5 recusas, 1 parcial) | 5 | 5 | 6 |
-| Varios passos, ineditas 61-66 (6) | 0 (5 recusas, 1 parcial) | 2 (1 recusa, 3 erradas) | 1 (1 recusa, 4 erradas) | 2 (2 recusas, 2 erradas) |
-| Varios passos, lote 3, 67-72 (6) | 0 (6 recusas) | - | - | 4 (1 recusa, 1 errada) |
-| Tempo mediano (perguntas 1-54) | 26 s | 30 s | 36 s | 54 s (ver nota) |
+| | v2 (roteador) | agente | agente + busca com a pergunta | + `final_de` | + descricao vira nome |
+|---|---|---|---|---|---|
+| Texto (38 com resposta) | 33 certas, 2 parciais, 3 erradas | 31 certas, 2 parciais, 5 erradas | 36 certas, 1 parcial, 1 errada | 36 certas, 2 erradas | 36 certas, 2 erradas |
+| Calculo (12) | 12/12 | 12/12 | 12/12 | 12/12 | 12/12 |
+| Recusas (4) | 3/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| Varios passos, usadas no ajuste (6) | 0 (5 recusas, 1 parcial) | 5 | 5 | 6 | 6 |
+| Varios passos, ineditas 61-66 (6) | 0 (5 recusas, 1 parcial) | 2 (1 recusa, 3 erradas) | 1 (1 recusa, 4 erradas) | 2 (2 recusas, 2 erradas) | 4 (2 erradas) |
+| Varios passos, lote 3, 67-72 (6) | 0 (6 recusas) | - | - | 4 (1 recusa, 1 errada) | 5 (1 errada) |
+| Tempo mediano (perguntas 1-54) | 26 s | 30 s | 36 s | 54 s (ver nota) | 34 s |
 
 O que se aprendeu:
 - O agente faz o que o roteador nao consegue (encadear busca e calculo) e acertou a recusa de 2030. Mas nas ineditas caiu de 5/6 para 2/6: parte do ganho nas 55-60 era ajuste feito sob medida. Nas ineditas sem palavra de soma ("quantos gols ao todo em Mundiais") o aviso nao dispara e ele para depois da busca.
@@ -198,4 +198,13 @@ Resultado (72 perguntas, revisao manual, 2026-12-06), na coluna `+ final_de` da 
 - Lote 3: 4/6 (v2: 0/6, recusou todas). Acertou vice de 1994 (`final_de` -> `estatisticas_de`), vice de 1930 (`final_de` -> aviso -> `ranking_titulos`), 3o lugar de 2014 e Schillaci.
 - Erro novo no texto: a 4 (semifinal Brasil x Alemanha de 2014) chamou `final_de(2014)`, que so traz final e 3o lugar, e o modelo concluiu que "a semifinal nao foi Brasil x Alemanha". A ferramenta certa no lugar errado tira a busca que acertava. A 36 (Messi, 7 gols) disse 4: mesmo caminho de antes (so `buscar`), oscilacao.
 - O que ainda falha: o modelo passa a descricao no lugar do nome, `confronto("Selecao campea de 1958", "Suecia")`, `confronto("Brasil", "Vice-campea de 2014")`, `estatisticas_de("Vice-campea de 2018")` (3 recusas: 65, 66, 68). Na 63 nem chamou `final_de` ("campea de 1966" virou Portugal pela busca), e na 72 parou em `final_de` e respondeu "1 vitoria" (sem palavra de soma, o aviso nao dispara). Proximo passo natural: resolver isso no codigo, quando `achar_selecao` falha e o argumento diz campea/vice/terceiro + ano, chamar `final_de` por conta propria.
-- Tempo: a mediana subiu para 54 s, mas subiu ate nas perguntas so de calculo (25 -> 33 s), que nao mudaram; a rodada teve so 1,3 GB de RAM livre. Repetindo 4 perguntas de busca (3, 5, 7, 10) com 3,7 GB livres: 35-89 s (a 1a inclui a carga do modelo), contra 45-105 s na rodada e 21-43 s antes. Parte da alta e a maquina; parte pode ser o prompt maior (uma ferramenta a mais). Medida de tempo a refazer com a maquina livre.
+- Tempo: a mediana subiu para 54 s, mas subiu ate nas perguntas so de calculo (25 -> 33 s), que nao mudaram; a rodada teve so 1,3 GB de RAM livre. Repetindo 4 perguntas de busca (3, 5, 7, 10) com 3,7 GB livres: 35-89 s (a 1a inclui a carga do modelo), contra 45-105 s na rodada e 21-43 s antes. Parte da alta e a maquina; parte pode ser o prompt maior (uma ferramenta a mais). Medida de tempo a refazer com a maquina livre. (Refeita na rodada seguinte, com as mesmas 11 ferramentas: 34 s. A alta era a maquina, nao o prompt.)
+
+### Descricao no lugar do nome
+
+O modelo de 2B escreve `confronto("Brasil", "Vice-campea de 2014")` em vez de descobrir o nome antes. Em vez de mais uma regra no prompt (que ja piorou o modelo antes), o codigo resolve: em `_executar`, se um argumento `selecao`/`selecao1`/`selecao2` nao e nome de selecao da base, `selecao_por_posicao` (em `src\calculos.py`) procura posicao + ano no texto ("campea", "vice", "terceiro"/"3o lugar", "perdeu a final", "venceu a Copa"; "vice" e testado antes, porque "vice-campea" contem "campea") e devolve a selecao pelos dados dos jogos. O calculo roda com o nome certo, o trecho de `final_de` daquele ano entra como fonte (para a resposta poder citar quem e a vice), e o passo registra a troca (`"trocou": {"Vice-campea de 2014": "Argentina"}`). Testado antes sem o modelo: 18 descricoes, inclusive as tres que falharam e casos que nao podem virar selecao ("Brasil", "sede de 2010", "campea de 2030"), e campea igual a `titulos()` nas 23 Copas.
+
+Resultado (72 perguntas, revisao manual, 2026-12-06), na ultima coluna da tabela:
+- As tres recusas viraram certas: 65 (Argentina, 4 jogos), 66 (Croacia, 15 vitorias), 68 (Brasil x Suecia, 7 jogos, 5 vitorias e 2 empates; a frase diz "em 7 Copas", foram 7 jogos em 6 Copas). Todas as outras 69 perguntas fizeram o mesmo caminho e deram a mesma resposta da rodada anterior.
+- Cuidado com a leitura: 65, 66 e 68 motivaram esta mudanca, entao 61-66 e o lote 3 deixaram de ser ineditas para ela. Uma medida limpa pede um lote 4.
+- Continuam erradas: 62 (sede de 2010 -> Coreia do Sul; nao ha "sede" nos dados de jogos), 63 (a busca devolveu Portugal como campea de 1966 e o modelo respondeu sem calcular), 72 (parou em `final_de`; sem palavra de soma, o aviso nao dispara), e no texto a 4 e a 36.
