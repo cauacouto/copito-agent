@@ -1,8 +1,18 @@
-"""Inicia o llama-server com o modelo local e encerra ao sair do bloco `with`."""
+"""Conexao com o modelo de linguagem: local (llama-server) ou uma API compativel com a da OpenAI.
+
+local: inicia o llama-server com o modelo .gguf e encerra ao sair do bloco `with`.
+groq:  usa a API do Groq (modelos open source maiores, plano gratuito com limite por
+       minuto). A chave vem da variavel GROQ_API_KEY ou do arquivo .env na raiz do
+       projeto (fora do Git), numa linha GROQ_API_KEY=...
+"""
+import os
 import subprocess
 import time
 import urllib.request
 from contextlib import contextmanager
+from dataclasses import dataclass
+
+from langchain_openai import ChatOpenAI
 
 from comum import RAIZ
 
@@ -52,3 +62,52 @@ def servidor_llm(modelo=MODELO, porta=PORTA, contexto=4096, pensar=False, vagas=
         processo.terminate()
         processo.wait(timeout=30)
         log.close()
+
+
+# provedor -> (endereco da API, variavel com a chave, modelo padrao)
+PROVEDORES = {
+    "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY", "openai/gpt-oss-120b"),
+}
+
+
+@dataclass(frozen=True)
+class ConexaoLLM:
+    """Onde esta o modelo. O resto do codigo so chama .chat(): nao sabe se e local ou remoto."""
+    url: str
+    chave: str = "local"
+    modelo: str = "local"
+    remoto: bool = False
+
+    def chat(self, max_tokens, **opcoes):
+        if self.remoto:
+            # Modelos que raciocinam (gpt-oss, qwen3) gastam tokens pensando antes de responder:
+            # com o limite de 250 do Gemma, a resposta final sairia vazia.
+            max_tokens = max(max_tokens, 2048)
+        # max_retries: o plano gratuito devolve 429 ao passar do limite por minuto; o cliente
+        # da OpenAI espera o tempo que a API pede e tenta de novo.
+        return ChatOpenAI(base_url=self.url, api_key=self.chave, model=self.modelo, temperature=0,
+                          max_tokens=max_tokens, timeout=900, max_retries=8 if self.remoto else 2, **opcoes)
+
+
+def _chave(variavel):
+    if os.environ.get(variavel):
+        return os.environ[variavel]
+    arquivo = RAIZ / ".env"
+    if arquivo.exists():
+        for linha in arquivo.read_text(encoding="utf-8").splitlines():
+            nome, _, valor = linha.partition("=")
+            if nome.strip() == variavel and valor.strip():
+                return valor.strip().strip('"').strip("'")
+    raise RuntimeError(f"Falta a chave: defina {variavel} no ambiente ou numa linha {variavel}=... "
+                       f"do arquivo {arquivo}")
+
+
+@contextmanager
+def conectar_llm(provedor="local", modelo=None, pensar=False, vagas=1):
+    """provedor 'local': modelo = arquivo .gguf em modelos/; remoto: modelo = nome na API."""
+    if provedor == "local":
+        with servidor_llm(MODELO.parent / (modelo or MODELO.name), pensar=pensar, vagas=vagas) as url:
+            yield ConexaoLLM(url)  # o llama-server serve um modelo so: o nome enviado nao importa
+        return
+    url, variavel, padrao = PROVEDORES[provedor]
+    yield ConexaoLLM(url, chave=_chave(variavel), modelo=modelo or padrao, remoto=True)

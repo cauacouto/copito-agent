@@ -221,3 +221,16 @@ Resultado (revisao manual, 2026-12-06): agente 5/8, v2 0/8 (7 recusas; na 79 dis
 - 80 errada: parou em `final_de(2010)` e respondeu "2 jogos na final". Sem palavra de soma o aviso nao dispara: o mesmo erro da 72. Somando lotes 3 e 4, das 3 perguntas sem gatilho so a 76 acertou, porque o modelo calculou por conta propria.
 
 Leitura: em perguntas novas de verdade o agente acerta cerca de 5 em 8, onde a v2 nao acerta nenhuma. Os erros sao dois padroes ja conhecidos: parar depois de identificar a selecao quando a pergunta nao tem palavra de soma (72, 80) e a consulta de busca com o foco errado (5, 77).
+
+## Modelo remoto (`--provedor groq`)
+
+Para hospedar o projeto com um modelo mais forte, o modelo de linguagem ficou configuravel. O padrao continua o Gemma local; a versao remota e uma excecao ao "tudo local": as perguntas vao para a API do Groq (modelos open source, plano gratuito com limite por minuto).
+
+`src\servidor_llm.py` tem a `ConexaoLLM` (endereco, chave, nome do modelo) e `conectar_llm(provedor, modelo)`: com `local` sobe o llama-server como antes; com `groq` aponta para `https://api.groq.com/openai/v1`. O agente, a v2 e a avaliacao recebem a conexao e nao sabem qual e: o ciclo, as ferramentas e a verificacao de numeros sao os mesmos. No remoto, o limite de tokens sobe para 2048 (modelos que raciocinam antes de responder, como o gpt-oss, gastariam os 250 do Gemma pensando) e o cliente tenta de novo ate 8 vezes ao receber 429 (limite por minuto do plano gratuito).
+
+A chave fica no arquivo `.env` da raiz (no `.gitignore`), numa linha `GROQ_API_KEY=...`, ou na variavel de ambiente de mesmo nome.
+
+```powershell
+.\.venv\Scripts\python.exe src\agente.py --agente --provedor groq                         # modelo padrao: openai/gpt-oss-120b
+.\.venv\Scripts\python.exe src\avaliar_respostas.py --agente --provedor groq --modelo NOME  # outro modelo do catalogo do Groq
+```

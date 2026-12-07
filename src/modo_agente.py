@@ -16,7 +16,6 @@ from itertools import zip_longest
 
 from langchain_core.documents import Document
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
-from langchain_openai import ChatOpenAI
 from openai import BadRequestError
 
 from agente import NAO_ENCONTREI, numeros_estranhos
@@ -95,12 +94,11 @@ ULTIMO_PASSO = ("Não chame mais ferramentas. Responda agora só com o que as fe
 
 
 class AgenteFerramentas:
-    def __init__(self, url_llm, recuperador=None):
+    def __init__(self, conexao, recuperador=None):
         self.recuperador = recuperador or Recuperador.criar()
         # Copia que devolve o dobro de candidatos, para a fusao das duas consultas ter o que escolher.
         self.recuperador_amplo = self.recuperador.model_copy(update={"k": 2 * self.recuperador.k})
-        llm = ChatOpenAI(base_url=url_llm, api_key="local", model="local",
-                         temperature=0, max_tokens=MAX_TOKENS, timeout=900)
+        llm = conexao.chat(max_tokens=MAX_TOKENS)  # ConexaoLLM: local ou API
         self.llm = llm.bind_tools(FERRAMENTAS)
         # Ultimo passo: as mesmas ferramentas no prompt (o inicio fica igual e o cache do
         # llama.cpp e reaproveitado), mas proibidas na resposta.

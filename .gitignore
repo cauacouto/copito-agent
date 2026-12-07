@@ -5,3 +5,4 @@ __pycache__/
 *.log
 dados/html/
 indice/
+.env

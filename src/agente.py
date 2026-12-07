@@ -9,12 +9,11 @@ import time
 from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_openai import ChatOpenAI
 
 from recuperar import Recuperador
 from calculos import FONTE as FONTE_CALCULO
 from roteador import criar_roteador, executar, parece_texto
-from servidor_llm import MODELO, servidor_llm
+from servidor_llm import MODELO, PROVEDORES, conectar_llm
 
 NAO_ENCONTREI = "Não encontrei essa informação na base."
 
@@ -57,10 +56,10 @@ def montar_contexto(trechos):
 
 
 class Agente:
-    def __init__(self, url_llm, recuperador=None, pensar=False, v2=False):
+    def __init__(self, conexao, recuperador=None, pensar=False, v2=False):
+        """conexao: ConexaoLLM (servidor_llm.py), local ou remota."""
         self.recuperador = recuperador or Recuperador.criar()
-        llm = ChatOpenAI(base_url=url_llm, api_key="local", model="local",
-                         temperature=0, max_tokens=MAX_TOKENS[pensar], timeout=900)
+        llm = conexao.chat(max_tokens=MAX_TOKENS[pensar])
         # LCEL: o prompt preenchido vai para o modelo, e o texto da resposta e extraido.
         # Com o pensamento ligado, o servidor devolve o raciocinio em outro campo:
         # aqui chega so a resposta final.
@@ -68,8 +67,7 @@ class Agente:
         # v2: antes de buscar, o roteador decide se a pergunta pede um calculo.
         self.roteador = None
         if v2:
-            llm_rota = ChatOpenAI(base_url=url_llm, api_key="local", model="local",
-                                  temperature=0, max_tokens=120, timeout=900)
+            llm_rota = conexao.chat(max_tokens=120)
             self.roteador = criar_roteador(llm_rota)
 
     def responder(self, pergunta):
@@ -118,17 +116,19 @@ def main():
     parser.add_argument("--agente", action="store_true", help="modo agente: o modelo encadeia ferramentas")
     parser.add_argument("--reranker", help="modelo CrossEncoder do Hugging Face")
     parser.add_argument("-k", type=int, default=4, help="quantos trechos vao para o modelo")
-    parser.add_argument("--modelo", default=MODELO.name, help="arquivo .gguf dentro de modelos/")
+    parser.add_argument("--provedor", choices=["local", *PROVEDORES], default="local",
+                        help="local (llama-server) ou uma API; a chave fica no .env")
+    parser.add_argument("--modelo", help=f"local: arquivo .gguf em modelos/ (padrao {MODELO.name}); API: nome do modelo")
     args = parser.parse_args()
 
     print("Carregando a busca e o modelo...")
-    with servidor_llm(MODELO.parent / args.modelo, pensar=args.pensar) as url:
+    with conectar_llm(args.provedor, args.modelo, pensar=args.pensar) as conexao:
         recuperador = Recuperador.criar(modelo_reranker=args.reranker, k=args.k)
         if args.agente:
             from modo_agente import AgenteFerramentas  # importa daqui: modo_agente usa este modulo
-            agente = AgenteFerramentas(url, recuperador=recuperador)
+            agente = AgenteFerramentas(conexao, recuperador=recuperador)
         else:
-            agente = Agente(url, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
+            agente = Agente(conexao, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
         print("Pronto. Texto da Wikipédia (CC BY-SA 4.0). Enter vazio para sair.")
         while True:
             pergunta = input("\nPergunta: ").strip()

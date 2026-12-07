@@ -14,7 +14,7 @@ from modo_agente import AgenteFerramentas
 from comum import COLECAO_PADRAO
 from recuperar import Recuperador
 from avaliar_busca import PASTA_AVALIACAO, contem, normalizar
-from servidor_llm import MODELO, servidor_llm
+from servidor_llm import MODELO, PROVEDORES, conectar_llm
 
 
 def classificar(pergunta, resposta):
@@ -30,7 +30,9 @@ def classificar(pergunta, resposta):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ids", type=int, nargs="*")
-    parser.add_argument("--modelo", default=MODELO.name, help="arquivo .gguf dentro de modelos/")
+    parser.add_argument("--provedor", choices=["local", *PROVEDORES], default="local",
+                        help="local (llama-server) ou uma API; a chave fica no .env")
+    parser.add_argument("--modelo", help=f"local: arquivo .gguf em modelos/ (padrao {MODELO.name}); API: nome do modelo")
     parser.add_argument("--pensar", action="store_true", help="liga o modo de pensamento do modelo")
     parser.add_argument("--colecao", default=COLECAO_PADRAO)
     parser.add_argument("--reranker", help="modelo CrossEncoder do Hugging Face")
@@ -39,7 +41,10 @@ def main():
     parser.add_argument("--vagas", type=int, default=1, help="vagas do llama-server (2 nao ganhou tempo)")
     parser.add_argument("-k", type=int, default=4, help="quantos trechos vao para o modelo")
     args = parser.parse_args()
-    modelo = MODELO.parent / args.modelo
+    if args.provedor == "local":
+        rotulo = (MODELO.parent / (args.modelo or MODELO.name)).stem
+    else:
+        rotulo = f"{args.provedor}_{(args.modelo or PROVEDORES[args.provedor][2]).split('/')[-1]}"
     nome = ("pensando" if args.pensar else "direto") + f"_{args.colecao}_k{args.k}"
     if args.reranker:
         nome += f"_rerank-{args.reranker.split('/')[-1]}"
@@ -47,18 +52,18 @@ def main():
         nome += "_v2"
     if args.agente:
         nome += "_agente"
-    print(f"modelo: {modelo.name}, estilo: {nome}", flush=True)
+    print(f"modelo: {rotulo}, estilo: {nome}", flush=True)
 
     perguntas = json.loads((PASTA_AVALIACAO / "perguntas.json").read_text(encoding="utf-8"))
     if args.ids:
         perguntas = [p for p in perguntas if p["id"] in args.ids]
     resultados = []
-    with servidor_llm(modelo, pensar=args.pensar, vagas=args.vagas) as url:
+    with conectar_llm(args.provedor, args.modelo, pensar=args.pensar, vagas=args.vagas) as conexao:
         recuperador = Recuperador.criar(args.colecao, modelo_reranker=args.reranker, k=args.k)
         if args.agente:
-            agente = AgenteFerramentas(url, recuperador=recuperador)
+            agente = AgenteFerramentas(conexao, recuperador=recuperador)
         else:
-            agente = Agente(url, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
+            agente = Agente(conexao, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
         for p in perguntas:
             inicio = time.time()
             r = agente.responder(p["pergunta"])
@@ -83,8 +88,8 @@ def main():
     media = sum(r["segundos"] for r in resultados) // max(len(resultados), 1)
     print(f"\nresumo: {contagem}; tempo medio {media} s por pergunta")
     if not args.ids:
-        saida = PASTA_AVALIACAO / "resultados" / f"respostas_{modelo.stem}_{nome}.json"
-        saida.write_text(json.dumps({"modelo": modelo.name, "estilo": nome, "resumo": contagem, "tempo_medio_s": media, "respostas": resultados},
+        saida = PASTA_AVALIACAO / "resultados" / f"respostas_{rotulo}_{nome}.json"
+        saida.write_text(json.dumps({"modelo": rotulo, "estilo": nome, "resumo": contagem, "tempo_medio_s": media, "respostas": resultados},
                                     ensure_ascii=False, indent=2), encoding="utf-8")
 
 
