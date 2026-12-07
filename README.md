@@ -170,6 +170,7 @@ Resultado (revisao manual, 2026-12-05):
 | Varios passos, usadas no ajuste (6) | 0 (5 recusas, 1 parcial) | 5 | 5 | 6 | 6 |
 | Varios passos, ineditas 61-66 (6) | 0 (5 recusas, 1 parcial) | 2 (1 recusa, 3 erradas) | 1 (1 recusa, 4 erradas) | 2 (2 recusas, 2 erradas) | 4 (2 erradas) |
 | Varios passos, lote 3, 67-72 (6) | 0 (6 recusas) | - | - | 4 (1 recusa, 1 errada) | 5 (1 errada) |
+| Varios passos, lote 4, 73-80 (8, medida limpa) | 0 (7 recusas, 1 errada) | - | - | - | 5 (3 erradas) |
 | Tempo mediano (perguntas 1-54) | 26 s | 30 s | 36 s | 54 s (ver nota) | 34 s |
 
 O que se aprendeu:
@@ -208,3 +209,15 @@ Resultado (72 perguntas, revisao manual, 2026-12-06), na ultima coluna da tabela
 - As tres recusas viraram certas: 65 (Argentina, 4 jogos), 66 (Croacia, 15 vitorias), 68 (Brasil x Suecia, 7 jogos, 5 vitorias e 2 empates; a frase diz "em 7 Copas", foram 7 jogos em 6 Copas). Todas as outras 69 perguntas fizeram o mesmo caminho e deram a mesma resposta da rodada anterior.
 - Cuidado com a leitura: 65, 66 e 68 motivaram esta mudanca, entao 61-66 e o lote 3 deixaram de ser ineditas para ela. Uma medida limpa pede um lote 4.
 - Continuam erradas: 62 (sede de 2010 -> Coreia do Sul; nao ha "sede" nos dados de jogos), 63 (a busca devolveu Portugal como campea de 1966 e o modelo respondeu sem calcular), 72 (parou em `final_de`; sem palavra de soma, o aviso nao dispara), e no texto a 4 e a 36.
+
+### Lote 4: medida limpa
+
+As perguntas 61-72 ja tinham guiado as ultimas mudancas, entao foram escritas 8 novas (73-80, `"lote": 4`) antes de rodar, com respostas conferidas nas funcoes de calculo e formulacoes que o agente ainda nao tinha visto: "derrotada na final", "venceu a Copa", "sediou", "eliminou o Brasil na semifinal", "gol do titulo", e duas sem palavra de soma (76 e 80). Nenhuma linha de codigo mudou para elas.
+
+Resultado (revisao manual, 2026-12-06): agente 5/8, v2 0/8 (7 recusas; na 79 disse so que a Argentina "conquistou seu primeiro titulo" em 1978).
+- Certas: 73 (Croacia, 49 gols; chamou `gols_de("Croacia")`, e a rede de seguranca trocou por `estatisticas_de`), 74 (Alemanha x Argentina, 7 jogos; `final_de(1986)` diz "Alemanha Ocidental" e o calculo soma as duas), 75 (Italia, 4 titulos), 76 (Alemanha, 21 participacoes: achou a semifinal pela busca e calculou sozinho, sem aviso), 78 (Brasil, 20 derrotas).
+- 77 errada: "gol do titulo de 2014" virou busca por "artilheiro" e respondeu James Rodriguez, 6 gols. E o mesmo erro de foco da consulta visto na pergunta 5.
+- 79 errada: achou a sede (Argentina) e chamou `ranking_titulos` duas vezes, mas leu o trecho "conquistou seu primeiro titulo" e nao deu o total. A 57 ja tinha oscilado assim.
+- 80 errada: parou em `final_de(2010)` e respondeu "2 jogos na final". Sem palavra de soma o aviso nao dispara: o mesmo erro da 72. Somando lotes 3 e 4, das 3 perguntas sem gatilho so a 76 acertou, porque o modelo calculou por conta propria.
+
+Leitura: em perguntas novas de verdade o agente acerta cerca de 5 em 8, onde a v2 nao acerta nenhuma. Os erros sao dois padroes ja conhecidos: parar depois de identificar a selecao quando a pergunta nao tem palavra de soma (72, 80) e a consulta de busca com o foco errado (5, 77).
