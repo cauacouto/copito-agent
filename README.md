@@ -254,6 +254,21 @@ Mesmo codigo, mesma busca, mesmas ferramentas e mesmo prompt; so o modelo muda.
 - Dois problemas tecnicos, corrigidos so no lado remoto ou sem efeito no Gemma: (1) o Groq valida os argumentos contra o esquema e recusou a resposta inteira (erro 400) quando o modelo mandou `"ano": null` na 25; os parametros opcionais aceitam `null` so na conexao remota (o esquema vai no prompt do Gemma, que ficou igual). (2) O gpt-oss manda `{"": {}}` para ferramentas sem parametros; argumentos que a ferramenta nao tem passam a ser descartados (conferido: nenhum passo da rodada do Gemma muda). Na rodada seguinte a 25 saiu certa, e as perguntas 1-40 seguiram todas certas.
 - Limite do plano gratuito: a segunda rodada parou na pergunta 41 com 429 por tokens por dia (200 mil para o gpt-oss-120b). Dividindo o gasto das duas rodadas (~199 mil tokens em 120 perguntas): cerca de 1,7 mil tokens por pergunta, ou seja, ~120 perguntas por dia. Para hospedar, isso pede um limite de uso e um plano B (outro modelo do catalogo, com cota separada). O JSON salvo e o da primeira rodada (antes das duas correcoes); a avaliacao agora salva uma rodada interrompida em `..._parcial.json` em vez de perder tudo.
 
+### Reavaliacao do Gemma depois das mudancas para o site (80 perguntas, revisao manual, 2026-12-07)
+
+Mudancas no agente desde a rodada anterior: ferramenta `campanha` (12 ferramentas no prompt), descricao de `final_de` comecando por "Sede, campea, vice...", texto de `final_de` com a sede e com o 3o lugar das 7 Copas que faltavam, historico da conversa (vazio na avaliacao).
+
+| | antes | depois |
+|---|---|---|
+| Texto (38) | 36 certas (erradas: 4, 36) | 36 certas (erradas: 4, 24) |
+| Calculo (12) | 12/12 | 12/12 |
+| Recusas (4) | 4/4 | 4/4 |
+| Varios passos 55-60 / 61-66 / 67-72 | 6 / 4 / 5 | 5 / 2 / 4 |
+| Lote 4, 73-80 | 5 | 6 (acertou 79, sede de 1978) |
+| Tempo mediano (1-54) | 34 s | 30 s |
+
+Os varios passos cairam de 20 para 17 de 26. O Gemma passou a chamar `final_de` em 23 perguntas (antes 15), inclusive onde nao serve: `final_de(1983)` para o roubo da Jules Rimet (24, recusou) e `final_de(2014)` para a semifinal (4). Nos outros erros novos ele leu mal o calculo certo: 59 ("tres partidas" com o confronto mostrando 4 jogos), 64 ("primeiro titulo" depois de `estatisticas_de` mostrar 2), 68 ("4 Copas" com 7 jogos), 61 (parou depois da busca). `campanha` nao foi usada (nenhuma pergunta pede). Hipotese: o modelo de 2B fica pior a cada ferramenta e frase a mais no prompt; a descricao de `final_de` com "Sede" o atrai para perguntas que nao sao sobre final. Os numeros dos cards do site nao dependem disso (vem de `dados_final`).
+
 ## Site e API (`front\`, `src\api.py`)
 
 Um servico so: a API FastAPI responde em `/api/...` e serve o site (HTML, CSS e JavaScript puros, sem build) na raiz. Sem CORS nem segundo deploy. O modelo vem das variaveis de ambiente (`LLM_PROVEDOR=local|groq`, `LLM_MODELO`).
