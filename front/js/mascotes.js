@@ -1,7 +1,11 @@
-// Mascotes como SVG inline (as animacoes CSS ficam dentro de cada SVG, secao 4.1 da spec).
-// Os arquivos ficam em front/copito/. Enquanto nao existirem, entra um Copito provisorio simples.
+// Mascotes como SVG inline (spec, secao 4.1): os arquivos do design ficam em front/copito-assets/.
+// Os "-animado" trazem as animacoes CSS dentro do proprio SVG, inclusive o caso de movimento
+// reduzido (pulam para a pose final). Se o animado faltar, usa o parado; se faltar tambem, um
+// Copito provisorio simples. So um SVG de cada pose por vez na tela: os estilos internos valem
+// para a pagina inteira.
 
-const ARQUIVOS = { // [animado, parado (movimento reduzido)]
+const PASTA = "copito-assets";
+const ARQUIVOS = { // [animado, parado]
   embaixadinha: ["copito-embaixadinha-animado.svg", "copito-parado.svg"],
   procurando: ["copito-procurando-animado.svg", "copito-procurando.svg"],
   esperando: ["copito-esperando-animado.svg", "copito-esperando.svg"],
@@ -46,15 +50,16 @@ export const AVATAR_PROVISORIO = "data:image/svg+xml," + encodeURIComponent(
 // ---------- carregamento ----------
 const cache = new Map();
 
+const baixar = (arquivo) => fetch(`${PASTA}/${arquivo}`)
+  .then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
+  .then((texto) => (texto.includes("<svg") ? texto : Promise.reject(new Error("nao e svg"))));
+
 function svgDe(nome) {
-  const arquivo = ARQUIVOS[nome][movimentoReduzido() ? 1 : 0];
-  if (!cache.has(arquivo)) {
-    cache.set(arquivo, fetch(`copito/${arquivo}`)
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
-      .then((texto) => (texto.includes("<svg") ? texto : Promise.reject(new Error("nao e svg"))))
-      .catch(() => PROVISORIOS[nome]));
+  if (!cache.has(nome)) {
+    const [animado, parado] = ARQUIVOS[nome];
+    cache.set(nome, baixar(animado).catch(() => baixar(parado)).catch(() => PROVISORIOS[nome]));
   }
-  return cache.get(arquivo);
+  return cache.get(nome);
 }
 
 // Cria o mascote inline. Cada chamada insere o SVG de novo: a animacao comeca do inicio.
@@ -77,7 +82,7 @@ export function mascote(nome) {
 
 // Avatar (so a cabeca, sem animacao): <img>, porque aparece varias vezes na tela.
 export function srcAvatar(img) {
-  img.src = "copito/copito-avatar.svg";
+  img.src = `${PASTA}/copito-avatar.svg`;
   img.addEventListener("error", () => { img.src = AVATAR_PROVISORIO; }, { once: true });
   return img;
 }

@@ -324,7 +324,7 @@ function mostrarLimite() {
       h("h2", { id: "titulo-limite" }, doSite ? "O juiz apitou! O Copito descansa até amanhã." : "O juiz apitou! Você usou todo o limite de hoje."),
       h("p", {}, doSite
         ? "Hoje o Agente da Copa recebeu perguntas demais e atingiu o limite do site. Ele volta à meia-noite, horário de Brasília."
-        : `Cada pessoa pode fazer ${limite} perguntas por dia. Suas perguntas voltam à meia-noite, horário de Brasília.`),
+        : `Cada pessoa pode fazer ${limite} ${limite === 1 ? "pergunta" : "perguntas"} por dia. Suas perguntas voltam à meia-noite, horário de Brasília.`),
       h("div", { class: "barras" }, doSite ? [barraSite, barraPessoa] : [barraPessoa, barraSite]),
       h("div", { class: "acoes-limite" },
         h("div", { class: "contagem" }, h("span", {}, "Volta em"), contador),
