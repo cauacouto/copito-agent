@@ -94,7 +94,7 @@ def _chave(variavel):
         return os.environ[variavel]
     arquivo = RAIZ / ".env"
     if arquivo.exists():
-        for linha in arquivo.read_text(encoding="utf-8").splitlines():
+        for linha in arquivo.read_text(encoding="utf-8-sig").splitlines():
             nome, _, valor = linha.partition("=")
             if nome.strip() == variavel and valor.strip():
                 return valor.strip().strip('"').strip("'")

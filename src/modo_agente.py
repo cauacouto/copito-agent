@@ -18,7 +18,7 @@ from langchain_core.documents import Document
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from openai import BadRequestError
 
-from agente import NAO_ENCONTREI, numeros_estranhos
+from agente import NAO_ENCONTREI, limpar_resposta, numeros_estranhos
 from calculos import FONTE as FONTE_CALCULO
 from calculos import FUNCOES, achar_jogador, achar_selecao, final_de, selecao_por_posicao
 from recuperar import Recuperador
@@ -36,6 +36,17 @@ def _ferramenta(nome, descricao, **parametros):
         "parameters": {"type": "object",
                        "properties": {p: {"type": t, "description": d} for p, (t, d) in parametros.items()},
                        "required": [p for p, (_, d) in parametros.items() if not d.startswith("opcional")]}}}
+
+
+def _aceitando_nulo(ferramenta):
+    """Copia em que os parametros opcionais aceitam null. A API do Groq valida os argumentos contra
+    o esquema e recusa a resposta inteira (erro 400) quando o modelo manda "ano": null; o llama.cpp
+    nao valida. So vale para o remoto: o esquema vai no prompt, e mudar o do Gemma mudaria a base."""
+    funcao = ferramenta["function"]
+    parametros = funcao["parameters"]
+    propriedades = {p: (v if p in parametros["required"] else {**v, "type": [v["type"], "null"]})
+                    for p, v in parametros["properties"].items()}
+    return {**ferramenta, "function": {**funcao, "parameters": {**parametros, "properties": propriedades}}}
 
 
 FERRAMENTAS = [
@@ -60,6 +71,7 @@ FERRAMENTAS = [
     _ferramenta("maiores_goleadas", "Maiores goleadas da história das Copas."),
     _ferramenta("penaltis", "Quantos jogos foram decididos nos pênaltis e quem mais venceu disputas."),
 ]
+PARAMETROS = {f["function"]["name"]: set(f["function"]["parameters"]["properties"]) for f in FERRAMENTAS}
 CALCULOS = {nome: funcao for nome, (funcao, _) in FUNCOES.items()}
 
 REGRAS = (
@@ -99,10 +111,11 @@ class AgenteFerramentas:
         # Copia que devolve o dobro de candidatos, para a fusao das duas consultas ter o que escolher.
         self.recuperador_amplo = self.recuperador.model_copy(update={"k": 2 * self.recuperador.k})
         llm = conexao.chat(max_tokens=MAX_TOKENS)  # ConexaoLLM: local ou API
-        self.llm = llm.bind_tools(FERRAMENTAS)
+        ferramentas = [_aceitando_nulo(f) for f in FERRAMENTAS] if conexao.remoto else FERRAMENTAS
+        self.llm = llm.bind_tools(ferramentas)
         # Ultimo passo: as mesmas ferramentas no prompt (o inicio fica igual e o cache do
         # llama.cpp e reaproveitado), mas proibidas na resposta.
-        self.llm_final = llm.bind_tools(FERRAMENTAS, tool_choice="none")
+        self.llm_final = llm.bind_tools(ferramentas, tool_choice="none")
 
     def _buscar(self, consulta, pergunta=None):
         """Busca com a consulta do modelo. Na primeira busca de cada pergunta, busca tambem com a
@@ -125,6 +138,9 @@ class AgenteFerramentas:
         Os trechos recebem numeros unicos na pergunta inteira, para as citacoes [n] valerem.
         pergunta: a pergunta original, passada so na primeira busca (ver _buscar).
         passo: o registro do passo, onde fica anotada a troca de descricao por nome."""
+        # Descarta argumentos que a ferramenta nao tem (o gpt-oss as vezes manda {"": {}} para as
+        # que nao tem parametros) e os nulos: assim a chamada vale em vez de virar erro.
+        argumentos = {k: v for k, v in argumentos.items() if k in PARAMETROS.get(nome, ()) and v is not None}
         if nome == "buscar":
             consulta = str(argumentos.get("consulta") or "").strip()
             ano = argumentos.get("ano")
@@ -206,7 +222,7 @@ class AgenteFerramentas:
             texto = resposta.content or ""
         except BadRequestError as e:  # tipicamente: a conversa passou do contexto do servidor
             erro, texto = str(e)[:200], ""
-        texto = re.sub(r"<think>.*?</think>", "", texto, flags=re.S).strip() or "[sem resposta final]"
+        texto = limpar_resposta(texto)
 
         if not trechos and NAO_ENCONTREI not in texto:
             # Respondeu sem chamar nenhuma ferramenta: e conhecimento proprio, sem fonte.

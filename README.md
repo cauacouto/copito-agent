@@ -234,3 +234,22 @@ A chave fica no arquivo `.env` da raiz (no `.gitignore`), numa linha `GROQ_API_K
 .\.venv\Scripts\python.exe src\agente.py --agente --provedor groq                         # modelo padrao: openai/gpt-oss-120b
 .\.venv\Scripts\python.exe src\avaliar_respostas.py --agente --provedor groq --modelo NOME  # outro modelo do catalogo do Groq
 ```
+
+### gpt-oss-120b x Gemma 4 E2B (80 perguntas, modo agente, revisao manual, 2026-12-06)
+
+Mesmo codigo, mesma busca, mesmas ferramentas e mesmo prompt; so o modelo muda.
+
+| | Gemma 4 E2B (local) | gpt-oss-120b (Groq) |
+|---|---|---|
+| Texto (38 com resposta) | 36 certas, 2 erradas | 37 certas, 1 erro tecnico (25) |
+| Calculo (12) | 12/12 | 12/12 |
+| Recusas (4) | 4/4 | 4/4 |
+| Varios passos 55-72 (18) | 15 | 18 |
+| Lote 4, 73-80 (8, medida limpa) | 5 | 8 |
+| Tempo mediano (1-54) | 34 s | 11,5 s |
+
+- Os erros do Gemma em 4, 36, 62, 63, 72, 77, 79 e 80 nao aparecem: o que sobrava era sobretudo limite do modelo de 2B, nao do desenho. O gpt-oss encadeia as ferramentas sozinho (55, 59 e 71 sem o aviso "falta calculo"; 80 e 72 calculam sem palavra de soma) e usa `final_de` sem errar a fase (4 foi por `buscar`).
+- O verificador automatico marca "conferir" em respostas certas porque o gpt-oss escreve placares com "×" (2 × 1). Ele tambem cita no formato `【1】`; `limpar_resposta` (em `src\agente.py`) troca por `[1]`.
+- Risco novo: na 76 respondeu "Alemanha" sem buscar quem eliminou o Brasil (so `estatisticas_de`). Certo, mas a identificacao veio do conhecimento do modelo, sem fonte. Um modelo grande "sabe" coisas, e isso vira resposta sem base quando ele errar.
+- Dois problemas tecnicos, corrigidos so no lado remoto ou sem efeito no Gemma: (1) o Groq valida os argumentos contra o esquema e recusou a resposta inteira (erro 400) quando o modelo mandou `"ano": null` na 25; os parametros opcionais aceitam `null` so na conexao remota (o esquema vai no prompt do Gemma, que ficou igual). (2) O gpt-oss manda `{"": {}}` para ferramentas sem parametros; argumentos que a ferramenta nao tem passam a ser descartados (conferido: nenhum passo da rodada do Gemma muda). Na rodada seguinte a 25 saiu certa, e as perguntas 1-40 seguiram todas certas.
+- Limite do plano gratuito: a segunda rodada parou na pergunta 41 com 429 por tokens por dia (200 mil para o gpt-oss-120b). Dividindo o gasto das duas rodadas (~199 mil tokens em 120 perguntas): cerca de 1,7 mil tokens por pergunta, ou seja, ~120 perguntas por dia. Para hospedar, isso pede um limite de uso e um plano B (outro modelo do catalogo, com cota separada). O JSON salvo e o da primeira rodada (antes das duas correcoes); a avaliacao agora salva uma rodada interrompida em `..._parcial.json` em vez de perder tudo.

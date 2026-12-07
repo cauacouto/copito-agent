@@ -64,9 +64,15 @@ def main():
             agente = AgenteFerramentas(conexao, recuperador=recuperador)
         else:
             agente = Agente(conexao, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
+        interrompida = None
         for p in perguntas:
             inicio = time.time()
-            r = agente.responder(p["pergunta"])
+            try:
+                r = agente.responder(p["pergunta"])
+            except Exception as erro:  # ex.: 429 por limite diario da API; guarda o que ja foi feito
+                interrompida = f"parou na pergunta {p['id']}: {type(erro).__name__}: {str(erro)[:200]}"
+                print(f"\n{interrompida}", flush=True)
+                break
             segundos = round(time.time() - inicio)
             situacao = classificar(p, r["resposta"])
             resultados.append({"id": p["id"], "pergunta": p["pergunta"], "esperada": p["resposta_esperada"],
@@ -87,10 +93,14 @@ def main():
         contagem[r["situacao"]] = contagem.get(r["situacao"], 0) + 1
     media = sum(r["segundos"] for r in resultados) // max(len(resultados), 1)
     print(f"\nresumo: {contagem}; tempo medio {media} s por pergunta")
-    if not args.ids:
-        saida = PASTA_AVALIACAO / "resultados" / f"respostas_{rotulo}_{nome}.json"
-        saida.write_text(json.dumps({"modelo": rotulo, "estilo": nome, "resumo": contagem, "tempo_medio_s": media, "respostas": resultados},
-                                    ensure_ascii=False, indent=2), encoding="utf-8")
+    if not args.ids or interrompida:
+        # Rodada interrompida vai para outro arquivo: nao sobrescreve o resultado completo anterior.
+        sufixo = "_parcial" if interrompida else ""
+        saida = PASTA_AVALIACAO / "resultados" / f"respostas_{rotulo}_{nome}{sufixo}.json"
+        saida.write_text(json.dumps({"modelo": rotulo, "estilo": nome, "resumo": contagem, "tempo_medio_s": media,
+                                     **({"interrompida": interrompida} if interrompida else {}),
+                                     "respostas": resultados}, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"salvo em {saida.name}")
 
 
 if __name__ == "__main__":

@@ -51,6 +51,13 @@ def numeros_estranhos(resposta, fonte):
     return sorted(_numeros(resposta) - _numeros(fonte), key=float)
 
 
+def limpar_resposta(texto):
+    """Tira o raciocinio (<think>) e padroniza citacoes: o gpt-oss escreve 【1】 ou 【1†L2】 em vez de [1]."""
+    texto = re.sub(r"<think>.*?</think>", "", texto, flags=re.S)
+    texto = re.sub(r"【\s*(\d+(?:\s*,\s*\d+)*)[^】]*】", r"[\1]", texto)
+    return texto.strip() or "[sem resposta final]"
+
+
 def montar_contexto(trechos):
     return "\n\n".join(f"[{i}] {doc.page_content}" for i, doc in enumerate(trechos, 1))
 
@@ -85,7 +92,7 @@ class Agente:
         else:
             trechos = self.recuperador.invoke(pergunta)
         texto = self.cadeia.invoke({"contexto": montar_contexto(trechos), "pergunta": pergunta})
-        texto = re.sub(r"<think>.*?</think>", "", texto, flags=re.S).strip() or "[sem resposta final]"
+        texto = limpar_resposta(texto)
         verificacao = None
         if calculo:
             estranhos = numeros_estranhos(texto, calculo)
