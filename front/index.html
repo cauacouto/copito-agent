@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agente da Copa</title>
+  <meta name="description" content="Pergunte ao Copito sobre qualquer Copa do Mundo, de 1930 a 2026.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script>
+    // Tema antes da primeira pintura: a escolha salva vence; sem escolha, segue o sistema.
+    (function () {
+      var salvo = localStorage.getItem("copito_tema");
+      var escuro = salvo ? salvo === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = escuro ? "dark" : "light";
+    })();
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral" aria-label="Conversas e Copas">
+      <div class="marca">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="21" fill="#f3f7f2"/>
+          <path d="M22 14l7 5-2.7 8.2h-8.6L15 19z" fill="#0b120e"/>
+          <path d="M22 14V5M29 19l8-3M26.3 27.2l5 7M17.7 27.2l-5 7M15 19l-8-3" stroke="#0b120e" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div><strong>Agente da Copa</strong><span>Especialista em Copas, 1930–2026</span></div>
+      </div>
+      <button class="nova" id="nova" type="button">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Nova conversa
+      </button>
+      <h2 id="titulo-conversas">Conversas</h2>
+      <ul class="historico" id="conversas" aria-labelledby="titulo-conversas"></ul>
+      <h2 id="titulo-copas">As 23 Copas</h2>
+      <ol class="linha-tempo" id="copas" aria-labelledby="titulo-copas"></ol>
+    </aside>
+    <div class="veu" id="veu" hidden></div>
+
+    <main class="principal">
+      <header class="topo">
+        <button class="icone-botao so-celular" id="abrir-menu" type="button" aria-label="Abrir menu" aria-controls="lateral" aria-expanded="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="marca-celular so-celular">
+          <strong>Agente da Copa</strong>
+          <span><i class="bolinha" id="bolinha-celular"></i><span id="status-celular">Copito online</span></span>
+        </div>
+        <h1 class="so-desktop" id="titulo">Nova conversa</h1>
+        <div class="status" id="status"><span class="bolinha"></span><span id="status-texto">Base atualizada até a Copa de 2026</span></div>
+        <button class="icone-botao" id="tema" type="button" aria-label="Trocar para o tema escuro"></button>
+        <button class="icone-botao so-celular" id="nova-celular" type="button" aria-label="Nova conversa">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <section class="conversa" id="conversa">
+        <div class="coluna" id="coluna"></div>
+      </section>
+      <div class="sr-only" id="anuncio" aria-live="polite"></div>
+
+      <div class="rodape">
+        <div class="restante" id="restante" hidden></div>
+        <div class="sugestoes" id="sugestoes" aria-label="Perguntas sugeridas"></div>
+        <form class="campo" id="form">
+          <label class="sr-only" for="entrada">Sua pergunta</label>
+          <textarea id="entrada" rows="1" maxlength="300" placeholder="Pergunte ao Copito sobre qualquer Copa…"></textarea>
+          <button class="enviar" id="enviar" type="submit" aria-label="Enviar pergunta"></button>
+        </form>
+        <p class="disclaimer">O Agente da Copa pode errar. Confira datas e placares importantes.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

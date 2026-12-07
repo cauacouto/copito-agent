@@ -15,7 +15,7 @@ import re
 from itertools import zip_longest
 
 from langchain_core.documents import Document
-from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from openai import BadRequestError
 
 from agente import NAO_ENCONTREI, limpar_resposta, numeros_estranhos
@@ -61,9 +61,11 @@ FERRAMENTAS = [
                 selecao=("string", "nome da seleção em português (se a pergunta não diz, descubra antes com buscar)")),
     _ferramenta("confronto", "Histórico de jogos entre duas seleções em Copas.",
                 selecao1=("string", "primeira seleção"), selecao2=("string", "segunda seleção")),
-    _ferramenta("final_de", "Campeã, vice-campeã, placar e gols da final de uma Copa, e a disputa do terceiro "
-                "lugar, direto dos dados dos jogos.",
+    _ferramenta("final_de", "Sede, campeã, vice-campeã, placar e gols da final de uma Copa, e a disputa do "
+                "terceiro lugar, direto dos dados dos jogos.",
                 ano=("integer", "ano da Copa")),
+    _ferramenta("campanha", "Todos os jogos de uma seleção em UMA Copa, fase por fase, e onde ela terminou.",
+                selecao=("string", "nome da seleção em português"), ano=("integer", "ano da Copa")),
     _ferramenta("ranking_titulos", "Quantos títulos cada seleção tem."),
     _ferramenta("artilheiros_historicos", "Maiores artilheiros da história, somando todas as Copas."),
     _ferramenta("recordes_em_uma_copa", "Jogadores que fizeram mais gols numa única Copa."),
@@ -103,6 +105,15 @@ AVISO_CALCULO = ("Atenção: a pergunta pede um total ou uma comparação entre 
                  "estatisticas_de, confronto ou ranking_titulos), usando os nomes que você já encontrou.")
 ULTIMO_PASSO = ("Não chame mais ferramentas. Responda agora só com o que as ferramentas mostraram, citando os "
                 f"números dos trechos; se não for suficiente, escreva apenas: {NAO_ENCONTREI}")
+
+
+HISTORICO_MAX = 3  # turnos anteriores que voltam para o modelo
+
+
+def _tokens(resposta):
+    """Tokens gastos numa chamada (entrada + saida), para o limite diario do site."""
+    uso = getattr(resposta, "usage_metadata", None) or {}
+    return int(uso.get("total_tokens") or 0)
 
 
 class AgenteFerramentas:
@@ -193,12 +204,20 @@ class AgenteFerramentas:
                 linhas.append(f"[{len(trechos)}] {doc.page_content}")
         return "\n\n".join(linhas)
 
-    def responder(self, pergunta):
-        mensagens = [SystemMessage(REGRAS), HumanMessage(pergunta)]
-        trechos, passos, erro, avisou = [], [], None, False
+    def responder(self, pergunta, historico=None):
+        """historico: turnos anteriores da conversa, [{"pergunta": ..., "resposta": ...}], para
+        perguntas de continuacao ("E em 2018?"). Entram so as ultimas, como texto: os trechos e as
+        ferramentas de antes nao voltam (o contexto do Gemma e de 4096 tokens)."""
+        mensagens = [SystemMessage(REGRAS)]
+        for turno in (historico or [])[-HISTORICO_MAX:]:
+            anterior = re.sub(r"\s*\[\d+(?:\s*,\s*\d+)*\]", "", str(turno.get("resposta", "")))  # [n] de antes nao vale aqui
+            mensagens += [HumanMessage(str(turno.get("pergunta", ""))[:300]), AIMessage(anterior[:600])]
+        mensagens.append(HumanMessage(pergunta))
+        trechos, passos, erro, avisou, tokens = [], [], None, False, 0
         try:
             for _ in range(MAX_PASSOS):
                 resposta = self.llm.invoke(mensagens)
+                tokens += _tokens(resposta)
                 mensagens.append(resposta)
                 if not resposta.tool_calls:  # nao pediu ferramenta: o texto e a resposta final...
                     # final_de so identifica a selecao (1o passo): nao conta como a soma pedida
@@ -222,6 +241,7 @@ class AgenteFerramentas:
                 passos.append({"limite": MAX_PASSOS})
                 mensagens.append(HumanMessage(ULTIMO_PASSO))
                 resposta = self.llm_final.invoke(mensagens)
+                tokens += _tokens(resposta)
             texto = resposta.content or ""
         except BadRequestError as e:  # tipicamente: a conversa passou do contexto do servidor
             erro, texto = str(e)[:200], ""
@@ -247,4 +267,4 @@ class AgenteFerramentas:
                           if 1 <= int(n) <= len(trechos)})
         return {"resposta": texto, "trechos": trechos, "citados": citados,
                 "rota": {"tipo": "agente", "passos": passos, **({"erro": erro} if erro else {})},
-                "verificacao": verificacao}
+                "verificacao": verificacao, "tokens": tokens}

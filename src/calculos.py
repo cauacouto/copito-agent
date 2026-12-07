@@ -51,8 +51,13 @@ def _vencedor(jogo):
     return None
 
 
+# Como as pessoas escrevem -> como a base escreve.
+SINONIMOS = {"holanda": "Países Baixos", "eua": "Estados Unidos", "usa": "Estados Unidos"}
+
+
 def achar_selecao(nome):
     alvo = _sem_acento(_selecao(nome.strip()))
+    alvo = _sem_acento(SINONIMOS.get(alvo, alvo))
     for s in SELECOES:
         if _sem_acento(s) == alvo:
             return s
@@ -101,6 +106,24 @@ def _nome(jogo, selecao):
     return jogo["nome1"] if jogo["time1"] == selecao else jogo["nome2"]
 
 
+def _e_terceiro(jogo):
+    """Disputa do 3o lugar. Os artigos escrevem de varios jeitos ("Disputa do 3º lugar",
+    "Terceiro-Lugar"...). So o ultimo pedaco da fase: em 1978 a final e "Terceira fase > Final"."""
+    return bool(re.search(r"terceiro|3º", jogo["fase"].split(" > ")[-1], re.I))
+
+
+# Pais-sede de cada Copa, da linha "Anfitriao" do artigo (src/extrair_sedes.py).
+_ARQUIVO_SEDES = PASTA_DADOS / "sedes.json"
+SEDES = ({int(a): d["sede"] for a, d in json.loads(_ARQUIVO_SEDES.read_text(encoding="utf-8")).items()}
+         if _ARQUIVO_SEDES.exists() else {})
+
+
+def sede_texto(ano):
+    """["Canadá", "Estados Unidos", "México"] -> "Canadá, Estados Unidos e México"."""
+    paises = SEDES.get(ano, [])
+    return " e ".join([", ".join(paises[:-1]), paises[-1]]) if len(paises) > 1 else "".join(paises)
+
+
 def final_de(ano):
     """Campeao, vice, a final e a disputa do 3o lugar de uma Copa, direto dos dados dos jogos."""
     try:
@@ -111,17 +134,18 @@ def final_de(ano):
     if not jogos:
         return None
     final = [j for j in jogos if j["fase"].split(" > ")[-1] == "Final"]
-    terceiro = [j for j in jogos if "terceiro" in j["fase"].lower()]
+    terceiro = [j for j in jogos if _e_terceiro(j)]
+    copa = f"Copa de {ano} (sede: {sede_texto(ano)})" if SEDES.get(ano) else f"Copa de {ano}"
     if final:
         jogo = final[-1]
         campeao = _vencedor(jogo)
         vice = jogo["time2"] if campeao == jogo["time1"] else jogo["time1"]
-        texto = (f"{FONTE} Copa de {ano}: campeã {_nome(jogo, campeao)}, vice-campeã {_nome(jogo, vice)}. "
+        texto = (f"{FONTE} {copa}: campeã {_nome(jogo, campeao)}, vice-campeã {_nome(jogo, vice)}. "
                  f"Final: {jogo['frase']}")
     else:  # 1950: o jogo decisivo foi o do quadrangular entre os dois primeiros
         (campeao, p1), (vice, p2) = _pontos_quadrangular(jogos).most_common(2)
         jogo = next(j for j in jogos if "Quadrangular" in j["fase"] and {j["time1"], j["time2"]} == {campeao, vice})
-        texto = (f"{FONTE} Copa de {ano}: não houve final; o título foi decidido num quadrangular final por pontos. "
+        texto = (f"{FONTE} {copa}: não houve final; o título foi decidido num quadrangular final por pontos. "
                  f"Campeã {campeao} ({p1} pontos), vice-campeã {vice} ({p2} pontos). Jogo decisivo: {jogo['frase']}")
     if terceiro:
         texto += f" Terceiro lugar: {terceiro[-1]['frase']}"
@@ -153,6 +177,7 @@ def dados_final(ano):
     anos_titulo = [a for a, c in titulos().items() if c == campea]
     return {
         "ano": ano,
+        "sede": SEDES.get(ano, []),
         "edicao": sorted({j["ano"] for j in JOGOS}).index(ano) + 1,
         "tem_final": bool(final),
         "data": jogo["data"],
@@ -183,7 +208,7 @@ def _posicoes(ano):
     else:
         return {}
     posicoes = {"campea": campeao, "vice": vice}
-    terceiro = [j for j in jogos if "terceiro" in j["fase"].lower()]
+    terceiro = [j for j in jogos if _e_terceiro(j)]
     if terceiro:
         posicoes["terceiro"] = _vencedor(terceiro[-1])
     return posicoes
@@ -277,6 +302,84 @@ def confronto(selecao1, selecao2):
             f"e {empates} empates. Jogos: {lista}.")
 
 
+# Ordem das fases dentro de uma Copa (o arquivo de jogos lista o mata-mata antes dos grupos).
+_FASES = [(r"dezesseis", 1), (r"oitavas", 2), (r"quartas", 3), (r"semi", 4), (r"terceiro|3º", 5), (r"^final$", 6)]
+
+
+def _ordem_fase(jogo):
+    ultima = jogo["fase"].split(" > ")[-1].strip()
+    for padrao, ordem in _FASES:
+        if re.search(padrao, ultima, re.I):
+            return ordem
+    return 0.5 if "segunda" in jogo["fase"].lower() else 0  # 1974-1982 tiveram segunda fase de grupos
+
+
+def campanha(selecao, ano):
+    """Todos os jogos de uma selecao numa Copa, na ordem das fases, e onde ela terminou."""
+    nome = achar_selecao(selecao)
+    try:
+        ano = int(ano)
+    except (TypeError, ValueError):
+        return None
+    if not nome or ano not in {j["ano"] for j in JOGOS}:
+        return None
+    jogos = sorted((j for j in JOGOS if j["ano"] == ano and nome in (j["time1"], j["time2"])), key=_ordem_fase)
+    if not jogos:
+        return f"{FONTE} {nome} não disputou a Copa de {ano}."
+    linhas, v, e, pro, contra = [], 0, 0, 0, 0
+    for j in jogos:
+        meus, deles = (j["gols_time1"], j["gols_time2"]) if j["time1"] == nome else (j["gols_time2"], j["gols_time1"])
+        pro, contra = pro + meus, contra + deles
+        venceu = _vencedor(j) == nome
+        if meus == deles:
+            e += 1
+        elif venceu:
+            v += 1
+        extra = " (na prorrogação)" if "pro" in j["nota_placar"].lower() else ""
+        if j["penaltis"]:
+            extra += f", {_vencedor(j)} venceu nos pênaltis por {max(j['penaltis'])} x {min(j['penaltis'])}"
+        linhas.append(f"{j['fase'].split(' > ')[-1]}: {j['nome1']} {j['gols_time1']} x {j['gols_time2']} {j['nome2']}{extra}")
+    posicoes = _posicoes(ano)
+    ultimo = jogos[-1]
+    if posicoes.get("campea") == nome:
+        fim = "campeã"
+    elif posicoes.get("vice") == nome:
+        fim = "vice-campeã"
+    elif posicoes.get("terceiro") == nome:
+        fim = "terceira colocada"
+    elif _e_terceiro(ultimo):
+        fim = "quarta colocada"
+    elif _ordem_fase(ultimo) < 1:
+        fim = "eliminada na fase de grupos"
+    else:
+        fim = f"eliminada em: {ultimo['fase'].split(' > ')[-1]}"
+    d = len(jogos) - v - e
+    return (f"{FONTE} Campanha de {_nome(ultimo, nome)} na Copa de {ano}: {len(jogos)} jogos, {v} vitórias, "
+            f"{e} empates (decisões por pênaltis contam como empate), {d} derrotas, {pro} gols marcados e "
+            f"{contra} sofridos; terminou {fim}. Jogos: " + "; ".join(linhas) + ".")
+
+
+def copas():
+    """Linha do tempo da interface: cada Copa com campea e sede, da mais recente para a mais antiga."""
+    itens = []
+    for ano, campea in sorted(titulos().items(), reverse=True):
+        final = dados_final(ano)
+        itens.append({"ano": ano, "campea": final["campea"] if final else campea, "sede": SEDES.get(ano, [])})
+    return itens
+
+
+def dados_ranking():
+    """Os mesmos numeros de ranking_titulos, em campos, para o grafico de barras da interface."""
+    por_selecao = defaultdict(list)
+    for ano, campeao in titulos().items():
+        por_selecao[campeao].append(ano)
+    linhas = sorted(por_selecao.items(), key=lambda x: (-len(x[1]), x[1][0]))
+    anos = sorted(titulos())
+    return {"periodo": [anos[0], anos[-1]], "total_copas": len(anos),
+            "itens": [{"selecao": s, "titulos": len(a), "anos": a} for s, a in linhas],
+            "nota": "A Alemanha inclui os títulos da Alemanha Ocidental (1954, 1974 e 1990)."}
+
+
 def gols_por_copa():
     gols, jogos = Counter(), Counter()
     for j in JOGOS:
@@ -316,6 +419,7 @@ FUNCOES = {
     "maiores_goleadas": (maiores_goleadas, []),
     "penaltis": (penaltis, []),
     "final_de": (final_de, ["ano"]),  # so no modo agente (o roteador da v2 nao a oferece)
+    "campanha": (campanha, ["selecao", "ano"]),  # so no modo agente
 }
 
 

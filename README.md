@@ -254,20 +254,44 @@ Mesmo codigo, mesma busca, mesmas ferramentas e mesmo prompt; so o modelo muda.
 - Dois problemas tecnicos, corrigidos so no lado remoto ou sem efeito no Gemma: (1) o Groq valida os argumentos contra o esquema e recusou a resposta inteira (erro 400) quando o modelo mandou `"ano": null` na 25; os parametros opcionais aceitam `null` so na conexao remota (o esquema vai no prompt do Gemma, que ficou igual). (2) O gpt-oss manda `{"": {}}` para ferramentas sem parametros; argumentos que a ferramenta nao tem passam a ser descartados (conferido: nenhum passo da rodada do Gemma muda). Na rodada seguinte a 25 saiu certa, e as perguntas 1-40 seguiram todas certas.
 - Limite do plano gratuito: a segunda rodada parou na pergunta 41 com 429 por tokens por dia (200 mil para o gpt-oss-120b). Dividindo o gasto das duas rodadas (~199 mil tokens em 120 perguntas): cerca de 1,7 mil tokens por pergunta, ou seja, ~120 perguntas por dia. Para hospedar, isso pede um limite de uso e um plano B (outro modelo do catalogo, com cota separada). O JSON salvo e o da primeira rodada (antes das duas correcoes); a avaliacao agora salva uma rodada interrompida em `..._parcial.json` em vez de perder tudo.
 
-## API (`src\api.py`, FastAPI)
+## Site e API (`front\`, `src\api.py`)
 
-O modo agente atras de um endereco HTTP, para o front. O modelo vem das variaveis de ambiente (`LLM_PROVEDOR=local|groq`, `LLM_MODELO`), entao a mesma API roda com o Gemma local ou com o Groq.
+Um servico so: a API FastAPI responde em `/api/...` e serve o site (HTML, CSS e JavaScript puros, sem build) na raiz. Sem CORS nem segundo deploy. O modelo vem das variaveis de ambiente (`LLM_PROVEDOR=local|groq`, `LLM_MODELO`).
 
 ```powershell
 cd src
 $env:LLM_PROVEDOR = "groq"                                # sem isso: Gemma local
-..\.venv\Scripts\uvicorn.exe api:app --port 8000          # documentacao interativa em http://127.0.0.1:8000/docs
+..\.venv\Scripts\uvicorn.exe api:app --port 8000          # site em http://127.0.0.1:8000, docs em /docs
+..\.venv\Scripts\python.exe ..\testes\servidor_falso.py   # o site com respostas prontas (sem modelo): porta 8010
+..\.venv\Scripts\python.exe ..\testes\teste_api.py        # rotas, cards e limites, com agente falso
 ```
 
-- `GET /saude`: `{"ok": true, "modelo": "openai/gpt-oss-120b"}`.
-- `POST /perguntar` com `{"pergunta": "Quem venceu a final de 2026?"}` devolve `resposta` (texto com citacoes `[n]`), `encontrou` (falso quando recusou), `fontes` (todos os trechos que o agente viu, cada um com `citada`), `componentes`, `passos`, `verificacao`, `modelo` e `segundos`.
-- `componentes`: dados estruturados para a interface desenhar. Por enquanto, um card `"tipo": "final"` para cada final que o agente consultou (`final_de`, chamada por ele ou pela troca automatica de "vice-campea de 2018"), com campea, vice, placar (campea primeiro), prorrogacao, penaltis, estadio, data, autores dos gols, `titulo_numero` (2o titulo da Espanha em 2026) e `edicao` (23a Copa). Vem de `dados_final(ano)` em `src\calculos.py`, sobre a tabela de jogos: o modelo nao escreve esses numeros. Cada card diz se o trecho dele foi citado na resposta (`citado`); na pergunta "vitorias da vice de 2018" a final so serviu para achar a Croacia, e o card vem com `citado: false`.
-- Protecoes para hospedar: uma pergunta por vez (o llama-server tem 1 vaga; no Groq segura o consumo por minuto); limite por IP por dia (`LIMITE_POR_IP`, padrao 30; o plano gratuito do Groq da ~120 perguntas por dia); pergunta de 3 a 300 caracteres; 503 com mensagem clara quando a cota do modelo acaba (a API tenta de novo so 2 vezes, para nao deixar a pagina esperando minutos); CORS configuravel (`CORS_ORIGENS`).
-- Ainda nao ha "sede" nos dados de jogos (o pais-sede so aparece no texto dos artigos); extrair isso deixaria o card completo e ajudaria perguntas como "quem sediou 2010".
+Rotas:
+- `GET /api/saude`; `GET /api/copas` (as 23 Copas com campea e sede, para a linha do tempo); `GET /api/uso` (limites de hoje).
+- `POST /api/perguntar` com `{"pergunta": "...", "historico": [{"pergunta": "...", "resposta": "..."}]}` devolve `resposta` (texto com citacoes `[n]`), `encontrou`, `fontes` (cada trecho com `citada`), `componentes`, `sugestoes`, `passos`, `verificacao`, `tokens`, `segundos` e `usage`.
+- `historico`: os ultimos 3 turnos voltam para o modelo como texto, para perguntas de continuacao ("E quem fez mais gols em 2018?"). As citacoes `[n]` antigas sao tiradas (a numeracao vale so para a resposta delas).
+- `componentes`: dados estruturados que o front desenha. Card `"final"` (de `dados_final`: campea, vice, placar com a campea primeiro, prorrogacao, penaltis, estadio, sede, `titulo_numero`, `edicao`) e `"ranking"` (de `dados_ranking`). Os numeros vem da tabela de jogos, nunca do texto do modelo; cada card diz se foi citado na resposta (`citado`).
+- `sugestoes`: proximas perguntas, so sobre o que a base cobre ("Artilheiros de 2022", "Jogos da campanha de Argentina em 2022"); nada de escalacoes, que a base nao tem.
 
-Testado de ponta a ponta com o Gemma local (`fastapi.testclient`): `/saude`, as duas perguntas acima (cards de 2026 e 2018 corretos), pergunta curta (422) e limite por IP (429).
+Limites diarios (o plano gratuito do Groq da ~200 mil tokens por dia no total, ~120 perguntas):
+- Por pessoa: 15 perguntas (`LIMIT_PER_USER_REQUESTS`). Pessoa = ID anonimo em cookie; o IP e reforco, com limite 3x maior, para quem apaga o cookie.
+- Do site: para em 95% (`LIMIT_SITE_SAFETY`) de 200 mil tokens (`LIMIT_SITE_TOKENS`), somando os tokens que o agente gastou. Se o Groq devolver 429 antes, o site fecha por hoje.
+- Zera a meia-noite de Brasilia. Bloqueio: HTTP 429 com `code` `user_limit_reached` ou `site_limit_reached` e o `usage`, para a tela dizer qual limite acabou. Os contadores ficam na memoria (reiniciar zera).
+- Uma pergunta por vez (o llama-server tem 1 vaga; no Groq segura o consumo por minuto).
+
+Dados novos para as telas:
+- Sede de cada Copa: `src\extrair_sedes.py` le a linha "Anfitriao" do quadro de informacoes de cada artigo e grava `dados\sedes.json` (2002: Coreia do Sul e Japao; 2026: Canada, Estados Unidos e Mexico). Ela entra no card, na linha do tempo e no texto de `final_de` ("Copa de 2010 (sede: Africa do Sul)").
+- `campanha(selecao, ano)`: os jogos de uma selecao numa Copa, fase por fase, e onde terminou; e ferramenta do agente (atalho "Jogos da campanha", no lugar de "Escalacoes").
+- Correcao: o jogo de 3o lugar so era achado com a palavra "terceiro"; em 1934, 1938, 1958, 1962, 1978, 1986 e 1998 os artigos escrevem "3º lugar", e `final_de` saia sem ele. Agora olha so o ultimo pedaco da fase (em 1978 a final e "Terceira fase > Final").
+- "Holanda" e "EUA" sao aceitos como Paises Baixos e Estados Unidos.
+
+### Front (`front\`)
+
+Segue a spec do design (canvas Doop "word-cup"): tokens de cor e fonte em variaveis CSS, tema escuro (`data-theme="dark"`; segue o sistema, com botao para trocar, escolha salva no navegador), barra lateral com conversas e a linha do tempo das 23 Copas, e os estados do chat:
+- boas-vindas (Copito com embaixadinhas, balao que some em 6 s, 4 perguntas iniciais);
+- procurando (Copito lendo o livro, "Procurando nas Copas de 1950..."; o botao vira Parar e cancela a requisicao);
+- resposta (texto com citacoes, card da final ou ranking, fontes citadas com link para a Wikipedia) e Copito esperando, com sugestoes;
+- erro (bolha com "Tentar de novo");
+- limite (cartao do apito, diz qual limite acabou, barras de uso, contagem regressiva ate a meia-noite, campo bloqueado; aviso "Restam 3 perguntas hoje" antes).
+
+As conversas ficam no `localStorage` do navegador (sem login). Celular (< 900 px): a barra lateral vira gaveta. `prefers-reduced-motion` usa os SVGs parados. Os mascotes sao SVG inline lidos de `front\copito\`; enquanto os arquivos do design nao estao la, entra um Copito provisorio desenhado em `front\js\mascotes.js`. Todas as telas foram conferidas em screenshots do Chrome sem tela (Playwright), no desktop, no celular, no tema escuro e com movimento reduzido. Diferenca consciente da spec: no celular os tres fatos do placar ficam lado a lado (como no prototipo "Chat celular"), empilhando so abaixo de 220 px.
