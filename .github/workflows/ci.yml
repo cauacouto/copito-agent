@@ -59,24 +59,21 @@ jobs:
     name: Trivy nos arquivos (dependencias, Dockerfile, segredos)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    permissions:
-      contents: read
-      security-events: write # enviar o relatorio para a aba Security
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Repositorio privado: a aba Security (code scanning) e paga. O relatorio completo vai para o resumo
+      # da execucao, na pagina do run no Actions.
       - name: Relatorio completo (todas as severidades, sem reprovar)
-        id: relatorio
-        run: >
-          docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" -v "$RUNNER_TEMP:/out" -v "$RUNNER_TEMP/trivy:/root/.cache"
-          "$TRIVY_IMAGE" fs --quiet --scanners vuln,misconfig,secret --format sarif --output /out/trivy.sarif /src
-      - name: Enviar para a aba Security
-        if: always() && steps.relatorio.outcome == 'success'
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-        with:
-          sarif_file: ${{ runner.temp }}/trivy.sarif
-          category: trivy-arquivos
+        run: |
+          {
+            echo "### Trivy: relatorio completo (todas as severidades)"
+            echo '```'
+            docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" -v "$RUNNER_TEMP/trivy:/root/.cache" \
+              "$TRIVY_IMAGE" fs --quiet --scanners vuln,misconfig,secret /src
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Gate (HIGH/CRITICAL com correcao disponivel)
         run: >
           docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" -v "$RUNNER_TEMP/trivy:/root/.cache"
