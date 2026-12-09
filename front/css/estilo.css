@@ -131,7 +131,8 @@ button { cursor: pointer; }
   padding: 14px 18px; min-width: 0; max-width: 100%; flex: 1 1 auto; line-height: 1.5;
 }
 .bolha p { margin: 0 0 10px; } .bolha p:last-child { margin-bottom: 0; }
-.bolha ul, .bolha ol { margin: 0 0 10px; padding-left: 20px; columns: 2 220px; column-gap: 32px; }
+.bolha ul, .bolha ol { margin: 0 0 10px; padding-left: 20px; }
+.bolha .curta { columns: 2 220px; column-gap: 32px; }
 .bolha li { margin: 2px 0; break-inside: avoid; }
 .bolha > * + .placar, .bolha > * + .ranking { margin-top: 12px; }
 .bolha .placar + *, .bolha .ranking + * { margin-top: 12px; }
@@ -308,7 +309,7 @@ button { cursor: pointer; }
   .conversa { padding: 16px 16px 8px; }
   .mensagem.usuario .bolha { max-width: 85%; }
   .mensagem.usuario .avatar-voce { display: none; }
-  .bolha ul, .bolha ol { columns: 1; }
+  .bolha .curta { columns: 1; }
   .rodape { padding: 6px 16px 10px; }
   .palco { flex-direction: column; align-items: center; }
   .palco .mascote { width: 180px; height: 188px; }
