@@ -31,8 +31,11 @@ gcloud secrets add-iam-policy-binding groq-api-key \
   --role=roles/secretmanager.secretAccessor
 
 # codigo e deploy (o Cloud Build monta a imagem a partir do Dockerfile)
-git clone https://github.com/cauacouto/worldcup-archive.git
-cd worldcup-archive
+# O repositorio e privado: o clone pede usuario (cauacouto) e senha. Na senha, cole um token
+# fine-grained do GitHub (Settings > Developer settings > Fine-grained tokens) com acesso SO a este
+# repositorio, permissao Contents: Read-only e validade curta. Apague o token depois do deploy.
+git clone https://github.com/cauacouto/copito-agent.git
+cd copito-agent
 gcloud run deploy agente-da-copa --source . --region us-central1 \
   --memory 2Gi --cpu 1 --cpu-boost --min-instances 0 --max-instances 1 --timeout 120 \
   --allow-unauthenticated --set-secrets GROQ_API_KEY=groq-api-key:latest
@@ -52,7 +55,7 @@ Por que essas opcoes:
 ## 3. Atualizar depois
 
 ```bash
-cd worldcup-archive && git pull
+cd copito-agent && git pull   # pede usuario e token de novo (crie outro, se apagou o anterior)
 gcloud run deploy agente-da-copa --source . --region us-central1
 ```
 As opcoes do primeiro deploy (memoria, segredo...) ficam guardadas no servico.

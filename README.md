@@ -1,5 +1,7 @@
 # Agente das Copas
 
+[![CI](https://github.com/cauacouto/copito-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cauacouto/copito-agent/actions/workflows/ci.yml)
+
 Projeto de estudo de RAG: perguntas sobre as Copas do Mundo (1930 a 2026), tudo local.
 
 ## Teste de compatibilidade (2026-12-03)
@@ -360,3 +362,39 @@ Conferido localmente (2026-12-08, Docker): a imagem monta (1,15 GB; 2216 trechos
 docker build -t agente-da-copa .
 docker run --rm -p 8080:8080 --env-file .env agente-da-copa   # site em http://localhost:8080
 ```
+
+## CI e seguranca (`.github\`)
+
+O workflow `CI` (`.github\workflows\ci.yml`) roda a cada push e PR na `main`, toda segunda de manha (pega falhas descobertas depois do ultimo commit) e pelo botao "Run workflow". Quatro jobs independentes; qualquer um vermelho reprova:
+
+| Job | O que faz | Reprova quando |
+|---|---|---|
+| Testes da API | instala `requirements-producao.txt` e roda `testes\teste_api.py` (agente falso, sem gastar cota) | um teste falha |
+| Segredos no historico | Gitleaks em todos os commits (uma chave apagada continua nos commits antigos) | acha qualquer chave ou senha |
+| Trivy nos arquivos | dependencias (`requirements*.txt`), configuracao do `Dockerfile` e segredos nos arquivos atuais | vulnerabilidade HIGH ou CRITICAL que ja tem correcao |
+| Trivy na imagem | monta so o estagio `base` do `Dockerfile` (sistema + correcoes do Debian, ~30 s) e escaneia os pacotes do sistema | idem |
+
+O relatorio completo do Trivy (todas as severidades) fica no resumo da execucao, na pagina do run no Actions. O repositorio e privado, e nele a aba Security (code scanning) e paga.
+
+Boas praticas aplicadas: actions fixadas pelo SHA do commit (uma tag pode ser trocada por quem controla o repositorio dela; a action oficial do Trivy ja teve tags sequestradas), Trivy e Gitleaks pelas imagens oficiais fixadas por digest, permissao so de leitura, checkout sem guardar credencial, imagem base do `Dockerfile` fixada por digest.
+
+Dependabot (`.github\dependabot.yml`): toda segunda confere pip, a imagem base e as actions. Minor e patch chegam juntas num PR por ecossistema; major em PR separado. Os alertas de seguranca chegam a parte, assim que a falha e publicada.
+
+Quando o CI reprovar:
+- Dependencia vulneravel: subir para a versao corrigida (o relatorio diz qual), rodar `testes\teste_api.py` e mandar.
+- Pacote do sistema: montar a imagem de novo (o estagio `base` aplica as correcoes do Debian); se ainda nao houver correcao, o gate nao reprova (`--ignore-unfixed`).
+- Falso positivo ou risco aceito: uma linha em `.trivyignore` (ou `.gitleaks.toml`) com o motivo escrito.
+- Chave real no historico: revogar a chave primeiro. Reescrever o historico vem depois, se for o caso.
+
+Rodar os mesmos scans localmente (Docker; num clone limpo, para o `.env` nao entrar):
+
+```powershell
+git clone . ..\copa-scan
+docker run --rm -v "${PWD}\..\copa-scan:/src:ro" aquasec/trivy:0.77.0 fs --scanners vuln,misconfig,secret --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 /src
+docker run --rm -v "${PWD}\..\copa-scan:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --exit-code 1
+docker build --target base -t agente-da-copa-base .
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 agente-da-copa-base
+```
+
+Linha de base (2026-12-09): Gitleaks sem achados em 37 commits; Trivy achou `setuptools` 78.1.0 (CVE-2025-47273, subiu para 78.1.1) e OpenSSL/zstd na imagem base (corrigidos pelo estagio `base`); depois disso, zero HIGH/CRITICAL com correcao.
+
