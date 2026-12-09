@@ -345,3 +345,18 @@ Segue a spec do design (canvas Doop "word-cup"): tokens de cor e fonte em variav
 - limite (cartao do apito, diz qual limite acabou, barras de uso, contagem regressiva ate a meia-noite, campo bloqueado; aviso "Restam 3 perguntas hoje" antes).
 
 As conversas ficam no `localStorage` do navegador (sem login). Celular (< 900 px): a barra lateral vira gaveta. `prefers-reduced-motion` usa os SVGs parados. Os mascotes sao os SVGs do design (Copito versao A, "Craque Sabio"), em `front\copito-assets\`, colados inline na pagina: os `-animado` trazem as animacoes CSS da secao 6 da spec dentro do proprio SVG, inclusive o caso de movimento reduzido; se o animado faltar, entra o parado, e se faltar tambem, um Copito provisorio de `front\js\mascotes.js`. As animacoes foram conferidas quadro a quadro (bola no pe no meio do chute, debaixo do braco no fim; paginas virando e folhas voando; cartao amarelo). Todas as telas foram conferidas em screenshots do Chrome sem tela (Playwright), no desktop, no celular, no tema escuro e com movimento reduzido. Diferenca consciente da spec: no celular os tres fatos do placar ficam lado a lado (como no prototipo "Chat celular"), empilhando so abaixo de 220 px.
+
+## Publicacao (Google Cloud Run)
+
+Passo a passo em `deploy\cloudrun.md`. O `Dockerfile` da raiz monta uma imagem so (site + API) com o gpt-oss no Groq; a chave entra como segredo do Google (`GROQ_API_KEY`), nunca na imagem. `requirements-producao.txt` tem so o que a API usa, com PyTorch so-CPU. O indice e montado dentro da imagem (`indexar.py`, so a colecao padrao) e o modelo de embeddings fica baixado nela, entao o servidor sobe sem internet para o Hugging Face (`HF_HUB_OFFLINE=1`).
+
+Ajustes na API para rodar atras do proxy do Cloud Run:
+- IP do visitante: o ultimo valor de `X-Forwarded-For` (o que o proxy acrescenta), nao o primeiro, que o visitante pode escrever para driblar o limite por IP.
+- Cookie do ID anonimo com `Secure` quando a conexao original e https (`X-Forwarded-Proto`).
+
+Conferido localmente (2026-12-08, Docker): a imagem monta (1,15 GB; 2216 trechos indexados), o servidor sobe e usa ~1 GB de RAM (o servico tem 2 GB), `/api/saude` responde, o site e servido na raiz e uma pergunta real ("Quem venceu a final de 2002 e qual foi o placar?") volta certa em ~2 s, com fonte e card da final.
+
+```powershell
+docker build -t agente-da-copa .
+docker run --rm -p 8080:8080 --env-file .env agente-da-copa   # site em http://localhost:8080
+```

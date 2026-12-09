@@ -1,0 +1,13 @@
+# Fica fora da imagem: segredos, ambiente local, modelos locais e o que o site nao usa.
+.env
+.git
+.venv
+**/__pycache__
+modelos
+ferramentas
+indice
+dados/html
+avaliacao
+testes
+*.log
+*.pdf

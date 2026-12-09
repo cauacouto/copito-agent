@@ -1,0 +1,33 @@
+# Agente da Copa: site + API (FastAPI) numa imagem so, para o Google Cloud Run.
+# Modelo de linguagem: gpt-oss no Groq (a chave entra como segredo, GROQ_API_KEY, no deploy).
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    HF_HOME=/app/.cache/huggingface \
+    LLM_PROVEDOR=groq
+
+WORKDIR /app
+COPY requirements-producao.txt .
+RUN pip install -r requirements-producao.txt
+
+COPY src/ src/
+COPY dados/artigos/ dados/artigos/
+COPY dados/partidas/ dados/partidas/
+COPY dados/artilharia/ dados/artilharia/
+COPY dados/sedes.json dados/sedes.json
+COPY front/ front/
+
+# O indice de busca e montado aqui, a partir dos artigos do repositorio (so a colecao padrao),
+# e o modelo de embeddings fica baixado na imagem: o servidor sobe sem baixar nada.
+RUN cd src && python indexar.py
+ENV HF_HUB_OFFLINE=1
+
+# Roda sem privilegios de administrador.
+RUN useradd --create-home copito && chown -R copito /app
+USER copito
+WORKDIR /app/src
+
+# O Cloud Run informa a porta em $PORT.
+CMD exec uvicorn api:app --host 0.0.0.0 --port ${PORT:-8080}

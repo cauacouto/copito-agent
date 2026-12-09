@@ -102,9 +102,11 @@ def _zerar_se_mudou_o_dia():
 
 
 def _ip(request):
-    # Atras do proxy da hospedagem o IP real vem no cabecalho X-Forwarded-For.
-    encaminhado = request.headers.get("x-forwarded-for", "")
-    return encaminhado.split(",")[0].strip() or (request.client.host if request.client else "?")
+    """IP do visitante. Atras do proxy da hospedagem (Cloud Run) ele vem em X-Forwarded-For, e o proxy
+    ACRESCENTA o IP que viu no fim da lista: o ultimo valor e o confiavel. O primeiro pode ter sido
+    escrito pelo proprio visitante para driblar o limite por IP."""
+    encaminhado = [ip.strip() for ip in request.headers.get("x-forwarded-for", "").split(",") if ip.strip()]
+    return encaminhado[-1] if encaminhado else (request.client.host if request.client else "?")
 
 
 def _pessoa(request, response):
@@ -112,7 +114,8 @@ def _pessoa(request, response):
     pessoa = request.cookies.get(COOKIE)
     if not pessoa or len(pessoa) > 64:
         pessoa = secrets.token_urlsafe(16)
-        response.set_cookie(COOKIE, pessoa, max_age=365 * 24 * 3600, httponly=True, samesite="lax")
+        https = request.headers.get("x-forwarded-proto", request.url.scheme) == "https"
+        response.set_cookie(COOKIE, pessoa, max_age=365 * 24 * 3600, httponly=True, samesite="lax", secure=https)
     return pessoa
 
 
