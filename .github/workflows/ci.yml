@@ -1,0 +1,98 @@
+# CI com gates de seguranca: testes da API, segredos no historico (Gitleaks) e vulnerabilidades/configuracao
+# (Trivy). Reprova com: qualquer segredo; vulnerabilidade HIGH/CRITICAL que ja tenha correcao.
+# Actions fixadas pelo SHA do commit e ferramentas pelo digest da imagem: uma tag pode ser trocada por quem
+# controla o repositorio dela, um hash nao. O Dependabot propoe as atualizacoes.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * 1" # segunda, 06:17 em Brasilia: pega falhas descobertas depois do ultimo commit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TRIVY_IMAGE: aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+  GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+
+jobs:
+  testes:
+    name: Testes da API
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-producao.txt
+      - name: Dependencias (as mesmas da imagem de producao)
+        run: pip install -r requirements-producao.txt
+      - name: Teste da API (agente falso, sem chamar modelo)
+        run: python testes/teste_api.py
+
+  segredos:
+    name: Segredos no historico (Gitleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # o historico inteiro: uma chave apagada depois continua nos commits antigos
+          persist-credentials: false
+      - name: Gitleaks
+        run: docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" "$GITLEAKS_IMAGE" git /repo --redact --exit-code 1 --no-banner
+
+  trivy-arquivos:
+    name: Trivy nos arquivos (dependencias, Dockerfile, segredos)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write # enviar o relatorio para a aba Security
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Relatorio completo (todas as severidades, sem reprovar)
+        id: relatorio
+        run: >
+          docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" -v "$RUNNER_TEMP:/out" -v "$RUNNER_TEMP/trivy:/root/.cache"
+          "$TRIVY_IMAGE" fs --quiet --scanners vuln,misconfig,secret --format sarif --output /out/trivy.sarif /src
+      - name: Enviar para a aba Security
+        if: always() && steps.relatorio.outcome == 'success'
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: ${{ runner.temp }}/trivy.sarif
+          category: trivy-arquivos
+      - name: Gate (HIGH/CRITICAL com correcao disponivel)
+        run: >
+          docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" -v "$RUNNER_TEMP/trivy:/root/.cache"
+          "$TRIVY_IMAGE" fs --quiet --scanners vuln,misconfig,secret --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 /src
+
+  trivy-imagem:
+    name: Trivy no sistema da imagem (estagio base)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Montar so o estagio base (sistema + correcoes do Debian, sem o indice)
+        run: docker build --target base -t agente-da-copa-base .
+      - name: Gate (HIGH/CRITICAL com correcao disponivel)
+        run: >
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$RUNNER_TEMP/trivy:/root/.cache"
+          "$TRIVY_IMAGE" image --quiet --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 agente-da-copa-base
