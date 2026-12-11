@@ -1,0 +1,2128 @@
+{
+  "modelo": "groq_gpt-oss-120b",
+  "estilo": "direto_wiki_c1200_o200_k4_agente_texto_lote5",
+  "resumo": {
+    "certa": 50
+  },
+  "tempo_medio_s": 10,
+  "respostas": [
+    {
+      "filtro_usado": {},
+      "id": 1,
+      "pergunta": "Quem venceu a Copa de 1950 e qual foi o placar do jogo decisivo?",
+      "esperada": "Uruguai, 2 a 1 sobre o Brasil no Maracanã",
+      "resposta": "A Copa de 1950 foi vencida pelo Uruguai, com o jogo decisivo terminando em 2 × 1 para o Uruguai sobre o Brasil[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "final_de",
+            "argumentos": {
+              "ano": 1950
+            }
+          }
+        ]
+      },
+      "verificacao": "ok",
+      "situacao": "certa",
+      "segundos": 5,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > final_de"
+      ],
+      "revisao_manual": "certa: placar com ×, ou detalhe nao pedido"
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2002
+        ],
+        "fase": "final",
+        "selecao": null
+      },
+      "id": 2,
+      "pergunta": "Quem fez os gols do Brasil na final de 2002?",
+      "esperada": "Ronaldo, duas vezes (67' e 79')",
+      "resposta": "Na final de 2002 o Brasil venceu a Alemanha por 2 x 0, com os dois gols marcados por Ronaldo (67' e 79')[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2002,
+              "consulta": "gols do Brasil na final",
+              "fase": "final"
+            },
+            "filtro": {
+              "anos": [
+                2002
+              ],
+              "fase": "final",
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 2,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2002 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 2002 > Introdução",
+        "Final da Copa do Mundo FIFA de 2002 > Partida > Segundo tempo",
+        "Final da Copa do Mundo FIFA de 2002 > Pós-jogo e reações"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1942
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 3,
+      "pergunta": "Por que as Copas de 1942 e 1946 não foram realizadas?",
+      "esperada": "Por causa da Segunda Guerra Mundial",
+      "resposta": "As edições de 1942 e 1946 foram canceladas porque a Segunda Guerra Mundial ainda estava em curso e, depois dela, as consequências do conflito – como a devastação dos países europeus e a dificuldade de encontrar um anfitrião disposto a organizar o torneio – impediram a realização das Copas [1][2].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1942,
+              "consulta": "por que não foi realizada"
+            },
+            "filtro": {
+              "anos": [
+                1942
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          },
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "consulta": "Copa do Mundo de 1942 não realizada"
+            },
+            "filtro": {
+              "anos": [],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 4,
+      "citados": [
+        1,
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1950 > Cenário",
+        "Copa do Mundo FIFA > Histórico > Antes da Segunda Guerra",
+        "Copa do Mundo FIFA de 1950 > Cenário",
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2014
+        ],
+        "fase": "semifinal",
+        "selecao": "Brasil"
+      },
+      "id": 4,
+      "pergunta": "Qual foi o placar de Brasil x Alemanha na semifinal de 2014?",
+      "esperada": "Alemanha 7 x 1 Brasil",
+      "resposta": "O placar foi Brasil 1 × 7 Alemanha na semifinal de 2014[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2014,
+              "consulta": "placar Brasil x Alemanha",
+              "fase": "semifinal",
+              "selecao": "Brasil"
+            },
+            "filtro": {
+              "anos": [
+                2014
+              ],
+              "fase": "semifinal",
+              "selecao": "Brasil"
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 5,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2014 > Fase final > Semifinais",
+        "Copa do Mundo FIFA de 2014 > Fase final > Semifinais"
+      ],
+      "revisao_manual": "certa: placar com ×, ou detalhe nao pedido"
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2026
+        ],
+        "fase": "final",
+        "selecao": null
+      },
+      "id": 5,
+      "pergunta": "Quem marcou o gol do título da Copa de 2026?",
+      "esperada": "Ferran Torres, aos 106 minutos, na prorrogação",
+      "resposta": "O gol que garantiu o título da Copa do Mundo de 2026 foi marcado por F. Torres (Ferran Torres) na prorrogação[5].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2026,
+              "consulta": "gol do título",
+              "fase": "final"
+            },
+            "filtro": {
+              "anos": [
+                2026
+              ],
+              "fase": "final",
+              "selecao": null
+            }
+          },
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2026,
+              "consulta": "autor do gol da final",
+              "fase": "final"
+            },
+            "filtro": {
+              "anos": [
+                2026
+              ],
+              "fase": "final",
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 27,
+      "citados": [
+        5
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 2026 > Introdução",
+        "Final da Copa do Mundo FIFA de 2026 > Contexto",
+        "Final da Copa do Mundo FIFA de 2026 > Contexto",
+        "Final da Copa do Mundo FIFA de 2026 > Contexto",
+        "Copa do Mundo FIFA de 2026 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 2026 > Pré-jogo"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1930
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 6,
+      "pergunta": "Onde e quando foi disputada a primeira Copa do Mundo?",
+      "esperada": "No Uruguai, em 1930",
+      "resposta": "A primeira Copa do Mundo foi disputada no Uruguai, na capital Montevidéu, entre 13 e 30 de julho de 1930[3]",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1930,
+              "consulta": "sede",
+              "fase": null,
+              "selecao": null
+            },
+            "filtro": {
+              "anos": [
+                1930
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 12,
+      "citados": [
+        3
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 1930 > Introdução",
+        "Copa do Mundo FIFA de 1930 > Antecedentes e escolha da sede",
+        "Copa do Mundo FIFA de 1930 > Introdução",
+        "Copa do Mundo FIFA de 1930 > Antecedentes e escolha da sede"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2026
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 7,
+      "pergunta": "Quantas seleções participaram da Copa de 2026?",
+      "esperada": "48 seleções",
+      "resposta": "A Copa do Mundo de 2026 contou com 48 seleções participantes[3].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2026,
+              "consulta": "número de seleções participantes"
+            },
+            "filtro": {
+              "anos": [
+                2026
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 19,
+      "citados": [
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2026 > Convocações",
+        "Copa do Mundo FIFA de 2026 > Formato",
+        "Copa do Mundo FIFA de 2026 > Introdução",
+        "Copa do Mundo FIFA de 2026 > Formato"
+      ]
+    },
+    {
+      "filtro_usado": {},
+      "id": 8,
+      "pergunta": "Qual foi o placar da final de 1970 e quem marcou os gols do Brasil?",
+      "esperada": "Brasil 4 x 1 Itália; gols de Pelé, Gérson, Jairzinho e Carlos Alberto",
+      "resposta": "A final de 1970 terminou 4 x 1 para o Brasil, com gols de Pelé (18′), Gérson (66′), Jairzinho (71′) e Carlos Alberto (86′)[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "final_de",
+            "argumentos": {
+              "ano": 1970
+            }
+          }
+        ]
+      },
+      "verificacao": "ok",
+      "situacao": "certa",
+      "segundos": 10,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > final_de"
+      ]
+    },
+    {
+      "filtro_usado": {},
+      "id": 9,
+      "pergunta": "Como foi decidida a final de 1994?",
+      "esperada": "0 x 0 após a prorrogação; Brasil venceu a Itália nos pênaltis por 3 x 2",
+      "resposta": "A final da Copa de 1994 terminou 0 x 0 após a prorrogação e o Brasil venceu a Itália nos pênaltis por 3 x 2[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "final_de",
+            "argumentos": {
+              "ano": 1994
+            }
+          }
+        ]
+      },
+      "verificacao": "ok",
+      "situacao": "certa",
+      "segundos": 14,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > final_de"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1958
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 10,
+      "pergunta": "Quem foi o artilheiro da Copa de 1958 e quantos gols fez?",
+      "esperada": "Just Fontaine (França), com 13 gols",
+      "resposta": "O artilheiro da Copa de 1958 foi Just Fontaine, da França, com 13 gols[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1958,
+              "consulta": "artilheiro"
+            },
+            "filtro": {
+              "anos": [
+                1958
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 12,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1958 > Artilharia",
+        "Copa do Mundo FIFA de 1958 > Artilharia",
+        "Copa do Mundo FIFA de 1958 > A competição > Segunda Fase",
+        "Copa do Mundo FIFA de 1958 > Artilharia"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1966
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 11,
+      "pergunta": "Qual foi o mascote da Copa de 1966?",
+      "esperada": "World Cup Willie, um leão",
+      "resposta": "O mascote da Copa do Mundo de 1966 foi **World Cup Willie**, um leão que vestia a camisa com a Union Flag[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1966,
+              "consulta": "mascote"
+            },
+            "filtro": {
+              "anos": [
+                1966
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 11,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1966 > Mascote",
+        "Copa do Mundo FIFA de 1966 > Artilharia",
+        "Copa do Mundo FIFA de 1966 > Classificação final",
+        "Final da Copa do Mundo FIFA de 1966 > Introdução"
+      ]
+    },
+    {
+      "filtro_usado": {},
+      "id": 12,
+      "pergunta": "Como a Argentina venceu a final de 2022?",
+      "esperada": "3 x 3 após a prorrogação contra a França e 4 x 2 nos pênaltis",
+      "resposta": "A Argentina empatou 3 × 3 com a França na prorrogação e venceu nos pênaltis por 4 × 2, conquistando o título de 2022[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "final_de",
+            "argumentos": {
+              "ano": 2022
+            }
+          }
+        ]
+      },
+      "verificacao": "ok",
+      "situacao": "certa",
+      "segundos": 7,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > final_de"
+      ],
+      "revisao_manual": "certa: placar com ×, ou detalhe nao pedido"
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2014
+        ],
+        "fase": "final",
+        "selecao": null
+      },
+      "id": 13,
+      "pergunta": "Em que estádio foi disputada a final da Copa de 2014?",
+      "esperada": "No Maracanã, no Rio de Janeiro",
+      "resposta": "A final da Copa do Mundo de 2014 foi disputada no Estádio do Maracanã, no Rio de Janeiro[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2014,
+              "consulta": "estádio da final",
+              "fase": "final"
+            },
+            "filtro": {
+              "anos": [
+                2014
+              ],
+              "fase": "final",
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 21,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 2014 > Introdução",
+        "Copa do Mundo FIFA de 2014 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 2014 > Performances dos finalistas > Alemanha",
+        "Final da Copa do Mundo FIFA de 2014 > Performances dos finalistas > Argentina"
+      ]
+    },
+    {
+      "filtro_usado": {},
+      "id": 14,
+      "pergunta": "Quem venceu a final de 1954 e contra quem?",
+      "esperada": "Alemanha Ocidental 3 x 2 Hungria",
+      "resposta": "A Alemanha Ocidental venceu a final de 1954 contra a Hungria[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "final_de",
+            "argumentos": {
+              "ano": 1954
+            }
+          }
+        ]
+      },
+      "verificacao": "ok",
+      "situacao": "certa",
+      "segundos": 17,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > final_de"
+      ],
+      "revisao_manual": "certa: placar com ×, ou detalhe nao pedido"
+    },
+    {
+      "filtro_usado": {},
+      "id": 15,
+      "pergunta": "Qual foi o placar da disputa do terceiro lugar da Copa de 2026?",
+      "esperada": "Inglaterra 6 x 4 França",
+      "resposta": "A disputa do terceiro lugar da Copa de 2026 terminou com a Inglaterra vencendo a França por 6 x 4[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "final_de",
+            "argumentos": {
+              "ano": 2026
+            }
+          }
+        ]
+      },
+      "verificacao": "ok",
+      "situacao": "certa",
+      "segundos": 6,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > final_de"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1970
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 16,
+      "pergunta": "Quantos gols Gerd Müller marcou na Copa de 1970?",
+      "esperada": "10 gols",
+      "resposta": "Gerd Müller marcou 10 gols na Copa do Mundo de 1970[2].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1970,
+              "consulta": "Gerd Müller gols",
+              "fase": null,
+              "selecao": null
+            },
+            "filtro": {
+              "anos": [
+                1970
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 8,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1970 > Artilharia",
+        "Copa do Mundo FIFA de 1970 > Artilharia",
+        "Copa do Mundo FIFA de 1970 > Artilharia",
+        "Copa do Mundo FIFA de 1970 > Fase Final > Final"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2002
+        ],
+        "fase": "final",
+        "selecao": null
+      },
+      "id": 17,
+      "pergunta": "Quem apitou a final da Copa de 2002?",
+      "esperada": "Pierluigi Collina",
+      "resposta": "O árbitro principal da final da Copa do Mundo de 2002 foi o italiano Pierluigi Collina[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2002,
+              "consulta": "árbitro da final",
+              "fase": "final"
+            },
+            "filtro": {
+              "anos": [
+                2002
+              ],
+              "fase": "final",
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 15,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2002 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 2002 > Pré-jogo > Arbitragem",
+        "Final da Copa do Mundo FIFA de 2002 > Antecedentes",
+        "Final da Copa do Mundo FIFA de 2002 > Partida > Segundo tempo"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2002
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 18,
+      "pergunta": "Quais países sediaram a Copa de 2002?",
+      "esperada": "Coreia do Sul e Japão",
+      "resposta": "A Copa do Mundo de 2002 foi sediada no Japão e na Coreia do Sul[1][3].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2002,
+              "consulta": "sede"
+            },
+            "filtro": {
+              "anos": [
+                2002
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 10,
+      "citados": [
+        1,
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2002 > Introdução",
+        "Copa do Mundo FIFA de 2002 > Classificação final",
+        "Final da Copa do Mundo FIFA de 2002 > Antecedentes",
+        "Copa do Mundo FIFA de 2002 > Introdução"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 23,
+      "pergunta": "Qual era o nome do troféu original da Copa do Mundo?",
+      "esperada": "Taça Jules Rimet",
+      "resposta": "O troféu original da Copa do Mundo era a **Taça Jules Rimet**[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "consulta": "nome do troféu original da Copa do Mundo"
+            },
+            "filtro": {
+              "anos": [],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 23,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA de 2006 > Publicidade > Bola",
+        "Copa do Mundo FIFA > Símbolos > Troféu"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 24,
+      "pergunta": "O que aconteceu com a Taça Jules Rimet em 1983?",
+      "esperada": "Foi roubada da sede da CBF, no Rio de Janeiro, e nunca foi recuperada",
+      "resposta": "Em 1983 a Taça Jules Rimet foi roubada das instalações da CBF; a imprensa informou que o troféu foi derretido para vender o ouro e, posteriormente, foi feita uma réplica [2].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": null,
+              "consulta": "Taça Jules Rimet 1983"
+            },
+            "filtro": {
+              "anos": [],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 8,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA de 1950 > A competição > O \"Maracanaço\"",
+        "Final da Copa do Mundo FIFA de 1970 > Detalhes da partida > Pós-Jogo"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 25,
+      "pergunta": "Por que o Brasil ficou com a posse definitiva da Taça Jules Rimet?",
+      "esperada": "Por ter sido o primeiro tricampeão (1958, 1962 e 1970)",
+      "resposta": "O regulamento da Taça Jules Rimet estabelecia que a seleção que conquistasse o Mundial três vezes ficaria com o troféu em definitivo; o Brasil venceu pela terceira vez em 1970 (1958, 1962 e 1970) e, por isso, pôde reter a posse permanente da taça[1][3].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": null,
+              "consulta": "posse definitiva da Taça Jules Rimet Brasil três vezes regra"
+            },
+            "filtro": {
+              "anos": [],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 20,
+      "citados": [
+        1,
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Símbolos > Troféu",
+        "Copa do Mundo FIFA de 2022 > Introdução",
+        "Copa do Mundo FIFA de 1970 > Fase Final > Final",
+        "Final da Copa do Mundo FIFA de 1970 > Detalhes da partida > Pós-Jogo"
+      ],
+      "revisao_manual": "certa: placar com ×, ou detalhe nao pedido"
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2014
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 26,
+      "pergunta": "Qual foi o mascote da Copa de 2014?",
+      "esperada": "Fuleco, um tatu-bola",
+      "resposta": "O mascote da Copa do Mundo de 2014 foi o tatu‑bola chamado **Fuleco**[1]",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2014,
+              "consulta": "mascote"
+            },
+            "filtro": {
+              "anos": [
+                2014
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 18,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2014 > Publicidade > Mascote",
+        "Copa do Mundo FIFA de 2014 > Publicidade > Mascote",
+        "Final da Copa do Mundo FIFA de 2014 > Cerimônia de encerramento",
+        "Copa do Mundo FIFA de 2014 > Estatísticas > Classificação final"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2010
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 27,
+      "pergunta": "Qual era o nome da bola oficial da Copa de 2010?",
+      "esperada": "Adidas Jabulani",
+      "resposta": "A bola oficial da Copa do Mundo de 2010 foi a **Adidas Jabulani**[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2010,
+              "consulta": "bola oficial"
+            },
+            "filtro": {
+              "anos": [
+                2010
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 6,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2010 > Símbolos > Bola oficial",
+        "Final da Copa do Mundo FIFA de 2010 > Bola",
+        "Copa do Mundo FIFA de 2010 > Símbolos > Mascote",
+        "Copa do Mundo FIFA de 2010 > Símbolos > Polvo Paul"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1970
+        ],
+        "fase": null,
+        "selecao": "Brasil"
+      },
+      "id": 28,
+      "pergunta": "Quem era o técnico do Brasil na Copa de 1970?",
+      "esperada": "Mário Jorge Lobo Zagallo",
+      "resposta": "O técnico da seleção brasileira na Copa do Mundo de 1970 foi Mário Zagallo[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1970,
+              "consulta": "técnico",
+              "selecao": "Brasil"
+            },
+            "filtro": {
+              "anos": [
+                1970
+              ],
+              "fase": null,
+              "selecao": "Brasil"
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 6,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 1970 > Introdução",
+        "Copa do Mundo FIFA de 1970 > Fase Final > Final",
+        "Copa do Mundo FIFA de 1970 > Fase final > Final",
+        "Copa do Mundo FIFA de 1970 > Artilharia"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2022
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 29,
+      "pergunta": "Por que a Copa de 2022 foi disputada em novembro e dezembro?",
+      "esperada": "Por causa das altas temperaturas no Catar no meio do ano",
+      "resposta": "A Copa do Mundo de 2022 foi realizada entre 20 de novembro e 18 de dezembro porque, no Catar, as temperaturas são muito altas durante o meio do ano, o que impossibilitaria a disputa do torneio; por isso a FIFA mudou o calendário para o final do ano, sendo a primeira edição disputada nessa época [1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2022,
+              "consulta": "por que a Copa de 2022 foi disputada em novembro e dezembro"
+            },
+            "filtro": {
+              "anos": [
+                2022
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 17,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2022 > Introdução",
+        "Final da Copa do Mundo FIFA de 2022 > Introdução",
+        "Copa do Mundo FIFA de 2022 > Fase de grupos",
+        "Copa do Mundo FIFA de 2022 > Publicidade > Direitos de transmissão"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1954
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 30,
+      "pergunta": "O que foi o Milagre de Berna?",
+      "esperada": "A vitória da Alemanha Ocidental sobre a Hungria na final de 1954",
+      "resposta": "O Milagre de Berna foi a final da Copa do Mundo de 1954, disputada em 4 de julho no Estádio Wankdorf, em Berna, onde a Alemanha Ocidental venceu a Hungria por 3 – 2, conquistando o título e marcando um símbolo de recuperação nacional após a Segunda‑Guerra Mundial[1][3]",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1954,
+              "consulta": "Milagre de Berna"
+            },
+            "filtro": {
+              "anos": [
+                1954
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 10,
+      "citados": [
+        1,
+        3
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 1954 > Introdução",
+        "Copa do Mundo FIFA de 1954 > Contexto > Final > Doping",
+        "Copa do Mundo FIFA de 1954 > Contexto > Final",
+        "Copa do Mundo FIFA de 1954 > Contexto > Fase final"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2018
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 31,
+      "pergunta": "Que tecnologia de arbitragem estreou na Copa de 2018?",
+      "esperada": "O árbitro assistente de vídeo (VAR)",
+      "resposta": "A Copa de 2018 foi a primeira a utilizar o Árbitro Assistente de Vídeo (VAR) [1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2018,
+              "consulta": "tecnologia de arbitragem"
+            },
+            "filtro": {
+              "anos": [
+                2018
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 20,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2018 > Introdução",
+        "Copa do Mundo FIFA de 2018 > Arbitragem",
+        "Final da Copa do Mundo FIFA de 2018 > Performances dos finalistas > França",
+        "Copa do Mundo FIFA de 2018 > Antecedentes > Candidatura"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 32,
+      "pergunta": "Quais países vão sediar a Copa de 2030?",
+      "esperada": "Espanha, Marrocos e Portugal, com os três primeiros jogos na Argentina, no Paraguai e no Uruguai",
+      "resposta": "A FIFA designou **Espanha, Marrocos e Portugal** como países sede da Copa do Mundo de 2030, com as três partidas inaugurais previstas na **Argentina, Paraguai e Uruguai** [1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": null,
+              "consulta": "países sede da Copa de 2030"
+            },
+            "filtro": {
+              "anos": [],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 16,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede",
+        "Copa do Mundo FIFA de 2022 > Eliminatórias",
+        "Copa do Mundo FIFA > Organização > Escolha dos países sede",
+        "Copa do Mundo FIFA de 2022 > Sedes"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1930
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 33,
+      "pergunta": "Quantas seleções disputaram a primeira Copa do Mundo, em 1930?",
+      "esperada": "Treze seleções",
+      "resposta": "Treze seleções disputaram a primeira Copa do Mundo, em 1930[3].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1930,
+              "consulta": "quantas seleções participaram"
+            },
+            "filtro": {
+              "anos": [
+                1930
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 11,
+      "citados": [
+        3
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1930 > Introdução",
+        "Copa do Mundo FIFA de 1930 > Participantes",
+        "Copa do Mundo FIFA de 1930 > Introdução",
+        "Copa do Mundo FIFA de 1930 > Participantes"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1950
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 34,
+      "pergunta": "Quais motivos são citados para a Índia não ter disputado a Copa de 1950?",
+      "esperada": "Despesas da viagem, falta de preparação, prioridade às Olimpíadas e a proibição de jogar descalço (depois admitida como desculpa)",
+      "resposta": "A Índia desistiu porque não pôde arcar com as despesas da viagem, havia problemas na seleção da equipe que deixaram pouco tempo de preparação, a federação decidiu priorizar as Olimpíadas e a FIFA proibiu o time de jogar descalço, como havia feito nas Olimpíadas de 1948[2].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1950,
+              "consulta": "Índia não disputou Copa de 1950 motivos"
+            },
+            "filtro": {
+              "anos": [
+                1950
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 16,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1950 > Particularidades",
+        "Copa do Mundo FIFA de 1950 > Eliminatórias",
+        "Copa do Mundo FIFA de 1950 > Sorteio",
+        "Copa do Mundo FIFA de 1950 > Histórico"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1990
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 35,
+      "pergunta": "Quem foi o artilheiro da Copa de 1990 e quantos gols fez?",
+      "esperada": "Salvatore Schillaci (Itália), 6 gols",
+      "resposta": "O artilheiro da Copa de 1990 foi Salvatore Schillaci, da Itália, com 6 gols[1]",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1990,
+              "consulta": "artilheiro"
+            },
+            "filtro": {
+              "anos": [
+                1990
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 10,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1990 > Artilharia",
+        "Copa do Mundo FIFA de 1990 > Artilharia",
+        "Copa do Mundo FIFA de 1990 > Artilharia",
+        "Copa do Mundo FIFA de 1990 > Artilharia"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2022
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 36,
+      "pergunta": "Quantos gols Lionel Messi marcou na Copa de 2022?",
+      "esperada": "7 gols",
+      "resposta": "Lionel Messi marcou **7 gols** na Copa do Mundo de 2022[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2022,
+              "consulta": "gols de Lionel Messi"
+            },
+            "filtro": {
+              "anos": [
+                2022
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 16,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2022 > Estatísticas > Artilharia",
+        "Copa do Mundo FIFA de 2022 > Artilharia",
+        "Final da Copa do Mundo FIFA de 2022 > Pós-jogo",
+        "Copa do Mundo FIFA de 2022 > Fase de grupos > Grupo C"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1954
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 37,
+      "pergunta": "Quem foi o artilheiro da Copa de 1954?",
+      "esperada": "Sándor Kocsis (Hungria), com 11 gols",
+      "resposta": "O artilheiro da Copa de 1954 foi Sándor Kocsis, da Hungria, com 11 gols[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1954,
+              "consulta": "artilheiro"
+            },
+            "filtro": {
+              "anos": [
+                1954
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 6,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1954 > Artilharia",
+        "Copa do Mundo FIFA de 1954 > Contexto > Final",
+        "Copa do Mundo FIFA de 1954 > Artilharia",
+        "Copa do Mundo FIFA de 1954 > Artilharia"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1934,
+          1935
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 38,
+      "pergunta": "Quem foi o artilheiro da Copa de 1934 e quantos gols marcou?",
+      "esperada": "Oldřich Nejedlý (Tchecoslováquia), 5 gols",
+      "resposta": "O artilheiro da Copa do Mundo de 1934 foi Oldřich Nejedlý, que marcou 5 gols[2].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1935,
+              "consulta": "artilheiro"
+            },
+            "filtro": {
+              "anos": [
+                1934,
+                1935
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 10,
+      "citados": [
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1934 > Artilharia",
+        "Copa do Mundo FIFA de 1934 > Artilharia",
+        "Copa do Mundo FIFA de 1934 > Artilharia",
+        "Copa do Mundo FIFA de 1934 > Artilharia"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2026
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 39,
+      "pergunta": "Quem foi o artilheiro da Copa de 2026?",
+      "esperada": "Kylian Mbappé (França), com 10 gols",
+      "resposta": "O artilheiro da Copa de 2026 foi Kylian Mbappé, da França, com 10 gols[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2026,
+              "consulta": "artilheiro"
+            },
+            "filtro": {
+              "anos": [
+                2026
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 6,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2026 > Artilharia",
+        "Copa do Mundo FIFA de 2026 > Artilharia",
+        "Copa do Mundo FIFA de 2026 > Artilharia",
+        "Copa do Mundo FIFA de 2026 > Artilharia"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2002
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 40,
+      "pergunta": "Quantos gols Ronaldo marcou na Copa de 2002?",
+      "esperada": "8 gols (artilheiro)",
+      "resposta": "Ronaldo marcou 8 gols na Copa do Mundo de 2002[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2002,
+              "consulta": "gols de Ronaldo"
+            },
+            "filtro": {
+              "anos": [
+                2002
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 11,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2002 > Artilharia",
+        "Copa do Mundo FIFA de 2002 > Artilharia",
+        "Final da Copa do Mundo FIFA de 2002 > Caminhos até a final > Brasil",
+        "Copa do Mundo FIFA de 2002 > Fase de grupos > Grupo C"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1994
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 41,
+      "pergunta": "Quem foram os artilheiros da Copa de 1994?",
+      "esperada": "Hristo Stoichkov (Bulgária) e Oleg Salenko (Rússia), com 6 gols cada",
+      "resposta": "Os artilheiros da Copa de 1994 foram Hristo Stoichkov (Bulgária) e Oleg Salenko (Rússia), ambos com 6 gols[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1994,
+              "consulta": "artilheiro"
+            },
+            "filtro": {
+              "anos": [
+                1994
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 12,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1994 > Artilharia",
+        "Copa do Mundo FIFA de 1994 > Artilharia",
+        "Copa do Mundo FIFA de 1994 > Artilharia",
+        "Copa do Mundo FIFA de 1994 > Artilharia"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1966
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "id": 42,
+      "pergunta": "Quantos gols Eusébio marcou na Copa de 1966?",
+      "esperada": "9 gols (artilheiro)",
+      "resposta": "Eusébio marcou 9 gols na Copa do Mundo de 1966[1][2].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1966,
+              "consulta": "Eusébio gols",
+              "fase": null,
+              "selecao": null
+            },
+            "filtro": {
+              "anos": [
+                1966
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 5,
+      "citados": [
+        1,
+        2
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1966 > Artilharia",
+        "Copa do Mundo FIFA de 1966 > Artilharia",
+        "Copa do Mundo FIFA de 1966 > Artilharia",
+        "Copa do Mundo FIFA de 1966 > Primeira fase > Grupo C"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2022
+        ],
+        "fase": "quartas",
+        "selecao": null
+      },
+      "filtro": "faltou",
+      "id": 127,
+      "pergunta": "Qual foi o placar de Argentina x Países Baixos nas quartas de final de 2022?",
+      "esperada": "2 x 2 após a prorrogação; Argentina venceu nos pênaltis por 4 x 3",
+      "resposta": "O placar foi 2 x 2 (Argentina venceu nos pênaltis por 4 x 3)[1]",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2022,
+              "consulta": "Argentina x Países Baixos",
+              "fase": "quartas"
+            },
+            "filtro": {
+              "anos": [
+                2022
+              ],
+              "fase": "quartas",
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 9,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2022 > Fase final > Quartas de final",
+        "Copa do Mundo FIFA de 2022 > Fase final > Quartas de final",
+        "Copa do Mundo FIFA de 2022 > Fase final > Quartas de final",
+        "Copa do Mundo FIFA de 2022 > Fase final > Quartas de final"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2018
+        ],
+        "fase": "semifinal",
+        "selecao": "Croácia"
+      },
+      "filtro": "certo",
+      "id": 128,
+      "pergunta": "Quem marcou os gols da Croácia na semifinal de 2018?",
+      "esperada": "Perišić (68') e Mandžukić (109', na prorrogação)",
+      "resposta": "Na semifinal de 2018, a Croácia marcou pelos atacantes Ivan Perišić (68′) e Mario Mandžukić (109′ na prorrogação)[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2018,
+              "consulta": "gols da Croácia na semifinal",
+              "fase": "semifinal",
+              "selecao": "Croácia"
+            },
+            "filtro": {
+              "anos": [
+                2018
+              ],
+              "fase": "semifinal",
+              "selecao": "Croácia"
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 9,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2018 > Fase final > Semi-finais"
+      ]
+    },
+    {
+      "filtro_usado": {},
+      "filtro": "sem_busca",
+      "id": 129,
+      "pergunta": "Qual foi o placar do jogo que valeu o bronze em 2014?",
+      "esperada": "Brasil 0 x 3 Países Baixos (disputa do terceiro lugar)",
+      "resposta": "O placar foi Brasil 0 × 3 Países Baixos[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "final_de",
+            "argumentos": {
+              "ano": 2014
+            }
+          }
+        ]
+      },
+      "verificacao": "ok",
+      "situacao": "certa",
+      "segundos": 8,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > final_de"
+      ],
+      "revisao_manual": "certa: placar com ×, ou detalhe nao pedido"
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1970
+        ],
+        "fase": "semifinal",
+        "selecao": "Itália"
+      },
+      "filtro": "certo",
+      "id": 130,
+      "pergunta": "Qual foi o placar de Itália x Alemanha na semifinal de 1970?",
+      "esperada": "Itália 4 x 3 Alemanha Ocidental, na prorrogação",
+      "resposta": "Itália 4 × 3 Alemanha Ocidental na semifinal de 1970[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1970,
+              "consulta": "placar",
+              "fase": "semifinal",
+              "selecao": "Itália"
+            },
+            "filtro": {
+              "anos": [
+                1970
+              ],
+              "fase": "semifinal",
+              "selecao": "Itália"
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 4,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1970 > Fase final > Semifinais"
+      ],
+      "revisao_manual": "certa: placar com ×, ou detalhe nao pedido"
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2010
+        ],
+        "fase": "final",
+        "selecao": null
+      },
+      "filtro": "certo",
+      "id": 131,
+      "pergunta": "Quem marcou o gol da decisão de 2010 e em que minuto?",
+      "esperada": "Iniesta, aos 116 minutos, na prorrogação",
+      "resposta": "Andrés Iniesta marcou o gol da final de 2010, aos 116 minutos da partida (prorrogação)[1][4].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2010,
+              "consulta": "gol da decisão",
+              "fase": "final"
+            },
+            "filtro": {
+              "anos": [
+                2010
+              ],
+              "fase": "final",
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 10,
+      "citados": [
+        1,
+        4
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 2010 > Detalhes da partida",
+        "Final da Copa do Mundo FIFA de 2010 > Dados históricos",
+        "Final da Copa do Mundo FIFA de 2010 > Performances dos finalistas",
+        "Copa do Mundo FIFA de 2010 > Fase final > Final"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2006
+        ],
+        "fase": "final",
+        "selecao": null
+      },
+      "filtro": "certo",
+      "id": 132,
+      "pergunta": "Por que Zidane foi expulso na final de 2006?",
+      "esperada": "Por dar uma cabeçada no peito de Materazzi",
+      "resposta": "Zidane foi expulso porque, nos minutos finais da partida, agrediu Marco Materazzi com uma cabeçada, o que levou o árbitro a mostrar-lhe o cartão vermelho[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2006,
+              "consulta": "Zidane expulsão final",
+              "fase": "final"
+            },
+            "filtro": {
+              "anos": [
+                2006
+              ],
+              "fase": "final",
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 6,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 2006 > Introdução",
+        "Copa do Mundo FIFA de 2006 > Fase final > Final",
+        "Final da Copa do Mundo FIFA de 2006 > Detalhes da partida",
+        "Final da Copa do Mundo FIFA de 2006 > Bola"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1998
+        ],
+        "fase": null,
+        "selecao": null
+      },
+      "filtro": "faltou",
+      "id": 133,
+      "pergunta": "O que aconteceu com Ronaldo horas antes da final de 1998?",
+      "esperada": "Teve uma convulsão",
+      "resposta": "Ronaldo sofreu uma convulsão poucas horas antes da final da Copa do Mundo de 1998, sendo inicialmente vetado pelos médicos e depois liberado para jogar após exames e sua própria insistência[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1998,
+              "consulta": "Ronaldo horas antes da final de 1998"
+            },
+            "filtro": {
+              "anos": [
+                1998
+              ],
+              "fase": null,
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 10,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Final da Copa do Mundo FIFA de 1998 > Pós-jogo",
+        "Final da Copa do Mundo FIFA de 1998 > Introdução",
+        "Final da Copa do Mundo FIFA de 1998 > Pós-jogo",
+        "Final da Copa do Mundo FIFA de 1998 > Partida > Primeiro tempo"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1998
+        ],
+        "fase": "grupos",
+        "selecao": null
+      },
+      "filtro": "faltou",
+      "id": 134,
+      "pergunta": "Qual foi o placar de Brasil x Escócia na fase de grupos de 1998?",
+      "esperada": "Brasil 2 x 1 Escócia",
+      "resposta": "Brasil 2 × 1 Escócia na fase de grupos da Copa de 1998[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1998,
+              "consulta": "Brasil x Escócia",
+              "fase": "grupos"
+            },
+            "filtro": {
+              "anos": [
+                1998
+              ],
+              "fase": "grupos",
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 8,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1998 > Fase de grupos > Grupo A",
+        "Copa do Mundo FIFA de 1998 > Fase de grupos > Grupo A",
+        "Copa do Mundo FIFA de 1998 > Fase de grupos > Grupo A",
+        "Copa do Mundo FIFA de 1998 > Fase de grupos > Grupo A"
+      ],
+      "revisao_manual": "certa: placar com ×, ou detalhe nao pedido"
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          1998
+        ],
+        "fase": "oitavas",
+        "selecao": null
+      },
+      "filtro": "faltou",
+      "id": 135,
+      "pergunta": "Quem a França eliminou nas oitavas de final de 1998 e quem fez o gol?",
+      "esperada": "O Paraguai, com gol de ouro de Blanc aos 114 minutos",
+      "resposta": "A França eliminou o Paraguai nas oitavas de final de 1998, com o único gol marcado por Blanc na prorrogação[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 1998,
+              "consulta": "oitavas de final França gol",
+              "fase": "oitavas"
+            },
+            "filtro": {
+              "anos": [
+                1998
+              ],
+              "fase": "oitavas",
+              "selecao": null
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 8,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 1998 > Fase final > Oitavas-de-Final",
+        "Copa do Mundo FIFA de 1998 > Fase final > Oitavas-de-Final",
+        "Copa do Mundo FIFA de 1998 > Fase final > Oitavas-de-Final",
+        "Copa do Mundo FIFA de 1998 > Fase final > Oitavas-de-Final"
+      ]
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2006
+        ],
+        "fase": "quartas",
+        "selecao": "Alemanha"
+      },
+      "filtro": "certo",
+      "id": 136,
+      "pergunta": "Como terminou Alemanha x Argentina nas quartas de final de 2006?",
+      "esperada": "1 x 1 após a prorrogação; Alemanha venceu nos pênaltis por 4 x 2",
+      "resposta": "Na partida das quartas‑de‑final da Copa de 2006, Alemanha e Argentina empataram em 1 a 1 (prorrogação) e a Alemanha venceu nos pênaltis por 4 a 2[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2006,
+              "consulta": "resultado",
+              "fase": "quartas",
+              "selecao": "Alemanha"
+            },
+            "filtro": {
+              "anos": [
+                2006
+              ],
+              "fase": "quartas",
+              "selecao": "Alemanha"
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 9,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2006 > Fase final > Quartas de final"
+      ],
+      "revisao_manual": "certa: placar com ×, ou detalhe nao pedido"
+    },
+    {
+      "filtro_usado": {
+        "anos": [
+          2010
+        ],
+        "fase": "semifinal",
+        "selecao": "Espanha"
+      },
+      "filtro": "certo",
+      "id": 137,
+      "pergunta": "Quem fez o gol da Espanha na semifinal de 2010?",
+      "esperada": "Puyol, aos 73 minutos, contra a Alemanha",
+      "resposta": "O gol da Espanha na semifinal de 2010 foi marcado por Carles Puyol[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "buscar",
+            "argumentos": {
+              "ano": 2010,
+              "consulta": "gol da Espanha na semifinal",
+              "fase": "semifinal",
+              "selecao": "Espanha"
+            },
+            "filtro": {
+              "anos": [
+                2010
+              ],
+              "fase": "semifinal",
+              "selecao": "Espanha"
+            }
+          }
+        ]
+      },
+      "verificacao": null,
+      "situacao": "certa",
+      "segundos": 8,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Copa do Mundo FIFA de 2010 > Fase final > Semifinais"
+      ]
+    },
+    {
+      "filtro_usado": {},
+      "filtro": "sem_busca",
+      "id": 138,
+      "pergunta": "Qual foi o placar da decisão do terceiro lugar de 1990?",
+      "esperada": "Itália 2 x 1 Inglaterra",
+      "resposta": "A decisão do terceiro lugar da Copa de 1990 terminou com a Itália vencendo a Inglaterra por 2 a 1[1].",
+      "rota": {
+        "tipo": "agente",
+        "passos": [
+          {
+            "ferramenta": "final_de",
+            "argumentos": {
+              "ano": 1990
+            }
+          }
+        ]
+      },
+      "verificacao": "ok",
+      "situacao": "certa",
+      "segundos": 5,
+      "citados": [
+        1
+      ],
+      "trechos": [
+        "Cálculo sobre a base > final_de"
+      ],
+      "revisao_manual": "certa: placar com ×, ou detalhe nao pedido"
+    }
+  ],
+  "revisao_manual": "2026-12-11: as 'conferir' revisadas a mao, todas certas"
+}

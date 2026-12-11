@@ -34,6 +34,7 @@ def classificar(pergunta, resposta):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ids", type=int, nargs="*")
+    parser.add_argument("--salvar", help="sufixo do arquivo de resultado: grava mesmo com --ids")
     parser.add_argument("--perguntas", default="perguntas.json",
                         help="arquivo em avaliacao/ (ex.: atalhos.json: atalhos do site e perguntas fora do tema)")
     parser.add_argument("--provedor", choices=["local", *PROVEDORES], default="local",
@@ -91,10 +92,10 @@ def main():
             situacao = classificar(p, r["resposta"])
             # Filtro da primeira busca (o que o modelo escolheu), comparado ao anotado na pergunta.
             filtro_usado = next((passo.get("filtro", {}) for passo in r["rota"].get("passos", [])
-                                 if passo.get("ferramenta") == "buscar"), {})
-            extras = {"filtro_usado": filtro_usado}
-            if p.get("filtro_esperado"):
-                extras["filtro"] = comparar_filtro(p["filtro_esperado"], filtro_usado)
+                                 if passo.get("ferramenta") == "buscar"), None)
+            extras = {"filtro_usado": filtro_usado or {}}
+            if p.get("filtro_esperado"):  # sem nenhum buscar (ex.: respondeu com final_de), nao ha filtro a julgar
+                extras["filtro"] = "sem_busca" if filtro_usado is None else comparar_filtro(p["filtro_esperado"], filtro_usado)
             resultados.append({**extras, "id": p["id"], "pergunta": p["pergunta"], "esperada": p["resposta_esperada"],
                                "resposta": r["resposta"], "rota": r["rota"], "verificacao": r["verificacao"],
                                "situacao": situacao, "segundos": segundos,
@@ -116,7 +117,9 @@ def main():
     filtros = Counter(r["filtro"] for r in resultados if "filtro" in r)
     if filtros:
         print(f"filtro do modelo x filtro esperado: {dict(filtros)}", flush=True)
-    if not args.ids or interrompida:
+    if args.salvar:
+        nome += f"_{args.salvar}"
+    if not args.ids or interrompida or args.salvar:
         # Rodada interrompida vai para outro arquivo: nao sobrescreve o resultado completo anterior.
         sufixo = "_parcial" if interrompida else ""
         saida = PASTA_AVALIACAO / "resultados" / f"respostas_{rotulo}_{nome}{sufixo}.json"
