@@ -7,11 +7,13 @@ import argparse
 import json
 import re
 import time
+from collections import Counter
 
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from comum import OVERLAP_PADRAO, PASTA_DADOS, TAMANHO_PADRAO, abrir_indice, criar_embeddings, nome_colecao
+from metadados import fase_de_secao, selecoes_citadas
 
 TITULO_SECAO = re.compile(r"^(={2,6})\s*(.*?)\s*\1\s*$", re.M)
 IGNORAR = re.compile(r"^(Refer[eê]ncias|Notas|Notas e refer[eê]ncias|Liga[cç][oõ]es externas|"
@@ -42,6 +44,13 @@ def ano_de(chave):
     return int(achado[0]) if achado else 0
 
 
+def enriquecer(metadata, texto):
+    """Copia dos metadados com "fase" e "selecoes" (as selecoes que o texto cita).
+    Cada chave so entra quando tem valor: o Chroma nao aceita None nem lista vazia."""
+    extras = {"fase": fase_de_secao(metadata.get("secao", "")), "selecoes": selecoes_citadas(texto)}
+    return metadata | {chave: valor for chave, valor in extras.items() if valor}
+
+
 def documentos_dos_artigos(divisor):
     documentos = []
     for arquivo in sorted((PASTA_DADOS / "artigos").glob("*.json")):
@@ -58,8 +67,9 @@ def documentos_dos_artigos(divisor):
             for pedaco in divisor.split_text(corpo):
                 documentos.append(Document(
                     page_content=f"{cabecalho}\n{pedaco}",
-                    metadata={"tipo": "artigo", "fonte": artigo["titulo"], "secao": secao,
-                              "ano": ano_de(artigo["chave"]), "url": artigo["url"]},
+                    # as selecoes vem so do texto: o cabecalho e o mesmo em toda a secao
+                    metadata=enriquecer({"tipo": "artigo", "fonte": artigo["titulo"], "secao": secao,
+                                         "ano": ano_de(artigo["chave"]), "url": artigo["url"]}, pedaco),
                 ))
     return documentos
 
@@ -72,8 +82,8 @@ def documentos_das_partidas():
         for partida in copa["partidas"]:
             documentos.append(Document(
                 page_content=partida["frase"],
-                metadata={"tipo": "partida", "fonte": copa["titulo"], "secao": partida["fase"],
-                          "ano": copa["ano"], "url": copa["url"]},
+                metadata=enriquecer({"tipo": "partida", "fonte": copa["titulo"], "secao": partida["fase"],
+                                     "ano": copa["ano"], "url": copa["url"]}, partida["frase"]),
             ))
     return documentos
 
@@ -86,8 +96,8 @@ def documentos_da_artilharia():
         for frase in copa["frases"]:
             documentos.append(Document(
                 page_content=frase,
-                metadata={"tipo": "artilharia", "fonte": copa["titulo"], "secao": "Artilharia",
-                          "ano": copa["ano"], "url": copa["url"]},
+                metadata=enriquecer({"tipo": "artilharia", "fonte": copa["titulo"], "secao": "Artilharia",
+                                     "ano": copa["ano"], "url": copa["url"]}, frase),
             ))
     return documentos
 
@@ -114,6 +124,17 @@ def mostrar_overlap(documentos):
         print(f"           inicio do 2   {inicio[:120]!r}...")
 
 
+def mostrar_metadados(documentos):
+    """Conta os trechos por fase e os que ficaram sem selecao, por tipo (para conferir as regras)."""
+    fases, sem_selecao = Counter(), Counter()
+    for d in documentos:
+        fases[(d.metadata["tipo"], d.metadata.get("fase", "-"))] += 1
+        if "selecoes" not in d.metadata:
+            sem_selecao[d.metadata["tipo"]] += 1
+    print("trechos por (tipo, fase):", dict(sorted(fases.items())))
+    print("trechos sem selecao citada:", dict(sem_selecao))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--tamanho", type=int, default=TAMANHO_PADRAO)
@@ -138,6 +159,7 @@ def main():
     print(f"chunks de partidas: {len(partidas)}")
     print(f"chunks de artilharia: {len(artilharia)}")
     mostrar_overlap(artigos)
+    mostrar_metadados(documentos)
 
     colecao = nome_colecao(args.tamanho, args.overlap, args.corte)
     print(f"\ngerando embeddings para a colecao {colecao}...")

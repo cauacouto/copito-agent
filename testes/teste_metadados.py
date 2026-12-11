@@ -24,7 +24,10 @@ casos = {
     "Fase final > Decisão do terceiro lugar": "terceiro_lugar", "Resultados > Disputa do 3º lugar": "terceiro_lugar",
     "Terceira fase > Decisão pelo 3º lugar": "terceiro_lugar", "Fase final > Terceiro-Lugar": "terceiro_lugar",
     "Fase final > Final": "final", "Terceira fase > Final": "final", "Resultados > Final": "final",
-    "Quadrangular final": "final", "Introdução": None, "História > Origem": None, "Artilharia": None,
+    "Quadrangular final": "final", "Resumo > A final": "final", "Contexto > Final > Doping": "final",
+    # "final" que nao e a final: classificacao, sorteio e o caminho ate a final
+    "Classificação final": None, "Estatísticas > Classificação final": None, "Sorteio final": None,
+    "Caminhos até a final > Brasil": None, "Caminho até a final > Espanha": None, "Introdução": None, "História > Origem": None, "Artilharia": None,
 }
 for secao, fase in casos.items():
     assert fase_de_secao(secao) == fase, (secao, fase_de_secao(secao))
@@ -49,5 +52,12 @@ assert comparar_filtro({"fase": "final", "selecao": None}, {"fase": "final"}) ==
 assert comparar_filtro({"fase": "final", "selecao": None}, {}) == "faltou"
 assert comparar_filtro({"fase": "final", "selecao": None}, {"fase": "semifinal"}) == "errado"
 assert comparar_filtro({"fase": None, "selecao": None}, {"selecao": "Brasil"}) == "sobrou"
+
+from indexar import enriquecer  # noqa: E402
+
+m = enriquecer({"tipo": "partida", "secao": "Fase final > Semifinais", "ano": 2014}, "Alemanha 7 x 1 Brasil")
+assert m["fase"] == "semifinal" and m["selecoes"] == ["Alemanha", "Brasil"]
+m = enriquecer({"tipo": "artigo", "secao": "História", "ano": 0}, "texto sem seleção")
+assert "fase" not in m and "selecoes" not in m
 
 print("teste_metadados: ok")

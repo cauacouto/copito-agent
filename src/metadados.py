@@ -34,8 +34,9 @@ def _limpo(texto):
 
 
 def _fase_do_texto(texto):
-    # "Fase final" e o nome do mata-mata inteiro, nao da final.
-    texto = re.sub(r"\bfase final\b", " ", _limpo(texto))
+    # "Final" que nao e a final: "Fase final" e o mata-mata inteiro; "Classificacao final",
+    # "Sorteio final" e "Caminho(s) ate a final" falam de outra coisa.
+    texto = re.sub(r"\b(?:fase|classificacao|sorteio) final\b|\bcaminhos? ate a final\b", " ", _limpo(texto))
     return next((fase for fase, padrao in PADROES_FASE if re.search(padrao, texto)), None)
 
 
