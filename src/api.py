@@ -50,6 +50,8 @@ LIMITE_IP = int(os.environ.get("LIMIT_PER_IP_REQUESTS", str(3 * LIMITE_PESSOA)))
 TOKENS_SITE = int(os.environ.get("LIMIT_SITE_TOKENS", "200000"))
 MARGEM_SITE = float(os.environ.get("LIMIT_SITE_SAFETY", "0.95"))
 ORIGENS = [o.strip() for o in os.environ.get("CORS_ORIGENS", "").split(",") if o.strip()]
+# Reranker (CrossEncoder) da busca: desligado por padrao. Ex.: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+RERANKER = os.environ.get("BUSCA_RERANKER", "").strip() or None
 PASTA_FRONT = RAIZ / "front"
 BRASILIA = timezone(timedelta(hours=-3))  # sem horario de verao desde 2019
 COOKIE = "copito_id"
@@ -66,7 +68,7 @@ async def ciclo_de_vida(app):
     # Carrega uma vez ao subir (busca, embeddings e conexao com o modelo) e fecha ao desligar.
     with ExitStack() as pilha:
         conexao = pilha.enter_context(conectar_llm(PROVEDOR, MODELO, tentativas=2))
-        estado["agente"] = AgenteFerramentas(conexao, recuperador=Recuperador.criar())
+        estado["agente"] = AgenteFerramentas(conexao, recuperador=Recuperador.criar(modelo_reranker=RERANKER))
         estado["modelo"] = conexao.modelo if conexao.remoto else "gemma local (llama.cpp)"
         yield
     estado.clear()

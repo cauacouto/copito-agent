@@ -44,7 +44,8 @@ def conectar_falso(*args, **kwargs):
 
 api.conectar_llm = conectar_falso
 api.AgenteFerramentas = AgenteFalso
-api.Recuperador.criar = staticmethod(lambda *a, **k: None)
+recuperadores_criados = []
+api.Recuperador.criar = staticmethod(lambda *a, **k: recuperadores_criados.append(k))
 
 
 def zerar():
@@ -101,5 +102,12 @@ with TestClient(api.app) as cliente:
     zerar()
     assert cliente.post("/api/perguntar", json={"pergunta": "Novo dia"}).status_code == 200
     assert "resets_at" in cliente.get("/api/uso").json()
+
+# Reranker: desligado por padrao (BUSCA_RERANKER ausente); com o nome do modelo, vai para a busca.
+assert recuperadores_criados[0].get("modelo_reranker") is None, recuperadores_criados
+api.RERANKER = "modelo-de-reranker"
+with TestClient(api.app):
+    pass
+assert recuperadores_criados[-1]["modelo_reranker"] == "modelo-de-reranker", recuperadores_criados
 
 print("teste da API: tudo certo")

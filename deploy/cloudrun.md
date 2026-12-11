@@ -51,6 +51,9 @@ Por que essas opcoes:
   o servidor acordar (carregar o modelo de embeddings). `--cpu-boost` acelera essa subida.
 - Quando a instancia dorme, os contadores zeram. O limite real do Groq continua valendo: se a cota
   acabar, o site mostra "O Copito descansa ate amanha".
+- Reranker da busca (`BUSCA_RERANKER`): fica desligado (variavel ausente). Liga-lo pede baixar o
+  modelo na imagem (como o e5 no Dockerfile), mais ~120 MB de RAM e alguns segundos por pergunta
+  (~5 s medidos com o Gemma na maquina local). Ver a secao "Re-rank e metadados" do README.
 
 ## 3. Atualizar depois
 
