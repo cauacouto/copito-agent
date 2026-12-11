@@ -5,6 +5,8 @@ aparecer juntos (basta uma alternativa de cada grupo). O script responde:
   1. Na base inteira, a resposta esta INTEIRA em um chunk, QUEBRADA entre dois
      chunks vizinhos, ou AUSENTE/espalhada?
   2. Para cada modo de busca, algum dos k chunks recuperados tem a resposta inteira?
+  3. Com filtro de metadados: "+codigo" tira fase e selecao da pergunta por regras;
+     "+esperado" usa o filtro_esperado anotado na pergunta (o teto: um filtro perfeito).
 Uso: python src/avaliar_busca.py [--colecao wiki_c1200_o200] [-k 4] [--reranker modelo]
 """
 import argparse
@@ -13,12 +15,18 @@ import json
 import re
 import unicodedata
 
+from collections import Counter
+
 from comum import RAIZ, COLECAO_PADRAO
+from metadados import comparar_filtro, filtro_da_pergunta
 from recuperar import Recuperador
 
 PASTA_AVALIACAO = RAIZ / "avaliacao"
-CONFIGURACOES = [("vetorial", False), ("bm25", False), ("hibrida", False),
-                 ("vetorial", True), ("bm25", True), ("hibrida", True)]
+# (modo, filtrar_ano, filtro de metadados, reranker)
+CONFIGURACOES = [("vetorial", False, None, False), ("bm25", False, None, False), ("hibrida", False, None, False),
+                 ("vetorial", True, None, False), ("bm25", True, None, False), ("hibrida", True, None, False),
+                 ("hibrida", True, "codigo", False), ("hibrida", True, "esperado", False)]
+COM_RERANKER = [("hibrida", True, None, True), ("hibrida", True, "codigo", True)]
 
 
 def normalizar(texto):
@@ -41,6 +49,19 @@ def situacao_na_base(textos, vizinhos, fatos):
     return "ausente"
 
 
+def filtro_para(pergunta, filtro):
+    """Argumentos de Recuperador.buscar para a configuracao: sem filtro, pelo codigo ou o esperado.
+    Num esperado com duas selecoes ("Italia x Alemanha"), filtra pela primeira."""
+    if filtro == "codigo":
+        return filtro_da_pergunta(pergunta["pergunta"])
+    if filtro == "esperado":
+        esperado = dict(pergunta.get("filtro_esperado") or {})
+        if isinstance(esperado.get("selecao"), list):
+            esperado["selecao"] = esperado["selecao"][0]
+        return esperado
+    return {}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--colecao", default=COLECAO_PADRAO)
@@ -52,7 +73,7 @@ def main():
                  if p["fatos"] and p.get("origem") not in ("calculo", "varios_passos")]  # nao vem de um trecho so
     recuperador = Recuperador.criar(args.colecao, modelo_reranker=args.reranker, k=args.k)
     reranker, recuperador.reranker = recuperador.reranker, None
-    configuracoes = CONFIGURACOES + ([("hibrida", True, "rerank")] if reranker else [])
+    configuracoes = CONFIGURACOES + (COM_RERANKER if reranker else [])
 
     docs = sorted(recuperador.documentos, key=lambda d: int(d.id))
     textos = [normalizar(d.page_content) for d in docs]
@@ -61,15 +82,19 @@ def main():
                 == (docs[i + 1].metadata["fonte"], docs[i + 1].metadata["secao"])]
     na_base = {p["id"]: situacao_na_base(textos, vizinhos, p["fatos"]) for p in perguntas}
 
-    nomes = [f"{c[0]}{'+ano' if c[1] else ''}{'+rerank' if len(c) > 2 else ''}" for c in configuracoes]
-    acertos, posicoes, tempos = {}, {}, {}
-    for config, nome in zip(configuracoes, nomes):
-        recuperador.modo, recuperador.filtrar_ano = config[0], config[1]
-        recuperador.reranker = reranker if len(config) > 2 else None
-        acertos[nome], posicoes[nome] = {}, []
+    nomes = [f"{modo}{'+ano' if ano else ''}{f'+{filtro}' if filtro else ''}{'+rerank' if rerank else ''}"
+             for modo, ano, filtro, rerank in configuracoes]
+    largura = max(13, *map(len, nomes))
+    acertos, posicoes, tempos, plano_b = {}, {}, {}, {}
+    for (modo, ano, filtro, rerank), nome in zip(configuracoes, nomes):
+        recuperador.modo, recuperador.filtrar_ano = modo, ano
+        recuperador.reranker = reranker if rerank else None
+        acertos[nome], posicoes[nome], plano_b[nome] = {}, [], 0
         inicio = time.time()
         for p in perguntas:
-            achados = [normalizar(d.page_content) for d in recuperador.invoke(p["pergunta"])]
+            documentos, usado = recuperador.buscar(p["pergunta"], **filtro_para(p, filtro))
+            plano_b[nome] += usado["descartado"]
+            achados = [normalizar(d.page_content) for d in documentos]
             certos = [i for i, t in enumerate(achados, 1) if contem(t, p["fatos"])]
             acertos[nome][p["id"]] = bool(certos)
             if certos:
@@ -77,23 +102,33 @@ def main():
         tempos[nome] = (time.time() - inicio) / len(perguntas)
 
     print(f"colecao {args.colecao}, k={args.k}  (x = resposta inteira entre os {args.k} primeiros)\n")
-    print(f"{'id':>3} {'na base':8} " + " ".join(f"{n:>13}" for n in nomes))
+    print(f"{'id':>3} {'na base':8} " + " ".join(f"{n:>{largura}}" for n in nomes))
     for p in perguntas:
-        marcas = " ".join(f"{'x' if acertos[n][p['id']] else '.':>13}" for n in nomes)
+        marcas = " ".join(f"{'x' if acertos[n][p['id']] else '.':>{largura}}" for n in nomes)
         print(f"{p['id']:>3} {na_base[p['id']]:8} {marcas}")
     totais = {n: sum(acertos[n].values()) for n in nomes}
-    print(f"{'total':12} " + " ".join(f"{f'{t}/{len(perguntas)}':>13}" for t in totais.values()))
-    print(f"{'%':12} " + " ".join(f"{f'{100 * t // len(perguntas)}%':>13}" for t in totais.values()))
+    linha = lambda rotulo, valores: print(f"{rotulo:12} " + " ".join(f"{v:>{largura}}" for v in valores))  # noqa: E731
+    linha("total", [f"{t}/{len(perguntas)}" for t in totais.values()])
+    linha("%", [f"{100 * t // len(perguntas)}%" for t in totais.values()])
+    # So o lote com filtro esperado (as perguntas feitas para a busca confundir fase ou selecao).
+    lote = [p for p in perguntas if "filtro_esperado" in p]
+    if lote:
+        linha("lote filtro", [f"{sum(acertos[n][p['id']] for p in lote)}/{len(lote)}" for n in nomes])
     # Posicao media do primeiro trecho certo (1 = sempre no topo) e tempo de busca por pergunta.
-    print(f"{'posicao':12} " + " ".join(f"{sum(p) / max(len(p), 1):>13.2f}" for p in posicoes.values()))
-    print(f"{'s/pergunta':12} " + " ".join(f"{t:>13.2f}" for t in tempos.values()))
+    linha("posicao", [f"{sum(p) / max(len(p), 1):.2f}" for p in posicoes.values()])
+    linha("s/pergunta", [f"{t:.2f}" for t in tempos.values()])
+    linha("plano B", list(plano_b.values()))
+    if lote:  # o filtro pelo codigo acerta o filtro esperado?
+        comparacao = Counter(comparar_filtro(p["filtro_esperado"], filtro_da_pergunta(p["pergunta"])) for p in lote)
+        print(f"\nfiltro pelo codigo x filtro esperado ({len(lote)} perguntas): {dict(comparacao)}")
 
     sufixo = f"_rerank-{args.reranker.split('/')[-1]}" if args.reranker else ""
     saida = PASTA_AVALIACAO / "resultados" / f"{args.colecao}_k{args.k}{sufixo}.json"
     saida.parent.mkdir(exist_ok=True)
     saida.write_text(json.dumps({"colecao": args.colecao, "k": args.k, "perguntas": len(perguntas),
                                  "na_base": na_base, "totais": totais, "acertos": acertos,
-                                 "posicao_media": {n: sum(p) / max(len(p), 1) for n, p in posicoes.items()}},
+                                 "posicao_media": {n: sum(p) / max(len(p), 1) for n, p in posicoes.items()},
+                                 "plano_b": plano_b},
                                 ensure_ascii=False, indent=2), encoding="utf-8")
 
 

@@ -90,11 +90,13 @@ def filtro_da_pergunta(pergunta):
 
 def comparar_filtro(esperado, usado):
     """Compara fase e selecao: "errado" (valor diferente), "faltou" (o esperado pedia e nao
-    veio), "sobrou" (veio sem ser pedido) ou "certo"."""
+    veio), "sobrou" (veio sem ser pedido) ou "certo".
+    O esperado pode trazer uma lista de alternativas: em "Italia x Alemanha" as duas servem."""
     situacoes = set()
     for campo in ("fase", "selecao"):
         pedido, veio = esperado.get(campo), usado.get(campo)
-        if pedido and veio and pedido != veio:
+        aceitos = pedido if isinstance(pedido, list) else [pedido]
+        if pedido and veio and veio not in aceitos:
             situacoes.add("errado")
         elif pedido and not veio:
             situacoes.add("faltou")

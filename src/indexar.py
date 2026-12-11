@@ -46,8 +46,16 @@ def ano_de(chave):
 
 def enriquecer(metadata, texto):
     """Copia dos metadados com "fase" e "selecoes" (as selecoes que o texto cita).
-    Cada chave so entra quando tem valor: o Chroma nao aceita None nem lista vazia."""
-    extras = {"fase": fase_de_secao(metadata.get("secao", "")), "selecoes": selecoes_citadas(texto)}
+    Cada chave so entra quando tem valor: o Chroma nao aceita None nem lista vazia.
+    Os artigos proprios das finais ("Final da Copa do Mundo FIFA de 1998") sao todos sobre a
+    final, mesmo em secoes como "Pos-jogo"; menos "Caminho(s) ate a final", que conta as fases
+    anteriores."""
+    secao = metadata.get("secao", "")
+    fase = fase_de_secao(secao)
+    if (not fase and metadata.get("fonte", "").startswith("Final da Copa")
+            and not re.search(r"caminhos? at[eé] a final", secao, re.I)):
+        fase = "final"
+    extras = {"fase": fase, "selecoes": selecoes_citadas(texto)}
     return metadata | {chave: valor for chave, valor in extras.items() if valor}
 
 

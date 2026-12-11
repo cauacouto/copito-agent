@@ -52,6 +52,11 @@ assert comparar_filtro({"fase": "final", "selecao": None}, {"fase": "final"}) ==
 assert comparar_filtro({"fase": "final", "selecao": None}, {}) == "faltou"
 assert comparar_filtro({"fase": "final", "selecao": None}, {"fase": "semifinal"}) == "errado"
 assert comparar_filtro({"fase": None, "selecao": None}, {"selecao": "Brasil"}) == "sobrou"
+# pergunta com duas selecoes ("Italia x Alemanha"): qualquer uma das duas serve
+duas = {"fase": "semifinal", "selecao": ["Itália", "Alemanha"]}
+assert comparar_filtro(duas, {"fase": "semifinal", "selecao": "Alemanha"}) == "certo"
+assert comparar_filtro(duas, {"fase": "semifinal", "selecao": "Brasil"}) == "errado"
+assert comparar_filtro(duas, {"fase": "semifinal"}) == "faltou"
 
 from indexar import enriquecer  # noqa: E402
 
@@ -59,5 +64,10 @@ m = enriquecer({"tipo": "partida", "secao": "Fase final > Semifinais", "ano": 20
 assert m["fase"] == "semifinal" and m["selecoes"] == ["Alemanha", "Brasil"]
 m = enriquecer({"tipo": "artigo", "secao": "História", "ano": 0}, "texto sem seleção")
 assert "fase" not in m and "selecoes" not in m
+# artigo proprio da final: a secao nao diz a fase ("Pos-jogo"), mas o documento inteiro e sobre a final
+final = {"tipo": "artigo", "fonte": "Final da Copa do Mundo FIFA de 1998", "ano": 1998}
+assert enriquecer(final | {"secao": "Pós-jogo"}, "Ronaldo teve uma convulsão")["fase"] == "final"
+assert "fase" not in enriquecer(final | {"secao": "Caminhos até a final > Brasil"}, "Brasil 2 x 1 Escócia")
+assert "fase" not in enriquecer({"tipo": "artigo", "fonte": "Copa do Mundo FIFA de 1998", "secao": "Pós-jogo", "ano": 1998}, "x")
 
 print("teste_metadados: ok")
