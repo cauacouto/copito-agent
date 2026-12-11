@@ -44,6 +44,8 @@ jobs:
         run: python testes/teste_api.py
       - name: Teste dos metadados (fase e selecoes)
         run: python testes/teste_metadados.py
+      - name: Teste dos filtros da busca (Chroma em memoria, sem o e5)
+        run: python testes/teste_recuperar.py
 
   segredos:
     name: Segredos no historico (Gitleaks)
