@@ -10,7 +10,10 @@ import json
 import re
 import time
 
+from collections import Counter
+
 from agente import Agente
+from metadados import comparar_filtro
 from modo_agente import AgenteFerramentas
 from comum import COLECAO_PADRAO
 from recuperar import Recuperador
@@ -41,6 +44,8 @@ def main():
     parser.add_argument("--reranker", help="modelo CrossEncoder do Hugging Face")
     parser.add_argument("--v2", action="store_true", help="liga o roteador de calculos")
     parser.add_argument("--agente", action="store_true", help="modo agente: o modelo encadeia ferramentas")
+    parser.add_argument("--sem-filtros", action="store_true",
+                        help="modo agente sem fase/selecao em buscar (para medir o self-query)")
     parser.add_argument("--vagas", type=int, default=1, help="vagas do llama-server (2 nao ganhou tempo)")
     parser.add_argument("-k", type=int, default=4, help="quantos trechos vao para o modelo")
     args = parser.parse_args()
@@ -55,6 +60,8 @@ def main():
         nome += "_v2"
     if args.agente:
         nome += "_agente"
+    if args.agente and args.sem_filtros:
+        nome += "_semfiltros"
     print(f"modelo: {rotulo}, estilo: {nome}", flush=True)
 
     perguntas = json.loads((PASTA_AVALIACAO / args.perguntas).read_text(encoding="utf-8"))
@@ -66,7 +73,7 @@ def main():
     with conectar_llm(args.provedor, args.modelo, pensar=args.pensar, vagas=args.vagas) as conexao:
         recuperador = Recuperador.criar(args.colecao, modelo_reranker=args.reranker, k=args.k)
         if args.agente:
-            agente = AgenteFerramentas(conexao, recuperador=recuperador)
+            agente = AgenteFerramentas(conexao, recuperador=recuperador, filtros=not args.sem_filtros)
         else:
             agente = Agente(conexao, recuperador=recuperador, pensar=args.pensar, v2=args.v2)
         interrompida = None
@@ -82,7 +89,13 @@ def main():
                 break
             segundos = round(time.time() - inicio)
             situacao = classificar(p, r["resposta"])
-            resultados.append({"id": p["id"], "pergunta": p["pergunta"], "esperada": p["resposta_esperada"],
+            # Filtro da primeira busca (o que o modelo escolheu), comparado ao anotado na pergunta.
+            filtro_usado = next((passo.get("filtro", {}) for passo in r["rota"].get("passos", [])
+                                 if passo.get("ferramenta") == "buscar"), {})
+            extras = {"filtro_usado": filtro_usado}
+            if p.get("filtro_esperado"):
+                extras["filtro"] = comparar_filtro(p["filtro_esperado"], filtro_usado)
+            resultados.append({**extras, "id": p["id"], "pergunta": p["pergunta"], "esperada": p["resposta_esperada"],
                                "resposta": r["resposta"], "rota": r["rota"], "verificacao": r["verificacao"],
                                "situacao": situacao, "segundos": segundos,
                                "citados": r["citados"],
@@ -100,6 +113,9 @@ def main():
         contagem[r["situacao"]] = contagem.get(r["situacao"], 0) + 1
     media = sum(r["segundos"] for r in resultados) // max(len(resultados), 1)
     print(f"\nresumo: {contagem}; tempo medio {media} s por pergunta")
+    filtros = Counter(r["filtro"] for r in resultados if "filtro" in r)
+    if filtros:
+        print(f"filtro do modelo x filtro esperado: {dict(filtros)}", flush=True)
     if not args.ids or interrompida:
         # Rodada interrompida vai para outro arquivo: nao sobrescreve o resultado completo anterior.
         sufixo = "_parcial" if interrompida else ""

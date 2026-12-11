@@ -23,6 +23,7 @@ from openai import BadRequestError
 from agente import NAO_ENCONTREI, limpar_resposta, numeros_estranhos
 from calculos import FONTE as FONTE_CALCULO
 from calculos import FUNCOES, achar_jogador, achar_selecao, final_de, selecao_por_posicao
+from metadados import FASES
 from recuperar import Recuperador
 from roteador import AGREGADO
 
@@ -46,16 +47,29 @@ def _aceitando_nulo(ferramenta):
     nao valida. So vale para o remoto: o esquema vai no prompt, e mudar o do Gemma mudaria a base."""
     funcao = ferramenta["function"]
     parametros = funcao["parameters"]
-    propriedades = {p: (v if p in parametros["required"] else {**v, "type": [v["type"], "null"]})
+    propriedades = {p: (v if p in parametros["required"] else
+                        {**v, "type": [v["type"], "null"], **({"enum": [*v["enum"], None]} if "enum" in v else {})})
                     for p, v in parametros["properties"].items()}
     return {**ferramenta, "function": {**funcao, "parameters": {**parametros, "properties": propriedades}}}
 
 
-FERRAMENTAS = [
-    _ferramenta("buscar", "Busca trechos dos artigos da Wikipédia: fatos de UMA Copa ou de um jogo "
-                "(campeão, final, placar, artilheiro de uma Copa, mascote, sede, história).",
-                consulta=("string", "o que procurar, em português"),
-                ano=("integer", "opcional: ano da Copa, se a pergunta citar um")),
+def _ferramenta_buscar(filtros):
+    """buscar com ou sem os filtros de metadados (fase e selecao), para medir com e sem."""
+    parametros = {"consulta": ("string", "o que procurar, em português"),
+                  "ano": ("integer", "opcional: ano da Copa, se a pergunta citar um")}
+    if filtros:
+        parametros |= {"fase": ("string", "opcional: fase do jogo, só se a pergunta citar uma"),
+                       "selecao": ("string", "opcional: seleção, só se a pergunta for sobre um jogo ou a "
+                                             "campanha de uma seleção")}
+    ferramenta = _ferramenta("buscar", "Busca trechos dos artigos da Wikipédia: fatos de UMA Copa ou de um jogo "
+                             "(campeão, final, placar, artilheiro de uma Copa, mascote, sede, história).",
+                             **parametros)
+    if filtros:
+        ferramenta["function"]["parameters"]["properties"]["fase"]["enum"] = list(FASES)
+    return ferramenta
+
+
+OUTRAS_FERRAMENTAS = [
     _ferramenta("gols_de", "Total de gols de um jogador somando TODAS as Copas.",
                 jogador=("string", "nome do jogador (se a pergunta não diz o nome, descubra antes com buscar)")),
     _ferramenta("estatisticas_de", "Participações, jogos, vitórias, empates, derrotas, gols e títulos de uma "
@@ -75,7 +89,18 @@ FERRAMENTAS = [
     _ferramenta("maiores_goleadas", "Maiores goleadas da história das Copas."),
     _ferramenta("penaltis", "Quantos jogos foram decididos nos pênaltis e quem mais venceu disputas."),
 ]
-PARAMETROS = {f["function"]["name"]: set(f["function"]["parameters"]["properties"]) for f in FERRAMENTAS}
+
+
+def ferramentas(filtros=True):
+    return [_ferramenta_buscar(filtros), *OUTRAS_FERRAMENTAS]
+
+
+def parametros_de(lista):
+    return {f["function"]["name"]: set(f["function"]["parameters"]["properties"]) for f in lista}
+
+
+FERRAMENTAS = ferramentas()
+PARAMETROS = parametros_de(FERRAMENTAS)
 CALCULOS = {nome: funcao for nome, (funcao, _) in FUNCOES.items()}
 
 REGRAS = (
@@ -144,32 +169,40 @@ def _tokens(resposta):
 
 
 class AgenteFerramentas:
-    def __init__(self, conexao, recuperador=None):
+    def __init__(self, conexao, recuperador=None, filtros=True):
+        """filtros: buscar recebe fase e selecao (self-query); False volta ao buscar so com ano."""
         self.recuperador = recuperador or Recuperador.criar()
+        self.ferramentas = ferramentas(filtros)
+        self.parametros = parametros_de(self.ferramentas)
         # Copia que devolve o dobro de candidatos, para a fusao das duas consultas ter o que escolher.
         self.recuperador_amplo = self.recuperador.model_copy(update={"k": 2 * self.recuperador.k})
         llm = conexao.chat(max_tokens=MAX_TOKENS)  # ConexaoLLM: local ou API
-        ferramentas = [_aceitando_nulo(f) for f in FERRAMENTAS] if conexao.remoto else FERRAMENTAS
-        self.llm = llm.bind_tools(ferramentas)
+        lista = [_aceitando_nulo(f) for f in self.ferramentas] if conexao.remoto else self.ferramentas
+        self.llm = llm.bind_tools(lista)
         # Ultimo passo: as mesmas ferramentas no prompt (o inicio fica igual e o cache do
         # llama.cpp e reaproveitado), mas proibidas na resposta.
-        self.llm_final = llm.bind_tools(ferramentas, tool_choice="none")
+        self.llm_final = llm.bind_tools(lista, tool_choice="none")
 
-    def _buscar(self, consulta, pergunta=None):
+    def _buscar(self, consulta, pergunta=None, **filtros):
         """Busca com a consulta do modelo. Na primeira busca de cada pergunta, busca tambem com a
         pergunta original: a consulta escrita pelo modelo as vezes perde o foco ("gol do titulo de
         2026" virou "artilheiro de 2026"). As listas sao intercaladas (1o da pergunta, 1o da
         consulta, 2o da pergunta...). RRF nao serve aqui: ele premia o que aparece nas duas
         listas, e com consultas tao diferentes o melhor de cada uma (o trecho com Zagallo)
-        perdia para trechos medianos presentes nas duas."""
+        perdia para trechos medianos presentes nas duas.
+        filtros (anos, fase, selecao) valem nas duas listas. O reranker, quando ligado, reordena cada
+        lista antes da intercalacao (recuperador_amplo e copia do recuperador, com o mesmo reranker).
+        Devolve (trechos, filtro), como Recuperador.buscar."""
         if not pergunta:
-            return self.recuperador.invoke(consulta)
-        listas = (self.recuperador_amplo.invoke(pergunta), self.recuperador_amplo.invoke(consulta))
+            return self.recuperador.buscar(consulta, **filtros)
+        (da_pergunta, f1), (da_consulta, f2) = (self.recuperador_amplo.buscar(pergunta, **filtros),
+                                                self.recuperador_amplo.buscar(consulta, **filtros))
         escolhidos = {}
-        for par in zip_longest(*listas):  # zip pararia na lista mais curta
+        for par in zip_longest(da_pergunta, da_consulta):  # zip pararia na lista mais curta
             for doc in filter(None, par):
                 escolhidos.setdefault(doc.page_content, doc)
-        return list(escolhidos.values())[:self.recuperador.k]
+        filtro = f2 | {"anos": sorted(set(f1["anos"]) | set(f2["anos"])), "descartado": f1["descartado"] or f2["descartado"]}
+        return list(escolhidos.values())[:self.recuperador.k], filtro
 
     def _executar(self, nome, argumentos, trechos, pergunta=None, passo=None):
         """Roda uma ferramenta e devolve o texto que o modelo vai ler.
@@ -178,13 +211,18 @@ class AgenteFerramentas:
         passo: o registro do passo, onde fica anotada a troca de descricao por nome."""
         # Descarta argumentos que a ferramenta nao tem (o gpt-oss as vezes manda {"": {}} para as
         # que nao tem parametros) e os nulos: assim a chamada vale em vez de virar erro.
-        argumentos = {k: v for k, v in argumentos.items() if k in PARAMETROS.get(nome, ()) and v is not None}
+        argumentos = {k: v for k, v in argumentos.items() if k in self.parametros.get(nome, ()) and v is not None}
         if nome == "buscar":
             consulta = str(argumentos.get("consulta") or "").strip()
-            ano = argumentos.get("ano")
-            if ano and str(ano) not in consulta:  # o filtro por ano le o ano no texto da consulta
-                consulta = f"{consulta} {ano}"
-            documentos = self._buscar(consulta, pergunta)
+            ano = str(argumentos.get("ano", "")).strip()
+            # Self-query: o modelo escolhe o filtro; fase e selecao sao conferidas no Recuperador
+            # (nome desconhecido e ignorado, e se o filtro zera a busca ela e refeita sem ele).
+            documentos, filtro = self._buscar(consulta, pergunta, anos={int(ano)} if ano.isdigit() else None,
+                                              fase=argumentos.get("fase"), selecao=argumentos.get("selecao"))
+            if passo is not None:
+                passo["filtro"] = {chave: filtro[chave] for chave in ("anos", "fase", "selecao")}
+                if filtro["descartado"]:
+                    passo["filtro_descartado"] = True
         elif nome in CALCULOS:
             # Mesma rede de seguranca do roteador: "gols do Brasil" vindo como gols_de(jogador="Brasil").
             if (nome == "gols_de" and not achar_jogador(str(argumentos.get("jogador", "")))
