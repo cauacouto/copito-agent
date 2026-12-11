@@ -42,6 +42,8 @@ jobs:
         run: pip install -r requirements-producao.txt
       - name: Teste da API (agente falso, sem chamar modelo)
         run: python testes/teste_api.py
+      - name: Teste dos metadados (fase e selecoes)
+        run: python testes/teste_metadados.py
 
   segredos:
     name: Segredos no historico (Gitleaks)

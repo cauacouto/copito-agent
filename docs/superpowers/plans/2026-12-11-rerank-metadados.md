@@ -32,7 +32,7 @@
 
 ---
 
-### Tarefa 1: regras de metadados (`src/metadados.py`)
+### Task 1: regras de metadados (`src/metadados.py`)
 
 **Files:**
 - Create: `src/metadados.py`
@@ -100,7 +100,7 @@ Confira antes nos dados a grafia exata de "Irlanda do Norte", "Coreia do Sul" e 
 
 ---
 
-### Tarefa 2: indexação com os campos novos
+### Task 2: indexação com os campos novos
 
 **Files:**
 - Modify: `src/indexar.py` (`documentos_dos_artigos`, `documentos_das_partidas`, `documentos_da_artilharia`, `main`)
@@ -134,7 +134,7 @@ assert "fase" not in m and "selecoes" not in m
 
 ---
 
-### Tarefa 3: filtros explícitos no `Recuperador`, com plano B
+### Task 3: filtros explícitos no `Recuperador`, com plano B
 
 **Files:**
 - Modify: `src/recuperar.py`
@@ -176,7 +176,7 @@ print("teste_recuperar: ok")
 
 ---
 
-### Tarefa 4: lote 5 e medição da busca sem modelo
+### Task 4: lote 5 e medição da busca sem modelo
 
 **Files:**
 - Modify: `avaliacao/perguntas.json` (ids 127 a 138, `"origem": "filtro"`)
@@ -194,7 +194,7 @@ print("teste_recuperar: ok")
 
 ---
 
-### Tarefa 5: self-query no agente
+### Task 5: self-query no agente
 
 **Files:**
 - Modify: `src/modo_agente.py` (`FERRAMENTAS`/`PARAMETROS`, `AgenteFerramentas.__init__`, `_buscar`, `_executar`)
@@ -238,7 +238,7 @@ print("teste_agente_busca: ok")
 
 ---
 
-### Tarefa 6: reranker ligável na API
+### Task 6: reranker ligável na API
 
 **Files:**
 - Modify: `src/api.py` (onde cria `Recuperador.criar()`, perto da linha 69)
@@ -254,7 +254,7 @@ print("teste_agente_busca: ok")
 
 ---
 
-### Tarefa 7: medição com o gpt-oss (2 dias de cota)
+### Task 7: medição com o gpt-oss (2 dias de cota)
 
 **Files:**
 - Create: `avaliacao/resultados/respostas_groq_*` (gerados)
@@ -271,7 +271,7 @@ Se alguma rodada parar por limite (arquivo `_parcial`), retomar no dia seguinte 
 
 ---
 
-### Tarefa 8: regressão, padrões e README
+### Task 8: regressão, padrões e README
 
 **Files:**
 - Modify: `src/modo_agente.py` (só se a decisão do usuário mudar o padrão de `filtros`)

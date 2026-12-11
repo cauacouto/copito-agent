@@ -1,0 +1,53 @@
+"""Teste das regras de metadados (src/metadados.py): fase normalizada, selecoes citadas,
+filtro tirado da pergunta e comparacao de filtros.
+
+Nao chama modelo nem le o indice. Uso: .\\.venv\\Scripts\\python.exe testes\\teste_metadados.py
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+from metadados import (FASES, comparar_filtro, fase_de_secao, filtro_da_pergunta,  # noqa: E402
+                       normalizar_fase, selecoes_citadas)
+
+assert FASES == ("grupos", "segunda_fase", "dezesseis_avos", "oitavas", "quartas", "semifinal",
+                 "terceiro_lugar", "final")
+
+casos = {
+    "Fase de grupos > Grupo A": "grupos", "Primeira fase > Grupo 1": "grupos", "Fase Inicial > Grupo 2": "grupos",
+    "Primeira Fase > Grupo E": "grupos", "Segunda Fase > Grupo A": "segunda_fase", "Segunda fase > Grupo B": "segunda_fase",
+    "Resultados > Primeira rodada": "oitavas", "Resultados > Primeira rodada > Jogos desempate": "oitavas",
+    "Fase final > Dezesseis avos de final": "dezesseis_avos", "Fase final > Oitavas-de-Final": "oitavas",
+    "Fase final > Quartas de Finais": "quartas", "Resultados > Quartas de final > Jogo desempate": "quartas",
+    "Fase final > Semi-finais": "semifinal", "Fase final > Semifinal": "semifinal", "Resultados > Semifinais": "semifinal",
+    "Fase final > Decisão do terceiro lugar": "terceiro_lugar", "Resultados > Disputa do 3º lugar": "terceiro_lugar",
+    "Terceira fase > Decisão pelo 3º lugar": "terceiro_lugar", "Fase final > Terceiro-Lugar": "terceiro_lugar",
+    "Fase final > Final": "final", "Terceira fase > Final": "final", "Resultados > Final": "final",
+    "Quadrangular final": "final", "Introdução": None, "História > Origem": None, "Artilharia": None,
+}
+for secao, fase in casos.items():
+    assert fase_de_secao(secao) == fase, (secao, fase_de_secao(secao))
+
+assert normalizar_fase("Final") == "final" and normalizar_fase("semi-final") == "semifinal"
+assert normalizar_fase("quartas de final") == "quartas" and normalizar_fase("disputa do 3º lugar") == "terceiro_lugar"
+assert normalizar_fase("finais") == "final"
+assert normalizar_fase("mata-mata") is None and normalizar_fase("") is None
+
+assert selecoes_citadas("A Irlanda do Norte empatou com a Alemanha Ocidental") == ["Irlanda do Norte", "Alemanha"]
+assert selecoes_citadas("Coreia do Sul 2 x 0 Itália; a Holanda ficou fora") == ["Coreia do Sul", "Itália", "Países Baixos"]
+assert selecoes_citadas("Brasil 7 x 1 brasil") == ["Brasil"]
+assert selecoes_citadas("o estádio lotou") == []
+
+assert filtro_da_pergunta("Qual foi o placar de Brasil x Alemanha na semifinal de 2014?") == {"fase": "semifinal", "selecao": "Brasil"}
+assert filtro_da_pergunta("Quem a Holanda enfrentou nas quartas de final de 1974?")["fase"] == "quartas"
+assert filtro_da_pergunta("Quem fez os gols nas oitavas de final de 2010?") == {"fase": "oitavas", "selecao": None}
+assert filtro_da_pergunta("Quem apitou a final da Copa de 2002?") == {"fase": "final", "selecao": None}
+assert filtro_da_pergunta("Qual foi o mascote de 1966?") == {"fase": None, "selecao": None}
+
+assert comparar_filtro({"fase": "final", "selecao": None}, {"fase": "final"}) == "certo"
+assert comparar_filtro({"fase": "final", "selecao": None}, {}) == "faltou"
+assert comparar_filtro({"fase": "final", "selecao": None}, {"fase": "semifinal"}) == "errado"
+assert comparar_filtro({"fase": None, "selecao": None}, {"selecao": "Brasil"}) == "sobrou"
+
+print("teste_metadados: ok")
