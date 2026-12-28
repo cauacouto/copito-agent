@@ -3,7 +3,7 @@
 # Imagem base fixada pelo digest (o Dependabot propoe a troca quando sai uma nova).
 # O estagio "base" aplica as correcoes de seguranca do Debian que ainda nao chegaram a imagem oficial;
 # o CI monta so ele (docker build --target base) e o Trivy escaneia o sistema da imagem de producao.
-FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS base
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS base
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
